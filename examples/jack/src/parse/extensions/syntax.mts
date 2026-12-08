@@ -11,12 +11,14 @@ import booleanExpression from '#constructs/scalar/boolean.expression'
 import nullExpression from '#constructs/scalar/null.expression'
 import numberExpression from '#constructs/scalar/number.expression'
 import stringExpression from '#constructs/scalar/string.expression'
-import characterEscape from '#constructs/string/character-escape'
-import hexEscape from '#constructs/string/hex-escape'
-import nulEscape from '#constructs/string/nul-escape'
-import unicodeEscape from '#constructs/string/unicode-escape'
 import wc from '#constructs/wc'
 import { constants } from '@flex-development/jack/symbol'
+import {
+  characterEscape,
+  hexEscape,
+  nulEscape,
+  unicodeEscape
+} from '@flex-development/mark-record-escapes'
 import { codes } from '@flex-development/mark-util-symbol'
 import type { NormalizedExtension } from '@flex-development/mark/parse'
 
@@ -33,7 +35,7 @@ const syntax: NormalizedExtension = {
     [codes.quotationMark]: stringExpression, // string
     [codes.apostrophe]: stringExpression, // string
     [codes.plusSign]: numberExpression, // number (explicit positive)
-    [codes.dash]: numberExpression, // number (negative)
+    [codes.hyphenMinus]: numberExpression, // number (negative)
     [codes.dot]: numberExpression, // number (float, leading decimal point)
     [codes.digit0]: numberExpression, // number
     [codes.digit1]: numberExpression, // number
@@ -51,7 +53,7 @@ const syntax: NormalizedExtension = {
     [codes.lowercaseF]: booleanExpression, // false
     [codes.lowercaseN]: nullExpression, // null
     [codes.lowercaseT]: booleanExpression, // true
-    [codes.leftCurlyBrace]: objectExpression // object
+    [codes.leftCurlyBracket]: objectExpression // object
   },
   [constants.contentTypeString]: {
     [codes.horizontalTab]: wc,

@@ -11,36 +11,44 @@ describe('unit:lib/unicodeWhitespace', () => {
   it.each<Parameters<typeof testSubject>>([
     [codes.digit3],
     [codes.uppercaseL],
+    [codes.byteOrderMark],
     [codes.replacementCharacter]
   ])('should return `false` without unicode whitespace (%j)', code => {
     expect(testSubject(code)).to.be.false
   })
 
-  it('should return `true` given `codes.byteOrderMarker`', () => {
-    expect(testSubject(codes.byteOrderMarker)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['emquad'],
+    ['emsp'],
+    ['enquad'],
+    ['ensp'],
+    ['figureSpace'],
+    ['fourPerEmSpace'],
+    ['hairSpace'],
+    ['ideographicSpace'],
+    ['mmsp'],
+    ['nbsp'],
+    ['nnbsp'],
+    ['oghamSpaceMark'],
+    ['punctuationSpace'],
+    ['sixPerEmSpace'],
+    ['space'],
+    ['thinSpace'],
+    ['threePerEmSpace']
+  ])('should return `true` given code in category `Zs` (codes.%s)', key => {
+    expect(testSubject(codes[key])).to.be.true
   })
 
-  it('should return `true` given `codes.cr`', () => {
-    expect(testSubject(codes.cr)).to.be.true
-  })
-
-  it('should return `true` given `codes.ff`', () => {
-    expect(testSubject(codes.ff)).to.be.true
-  })
-
-  it('should return `true` given `codes.ht`', () => {
-    expect(testSubject(codes.ht)).to.be.true
-  })
-
-  it('should return `true` given `codes.lf`', () => {
-    expect(testSubject(codes.lf)).to.be.true
-  })
-
-  it.each<Parameters<typeof testSubject>>([
-    [0x00a0], // NO-BREAK SPACE (NBSP)
-    [0x1680], // OGHAM SPACE MARK
-    [0x3000] // IDEOGRAPHIC SPACE
-  ])('should return `true` given code in `Zs` category (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['cr'],
+    ['ff'],
+    ['ht'],
+    ['lf'],
+    ['ls'],
+    ['nel'],
+    ['ps'],
+    ['vt']
+  ])('should return `true` given non-`Zs` whitespace code (codes.%s)', key => {
+    expect(testSubject(codes[key])).to.be.true
   })
 })

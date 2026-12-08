@@ -3,7 +3,6 @@
  * @module mark-util-character/lib/tests/unit/checker
  */
 
-import LARGEST_CODE_POINT from '#internal/largest-code-point'
 import type { Serialize } from '@flex-development/mark-util-character'
 import { chars, codes } from '@flex-development/mark-util-symbol'
 import type { Code, CodeCheck } from '@flex-development/mark/parse'
@@ -57,16 +56,13 @@ describe('unit:lib/checker', () => {
     })
 
     it.each<[code: unknown]>([
-      [LARGEST_CODE_POINT + 1],
+      [codes.eos],
       [Number.NaN],
       [codes.break],
-      [codes.virtualSpace]
+      [codes.virtualSpace],
+      [codes.maxCodePoint + 1]
     ])('should return `false` if `code` is invalid code point (%#)', code => {
       expect(subject(code)).to.be.false
-    })
-
-    it('should return `false` if typeof `code` is not a number', () => {
-      expect(subject(codes.eos)).to.be.false
     })
 
     describe('serialize', () => {

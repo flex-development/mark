@@ -17,6 +17,23 @@ exports[`unit:internal/merge > should return merged and mutated object (2) 1`] =
   "settings": {
     "jsdoc": {
       "structuredTags": {
+        "next": {
+          "required": [
+            "type",
+          ],
+          "name": "namepath-defining",
+        },
+        "rejects": {
+          "required": [
+            "type",
+          ],
+        },
+        "see": {
+          "name": "namepath-referencing",
+          "required": [
+            "name",
+          ],
+        },
         "category": {
           "name": "namepath-referencing",
           "required": [
@@ -60,12 +77,6 @@ exports[`unit:internal/merge > should return merged and mutated object (2) 1`] =
             "type",
           ],
         },
-        "next": {
-          "name": "namepath-defining",
-          "required": [
-            "type",
-          ],
-        },
         "packageManager": {
           "name": "text",
           "required": [
@@ -79,21 +90,10 @@ exports[`unit:internal/merge > should return merged and mutated object (2) 1`] =
             "type",
           ],
         },
-        "rejects": {
-          "required": [
-            "type",
-          ],
-        },
         "return": {
           "name": "namepath-defining",
           "required": [
             "type",
-          ],
-        },
-        "see": {
-          "name": "namepath-referencing",
-          "required": [
-            "name",
           ],
         },
         "throws": {

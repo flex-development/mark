@@ -1,0 +1,1811 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`integration:compile > literal > should parse literal content ("control/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 controlCharacter "\\u0000" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("control/02.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 controlCharacter "\\b" (1:1-1:2, 0-1)
+└─1 controlCharacter "\\b" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("digits/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 digit 1 (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("digits/02.txt") 1`] = `
+root[10] (1:1-1:11, 0-10)
+├─0 digit 0 (1:1-1:2, 0-1)
+├─1 digit 1 (1:2-1:3, 1-2)
+├─2 digit 2 (1:3-1:4, 2-3)
+├─3 digit 3 (1:4-1:5, 3-4)
+├─4 digit 4 (1:5-1:6, 4-5)
+├─5 digit 5 (1:6-1:7, 5-6)
+├─6 digit 6 (1:7-1:8, 6-7)
+├─7 digit 7 (1:8-1:9, 7-8)
+├─8 digit 8 (1:9-1:10, 8-9)
+└─9 digit 9 (1:10-1:11, 9-10)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("eol/01.txt") 1`] = `
+root[1] (1:1-2:1, 0-1)
+└─0 break (1:1-2:1, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/01.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 hexEscape "13" (1:1-1:5, 0-4)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/02.txt") 1`] = `
+root[1] (1:1-1:3, 0-2)
+└─0 nulEscape 0 (1:1-1:3, 0-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/03.txt") 1`] = `
+root[1] (1:1-1:7, 0-6)
+└─0 unicodeEscape "0337" (1:1-1:7, 0-6)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/04.txt") 1`] = `
+root[1] (1:1-1:3, 0-2)
+└─0 characterEscape "/" (1:1-1:3, 0-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/05.txt") 1`] = `
+root[2] (1:1-1:5, 0-4)
+├─0 characterEscape "\\\\" (1:1-1:3, 0-2)
+└─1 characterEscape "*" (1:3-1:5, 2-4)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/06.txt") 1`] = `
+root[3] (1:1-1:7, 0-6)
+├─0 characterEscape "\\\\" (1:1-1:3, 0-2)
+├─1 characterEscape "\\\\" (1:3-1:5, 2-4)
+└─2 characterEscape "*" (1:5-1:7, 4-6)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/malformed/01.txt") 1`] = `
+root[3] (1:1-1:5, 0-4)
+├─0 hexEscape null (1:1-1:3, 0-2)
+│     malformed: true
+├─1 letter "x" (1:3-1:4, 2-3)
+└─2 letter "x" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/malformed/02.txt") 1`] = `
+root[2] (1:1-1:5, 0-4)
+├─0 hexEscape "a" (1:1-1:4, 0-3)
+│     malformed: true
+└─1 letter "z" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/malformed/03.txt") 1`] = `
+root[2] (1:1-1:4, 0-3)
+├─0 characterEscape "0" (1:1-1:3, 0-2)
+└─1 digit 3 (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/malformed/04.txt") 1`] = `
+root[5] (1:1-1:7, 0-6)
+├─0 unicodeEscape null (1:1-1:3, 0-2)
+│     malformed: true
+├─1 letter "u" (1:3-1:4, 2-3)
+├─2 letter "u" (1:4-1:5, 3-4)
+├─3 letter "u" (1:5-1:6, 4-5)
+└─4 letter "u" (1:6-1:7, 5-6)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("escapes/malformed/05.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 unicodeEscape "123" (1:1-1:6, 0-5)
+      malformed: true
+`;
+
+exports[`integration:compile > literal > should parse literal content ("letters/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 letter "a" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("letters/02.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 letter "Z" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("letters/03.txt") 1`] = `
+root[11] (1:1-1:12, 0-11)
+├─0  letter "u" (1:1-1:2, 0-1)
+├─1  letter "n" (1:2-1:3, 1-2)
+├─2  letter "i" (1:3-1:4, 2-3)
+├─3  letter "c" (1:4-1:5, 3-4)
+├─4  letter "o" (1:5-1:6, 4-5)
+├─5  letter "r" (1:6-1:7, 5-6)
+├─6  letter "n" (1:7-1:8, 6-7)
+├─7  letter "w" (1:8-1:9, 7-8)
+├─8  letter "a" (1:9-1:10, 8-9)
+├─9  letter "r" (1:10-1:11, 9-10)
+└─10 letter "e" (1:11-1:12, 10-11)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("punctuation/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 punctuationMark "*" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("punctuation/02.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 punctuationMark "?" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("punctuation/03.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 punctuationMark "[" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("punctuation/04.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 punctuationMark "!" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("punctuation/05.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 punctuationMark "*" (1:1-1:2, 0-1)
+└─1 punctuationMark "*" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("punctuation/06.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 punctuationMark "?" (1:1-1:2, 0-1)
+└─1 punctuationMark "?" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("punctuation/07.txt") 1`] = `
+root[7] (1:1-1:8, 0-7)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "." (1:2-1:3, 1-2)
+├─2 punctuationMark "+" (1:3-1:4, 2-3)
+├─3 punctuationMark "@" (1:4-1:5, 3-4)
+├─4 punctuationMark "?" (1:5-1:6, 4-5)
+├─5 punctuationMark "!" (1:6-1:7, 5-6)
+└─6 punctuationMark "]" (1:7-1:8, 6-7)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 text "ü" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/02.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 text "日" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/03.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 text "␌" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/04.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 text "文" (1:1-1:2, 0-1)
+└─1 text "件" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/05.txt") 1`] = `
+root[1] (1:1-1:3, 0-4)
+└─0 text "👋🏾" (1:1-1:3, 0-4)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/06.txt") 1`] = `
+root[1] (1:1-1:2, 0-2)
+└─0 text "🚀" (1:1-1:2, 0-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/07.txt") 1`] = `
+root[2] (1:1-1:5, 0-8)
+├─0 text "👋🏾" (1:1-1:3, 0-4)
+└─1 text "👍🏾" (1:3-1:5, 4-8)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/08.txt") 1`] = `
+root[3] (1:1-1:6, 0-10)
+├─0 text "👋🏾" (1:1-1:3, 0-4)
+├─1 text "🚀" (1:3-1:4, 4-6)
+└─2 text "👍🏾" (1:4-1:6, 6-10)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/09.txt") 1`] = `
+root[3] (1:1-2:3, 0-9)
+├─0 text "👋🏾" (1:1-1:3, 0-4)
+├─1 break (1:3-2:1, 4-5)
+└─2 text "👍🏾" (2:1-2:3, 5-9)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("uncategorized/10.txt") 1`] = `
+root[1] (1:1-1:8, 0-12)
+└─0 text "👩🏽‍🤝‍👨🏾" (1:1-1:8, 0-12)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("whitespace/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 whitespace " " (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("whitespace/02.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 whitespace " " (1:1-1:2, 0-1)
+└─1 whitespace " " (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("whitespace/03.txt") 1`] = `
+root[2] (1:1-1:2, 0-1)
+├─0 whitespace " " (1:1-1:2, 0-1)
+└─1 whitespace " " (1:2-1:2, 1-1)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("whitespace/04.txt") 1`] = `
+root[4] (1:1-1:3, 0-2)
+├─0 whitespace " " (1:1-1:2, 0-1)
+├─1 whitespace " " (1:2-1:2, 1-1)
+├─2 whitespace " " (1:2-1:3, 1-2)
+└─3 whitespace " " (1:3-1:3, 2-2)
+`;
+
+exports[`integration:compile > literal > should parse literal content ("whitespace/05.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 whitespace " " (1:1-1:2, 0-1)
+└─1 whitespace " " (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/01.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 bracketExpression[1] (1:1-1:4, 0-3)
+    └─0 letter "e" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/02.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 bracketExpression[1] (1:1-1:4, 0-3)
+    └─0 text "日" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/03.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 bracketExpression[1] (1:1-1:4, 0-3)
+    └─0 punctuationMark "]" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/04.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 bracketExpression[2] (1:1-1:5, 0-4)
+    ├─0 punctuationMark "[" (1:2-1:3, 1-2)
+    └─1 punctuationMark "-" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/05.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 bracketExpression[1] (1:1-1:4, 0-3)
+    └─0 punctuationMark "*" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/06.txt") 1`] = `
+root[1] (1:1-2:2, 0-3)
+└─0 bracketExpression[1] (1:1-2:2, 0-3)
+    └─0 break (1:2-2:1, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/07.txt") 1`] = `
+root[1] (1:1-2:3, 0-5)
+└─0 bracketExpression[3] (1:1-2:3, 0-5)
+    ├─0 letter "x" (1:2-1:3, 1-2)
+    ├─1 break (1:3-2:1, 2-3)
+    └─2 letter "z" (2:1-2:2, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/08.txt") 1`] = `
+root[1] (1:1-1:7, 0-6)
+└─0 bracketExpression[4] (1:1-1:7, 0-6)
+    ├─0 punctuationMark "-" (1:2-1:3, 1-2)
+    ├─1 letter "a" (1:3-1:4, 2-3)
+    ├─2 letter "b" (1:4-1:5, 3-4)
+    └─3 letter "c" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/09.txt") 1`] = `
+root[1] (1:1-1:7, 0-6)
+└─0 bracketExpression[4] (1:1-1:7, 0-6)
+    ├─0 letter "a" (1:2-1:3, 1-2)
+    ├─1 letter "b" (1:3-1:4, 2-3)
+    ├─2 letter "c" (1:4-1:5, 3-4)
+    └─3 punctuationMark "-" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/10.txt") 1`] = `
+root[2] (1:1-1:5, 0-4)
+├─0 negation "!" (1:1-1:2, 0-1)
+└─1 bracketExpression[1] (1:2-1:5, 1-4)
+    └─0 letter "n" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/11.txt") 1`] = `
+root[2] (1:1-1:16, 0-15)
+├─0 negation "!" (1:1-1:2, 0-1)
+└─1 bracketExpression[12] (1:2-1:16, 1-15)
+    ├─0  letter "a" (1:3-1:4, 2-3)
+    ├─1  letter "b" (1:4-1:5, 3-4)
+    ├─2  letter "c" (1:5-1:6, 4-5)
+    ├─3  digit 1 (1:6-1:7, 5-6)
+    ├─4  digit 2 (1:7-1:8, 6-7)
+    ├─5  digit 3 (1:8-1:9, 7-8)
+    ├─6  punctuationMark "?" (1:9-1:10, 8-9)
+    ├─7  punctuationMark "*" (1:10-1:11, 9-10)
+    ├─8  punctuationMark "!" (1:11-1:12, 10-11)
+    ├─9  letter "X" (1:12-1:13, 11-12)
+    ├─10 letter "Y" (1:13-1:14, 12-13)
+    └─11 letter "Z" (1:14-1:15, 13-14)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/malformed/01.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+└─1 letter "f" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/basic/malformed/02.txt") 1`] = `
+root[5] (1:1-1:6, 0-5)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 letter "f" (1:2-1:3, 1-2)
+├─2 letter "a" (1:3-1:4, 2-3)
+├─3 letter "i" (1:4-1:5, 3-4)
+└─4 letter "l" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/alnum.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "alnum" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/alpha.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "alpha" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/ascii.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "ascii" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/blank.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "blank" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/cntrl.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "cntrl" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/custom.txt") 1`] = `
+root[1] (1:1-1:13, 0-12)
+└─0 bracketExpression[1] (1:1-1:13, 0-12)
+    └─0 characterClass "custom" (1:2-1:12, 1-11)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/digit.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "digit" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/graph.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "graph" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/lower.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "lower" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/malformed/alnum.txt") 1`] = `
+root[8] (1:1-1:9, 0-8)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+├─2 punctuationMark ":" (1:3-1:4, 2-3)
+├─3 letter "a" (1:4-1:5, 3-4)
+├─4 letter "l" (1:5-1:6, 4-5)
+├─5 letter "n" (1:6-1:7, 5-6)
+├─6 letter "u" (1:7-1:8, 6-7)
+└─7 letter "m" (1:8-1:9, 7-8)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/malformed/alpha.txt") 1`] = `
+root[9] (1:1-1:10, 0-9)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+├─2 punctuationMark ":" (1:3-1:4, 2-3)
+├─3 letter "a" (1:4-1:5, 3-4)
+├─4 letter "l" (1:5-1:6, 4-5)
+├─5 letter "p" (1:6-1:7, 5-6)
+├─6 letter "h" (1:7-1:8, 6-7)
+├─7 letter "a" (1:8-1:9, 7-8)
+└─8 punctuationMark ":" (1:9-1:10, 8-9)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/malformed/unknown.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 bracketExpression[2] (1:1-1:5, 0-4)
+    ├─0 punctuationMark "[" (1:2-1:3, 1-2)
+    └─1 punctuationMark ":" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/print.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "print" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/punct.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "punct" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/space.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "space" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/upper.txt") 1`] = `
+root[1] (1:1-1:12, 0-11)
+└─0 bracketExpression[1] (1:1-1:12, 0-11)
+    └─0 characterClass "upper" (1:2-1:11, 1-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/word.txt") 1`] = `
+root[1] (1:1-1:11, 0-10)
+└─0 bracketExpression[1] (1:1-1:11, 0-10)
+    └─0 characterClass "word" (1:2-1:10, 1-9)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/character-class/xdigit.txt") 1`] = `
+root[1] (1:1-1:13, 0-12)
+└─0 bracketExpression[1] (1:1-1:13, 0-12)
+    └─0 characterClass "xdigit" (1:2-1:12, 1-11)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/01.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 collatingSymbol "c" (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/02.txt") 1`] = `
+root[1] (1:1-1:9, 0-8)
+└─0 bracketExpression[1] (1:1-1:9, 0-8)
+    └─0 collatingSymbol "ch" (1:2-1:8, 1-7)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/03.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 collatingSymbol "é" (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/04.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 collatingSymbol "." (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/05.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 collatingSymbol "]" (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/malformed/01.txt") 1`] = `
+root[3] (1:1-1:4, 0-3)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+└─2 punctuationMark "." (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/malformed/02.txt") 1`] = `
+root[5] (1:1-1:6, 0-5)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+├─2 punctuationMark "." (1:3-1:4, 2-3)
+├─3 letter "c" (1:4-1:5, 3-4)
+└─4 letter "h" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/collating-symbol/malformed/03.txt") 1`] = `
+root[6] (1:1-1:7, 0-6)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+├─2 punctuationMark "." (1:3-1:4, 2-3)
+├─3 letter "c" (1:4-1:5, 3-4)
+├─4 letter "h" (1:5-1:6, 4-5)
+└─5 punctuationMark "." (1:6-1:7, 5-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/equivalence-class/01.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 equivalenceClass "e" (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/equivalence-class/02.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 equivalenceClass "é" (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/equivalence-class/03.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 equivalenceClass "=" (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/equivalence-class/04.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 equivalenceClass "]" (1:2-1:7, 1-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/equivalence-class/malformed/01.txt") 1`] = `
+root[3] (1:1-1:4, 0-3)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+└─2 punctuationMark "=" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/equivalence-class/malformed/02.txt") 1`] = `
+root[4] (1:1-1:5, 0-4)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+├─2 punctuationMark "=" (1:3-1:4, 2-3)
+└─3 letter "e" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/equivalence-class/malformed/03.txt") 1`] = `
+root[5] (1:1-1:6, 0-5)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "[" (1:2-1:3, 1-2)
+├─2 punctuationMark "=" (1:3-1:4, 2-3)
+├─3 letter "e" (1:4-1:5, 3-4)
+└─4 punctuationMark "=" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/escapes/01.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 bracketExpression[1] (1:1-1:5, 0-4)
+    └─0 characterEscape "]" (1:2-1:4, 1-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/escapes/02.txt") 1`] = `
+root[1] (1:1-1:7, 0-6)
+└─0 bracketExpression[1] (1:1-1:7, 0-6)
+    └─0 hexEscape "13" (1:2-1:6, 1-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/escapes/03.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 bracketExpression[1] (1:1-1:5, 0-4)
+    └─0 nulEscape 0 (1:2-1:4, 1-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/escapes/04.txt") 1`] = `
+root[1] (1:1-1:9, 0-8)
+└─0 bracketExpression[1] (1:1-1:9, 0-8)
+    └─0 unicodeEscape "0313" (1:2-1:8, 1-7)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/escapes/05.txt") 1`] = `
+root[1] (1:1-2:2, 0-4)
+└─0 bracketExpression[1] (1:1-2:2, 0-4)
+    └─0 characterEscape "\\n" (1:2-2:1, 1-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/escapes/06.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[2] (1:1-1:6, 0-5)
+    ├─0 letter "b" (1:2-1:3, 1-2)
+    └─1 characterEscape "]" (1:3-1:5, 2-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/01.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 bracketExpression[2] (1:1-1:5, 0-4)
+    ├─0 negation "^" (1:2-1:3, 1-2)
+    └─1 punctuationMark "]" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/02.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 bracketExpression[2] (1:1-1:5, 0-4)
+    ├─0 negation "!" (1:2-1:3, 1-2)
+    └─1 punctuationMark "^" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/03.txt") 1`] = `
+root[1] (1:1-1:13, 0-12)
+└─0 bracketExpression[2] (1:1-1:13, 0-12)
+    ├─0 negation "^" (1:2-1:3, 1-2)
+    └─1 characterClass "alpha" (1:3-1:12, 2-11)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/04.txt") 1`] = `
+root[1] (1:1-1:7, 0-6)
+└─0 bracketExpression[4] (1:1-1:7, 0-6)
+    ├─0 negation "^" (1:2-1:3, 1-2)
+    ├─1 letter "a" (1:3-1:4, 2-3)
+    ├─2 letter "b" (1:4-1:5, 3-4)
+    └─3 letter "c" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/05.txt") 1`] = `
+root[2] (1:1-2:1, 0-10)
+├─0 bracketExpression[3] (1:1-1:10, 0-9)
+│   ├─0 negation "^" (1:2-1:3, 1-2)
+│   ├─1 rangeExpression[2] (1:3-1:6, 2-5)
+│   │   ├─0 rangeStart[1] (1:3-1:4, 2-3)
+│   │   │   └─0 letter "a" (1:3-1:4, 2-3)
+│   │   └─1 rangeEnd[1] (1:5-1:6, 4-5)
+│   │       └─0 letter "c" (1:5-1:6, 4-5)
+│   └─2 rangeExpression[2] (1:6-1:9, 5-8)
+│       ├─0 rangeStart[1] (1:6-1:7, 5-6)
+│       │   └─0 letter "x" (1:6-1:7, 5-6)
+│       └─1 rangeEnd[1] (1:8-1:9, 7-8)
+│           └─0 letter "z" (1:8-1:9, 7-8)
+└─1 break (1:10-2:1, 9-10)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/06.txt") 1`] = `
+root[1] (1:1-1:22, 0-21)
+└─0 bracketExpression[3] (1:1-1:22, 0-21)
+    ├─0 negation "^" (1:2-1:3, 1-2)
+    ├─1 characterClass "alpha" (1:3-1:12, 2-11)
+    └─2 characterClass "digit" (1:12-1:21, 11-20)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/07.txt") 1`] = `
+root[1] (1:1-1:18, 0-17)
+└─0 bracketExpression[4] (1:1-1:18, 0-17)
+    ├─0 negation "^" (1:2-1:3, 1-2)
+    ├─1 rangeExpression[2] (1:3-1:6, 2-5)
+    │   ├─0 rangeStart[1] (1:3-1:4, 2-3)
+    │   │   └─0 letter "a" (1:3-1:4, 2-3)
+    │   └─1 rangeEnd[1] (1:5-1:6, 4-5)
+    │       └─0 letter "z" (1:5-1:6, 4-5)
+    ├─2 collatingSymbol "ch" (1:6-1:12, 5-11)
+    └─3 equivalenceClass "e" (1:12-1:17, 11-16)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/08.txt") 1`] = `
+root[1] (1:1-1:16, 0-15)
+└─0 bracketExpression[3] (1:1-1:16, 0-15)
+    ├─0 negation "^" (1:2-1:3, 1-2)
+    ├─1 rangeExpression[2] (1:3-1:6, 2-5)
+    │   ├─0 rangeStart[1] (1:3-1:4, 2-3)
+    │   │   └─0 letter "a" (1:3-1:4, 2-3)
+    │   └─1 rangeEnd[1] (1:5-1:6, 4-5)
+    │       └─0 letter "z" (1:5-1:6, 4-5)
+    └─2 characterClass "digit" (1:6-1:15, 5-14)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/09.txt") 1`] = `
+root[1] (1:1-1:7, 0-6)
+└─0 bracketExpression[2] (1:1-1:7, 0-6)
+    ├─0 negation "!" (1:2-1:3, 1-2)
+    └─1 rangeExpression[2] (1:3-1:6, 2-5)
+        ├─0 rangeStart[1] (1:3-1:4, 2-3)
+        │   └─0 punctuationMark "]" (1:3-1:4, 2-3)
+        └─1 rangeEnd[1] (1:5-1:6, 4-5)
+            └─0 letter "z" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/malformed/01.txt") 1`] = `
+root[3] (1:1-1:4, 0-3)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "^" (1:2-1:3, 1-2)
+└─2 punctuationMark "]" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/negated/malformed/02.txt") 1`] = `
+root[3] (1:1-1:4, 0-3)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "!" (1:2-1:3, 1-2)
+└─2 punctuationMark "]" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/01.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 letter "a" (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 letter "z" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/02.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 letter "A" (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 letter "Z" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/03.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 letter "A" (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 letter "z" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/04.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 digit 0 (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 digit 9 (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/05.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 letter "e" (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 digit 3 (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/06.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 text "β" (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 text "ώ" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/07.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 punctuationMark "-" (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 punctuationMark "-" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/08.txt") 1`] = `
+root[1] (1:1-1:8, 0-7)
+└─0 bracketExpression[1] (1:1-1:8, 0-7)
+    └─0 rangeExpression[2] (1:2-1:7, 1-6)
+        ├─0 rangeStart[1] (1:2-1:4, 1-3)
+        │   └─0 characterEscape "]" (1:2-1:4, 1-3)
+        └─1 rangeEnd[1] (1:5-1:7, 4-6)
+            └─0 characterEscape "_" (1:5-1:7, 4-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/09.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 bracketExpression[1] (1:1-1:6, 0-5)
+    └─0 rangeExpression[2] (1:2-1:5, 1-4)
+        ├─0 rangeStart[1] (1:2-1:3, 1-2)
+        │   └─0 punctuationMark "[" (1:2-1:3, 1-2)
+        └─1 rangeEnd[1] (1:4-1:5, 3-4)
+            └─0 punctuationMark "[" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/10.txt") 1`] = `
+root[1] (1:1-1:6, 0-7)
+└─0 bracketExpression[1] (1:1-1:6, 0-7)
+    └─0 rangeExpression[2] (1:2-1:5, 1-6)
+        ├─0 rangeStart[1] (1:2-1:3, 1-3)
+        │   └─0 text "😀" (1:2-1:3, 1-3)
+        └─1 rangeEnd[1] (1:4-1:5, 4-6)
+            └─0 text "🙏" (1:4-1:5, 4-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/11.txt") 1`] = `
+root[1] (1:1-1:9, 0-8)
+└─0 bracketExpression[2] (1:1-1:9, 0-8)
+    ├─0 rangeExpression[2] (1:2-1:5, 1-4)
+    │   ├─0 rangeStart[1] (1:2-1:3, 1-2)
+    │   │   └─0 letter "a" (1:2-1:3, 1-2)
+    │   └─1 rangeEnd[1] (1:4-1:5, 3-4)
+    │       └─0 letter "c" (1:4-1:5, 3-4)
+    └─1 rangeExpression[2] (1:5-1:8, 4-7)
+        ├─0 rangeStart[1] (1:5-1:6, 4-5)
+        │   └─0 punctuationMark "-" (1:5-1:6, 4-5)
+        └─1 rangeEnd[1] (1:7-1:8, 6-7)
+            └─0 digit 0 (1:7-1:8, 6-7)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/malformed/01.txt") 1`] = `
+root[3] (1:1-1:4, 0-3)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 letter "r" (1:2-1:3, 1-2)
+└─2 punctuationMark "-" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/malformed/02.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 bracketExpression[2] (1:1-1:5, 0-4)
+    ├─0 letter "r" (1:2-1:3, 1-2)
+    └─1 punctuationMark "-" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/malformed/03.txt") 1`] = `
+root[2] (1:1-1:6, 0-5)
+├─0 bracketExpression[2] (1:1-1:5, 0-4)
+│   ├─0 letter "r" (1:2-1:3, 1-2)
+│   └─1 punctuationMark "-" (1:3-1:4, 2-3)
+└─1 punctuationMark "]" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("bracket-expressions/ranges/malformed/04.txt") 1`] = `
+root[2] (1:1-1:6, 0-5)
+├─0 bracketExpression[2] (1:1-1:5, 0-4)
+│   ├─0 punctuationMark "[" (1:2-1:3, 1-2)
+│   └─1 punctuationMark "-" (1:3-1:4, 2-3)
+└─1 punctuationMark "]" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("globstars/01.txt") 1`] = `
+root[1] (1:1-1:3, 0-2)
+└─0 globstar (1:1-1:3, 0-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("globstars/02.txt") 1`] = `
+root[2] (1:1-1:4, 0-3)
+├─0 negation "!" (1:1-1:2, 0-1)
+└─1 globstar (1:2-1:4, 1-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("literals/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 punctuationMark "!" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("literals/02.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+└─1 punctuationMark "]" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("literals/03.txt") 1`] = `
+root[11] (1:1-1:12, 0-11)
+├─0  letter "a" (1:1-1:2, 0-1)
+├─1  punctuationMark "." (1:2-1:3, 1-2)
+├─2  letter "b" (1:3-1:4, 2-3)
+├─3  punctuationMark "-" (1:4-1:5, 3-4)
+├─4  letter "c" (1:5-1:6, 4-5)
+├─5  punctuationMark "_" (1:6-1:7, 5-6)
+├─6  letter "d" (1:7-1:8, 6-7)
+├─7  punctuationMark "+" (1:8-1:9, 7-8)
+├─8  letter "e" (1:9-1:10, 8-9)
+├─9  punctuationMark "@" (1:10-1:11, 9-10)
+└─10 letter "f" (1:11-1:12, 10-11)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("literals/04.txt") 1`] = `
+root[11] (1:1-1:12, 0-11)
+├─0  letter "h" (1:1-1:2, 0-1)
+├─1  letter "e" (1:2-1:3, 1-2)
+├─2  letter "l" (1:3-1:4, 2-3)
+├─3  letter "l" (1:4-1:5, 3-4)
+├─4  letter "o" (1:5-1:6, 4-5)
+├─5  whitespace " " (1:6-1:7, 5-6)
+├─6  letter "w" (1:7-1:8, 6-7)
+├─7  letter "o" (1:8-1:9, 7-8)
+├─8  letter "r" (1:9-1:10, 8-9)
+├─9  letter "l" (1:10-1:11, 9-10)
+└─10 letter "d" (1:11-1:12, 10-11)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("literals/05.txt") 1`] = `
+root[13] (1:1-1:14, 0-13)
+├─0  letter "h" (1:1-1:2, 0-1)
+├─1  letter "e" (1:2-1:3, 1-2)
+├─2  letter "l" (1:3-1:4, 2-3)
+├─3  letter "l" (1:4-1:5, 3-4)
+├─4  letter "o" (1:5-1:6, 4-5)
+├─5  whitespace " " (1:6-1:7, 5-6)
+├─6  whitespace " " (1:7-1:8, 6-7)
+├─7  whitespace " " (1:8-1:9, 7-8)
+├─8  letter "w" (1:9-1:10, 8-9)
+├─9  letter "o" (1:10-1:11, 9-10)
+├─10 letter "r" (1:11-1:12, 10-11)
+├─11 letter "l" (1:12-1:13, 11-12)
+└─12 letter "d" (1:13-1:14, 12-13)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("literals/06.txt") 1`] = `
+root[11] (1:1-2:6, 0-11)
+├─0  letter "h" (1:1-1:2, 0-1)
+├─1  letter "e" (1:2-1:3, 1-2)
+├─2  letter "l" (1:3-1:4, 2-3)
+├─3  letter "l" (1:4-1:5, 3-4)
+├─4  letter "o" (1:5-1:6, 4-5)
+├─5  break (1:6-2:1, 5-6)
+├─6  letter "w" (2:1-2:2, 6-7)
+├─7  letter "o" (2:2-2:3, 7-8)
+├─8  letter "r" (2:3-2:4, 8-9)
+├─9  letter "l" (2:4-2:5, 9-10)
+└─10 letter "d" (2:5-2:6, 10-11)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("literals/07.txt") 1`] = `
+root[5] (1:1-1:6, 0-5)
+├─0 negation "!" (1:1-1:2, 0-1)
+├─1 letter "d" (1:2-1:3, 1-2)
+├─2 letter "i" (1:3-1:4, 2-3)
+├─3 letter "s" (1:4-1:5, 3-4)
+└─4 letter "t" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 segment[0] (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/02.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 segment[0] (1:1-1:2, 0-1)
+└─1 segment[0] (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/03.txt") 1`] = `
+root[2] (1:1-2:2, 0-3)
+├─0 segment[1] (1:1-2:1, 0-2)
+│   └─0 break (1:2-2:1, 1-2)
+└─1 segment[0] (2:1-2:2, 2-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/04.txt") 1`] = `
+root[2] (1:1-1:5, 0-4)
+├─0 segment[1] (1:1-1:4, 0-3)
+│   └─0 characterEscape "/" (1:2-1:4, 1-3)
+└─1 segment[0] (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/05.txt") 1`] = `
+root[2] (1:1-2:4, 0-5)
+├─0 segment[2] (1:1-2:3, 0-4)
+│   ├─0 break (1:2-2:1, 1-2)
+│   └─1 characterEscape "/" (2:1-2:3, 2-4)
+└─1 segment[0] (2:3-2:4, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/06.txt") 1`] = `
+root[2] (1:1-2:2, 0-4)
+├─0 segment[1] (1:1-2:1, 0-3)
+│   └─0 characterEscape "\\n" (1:2-2:1, 1-3)
+└─1 segment[0] (2:1-2:2, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/07.txt") 1`] = `
+root[5] (1:1-1:15, 0-14)
+├─0 letter "d" (1:1-1:2, 0-1)
+├─1 letter "i" (1:2-1:3, 1-2)
+├─2 letter "s" (1:3-1:4, 2-3)
+├─3 letter "t" (1:4-1:5, 3-4)
+└─4 segment[9] (1:5-1:15, 4-14)
+    ├─0 letter "i" (1:6-1:7, 5-6)
+    ├─1 letter "n" (1:7-1:8, 6-7)
+    ├─2 letter "d" (1:8-1:9, 7-8)
+    ├─3 letter "e" (1:9-1:10, 8-9)
+    ├─4 letter "x" (1:10-1:11, 9-10)
+    ├─5 punctuationMark "." (1:11-1:12, 10-11)
+    ├─6 letter "m" (1:12-1:13, 11-12)
+    ├─7 letter "j" (1:13-1:14, 12-13)
+    └─8 letter "s" (1:14-1:15, 13-14)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/08.txt") 1`] = `
+root[5] (1:1-1:22, 0-21)
+├─0 letter "s" (1:1-1:2, 0-1)
+├─1 letter "r" (1:2-1:3, 1-2)
+├─2 letter "c" (1:3-1:4, 2-3)
+├─3 segment[5] (1:4-1:10, 3-9)
+│   ├─0 letter "p" (1:5-1:6, 4-5)
+│   ├─1 letter "a" (1:6-1:7, 5-6)
+│   ├─2 letter "g" (1:7-1:8, 6-7)
+│   ├─3 letter "e" (1:8-1:9, 7-8)
+│   └─4 letter "s" (1:9-1:10, 8-9)
+└─4 segment[10] (1:10-1:22, 9-21)
+    ├─0 characterEscape "[" (1:11-1:13, 10-12)
+    ├─1 letter "s" (1:13-1:14, 12-13)
+    ├─2 letter "l" (1:14-1:15, 13-14)
+    ├─3 letter "u" (1:15-1:16, 14-15)
+    ├─4 letter "g" (1:16-1:17, 15-16)
+    ├─5 punctuationMark "]" (1:17-1:18, 16-17)
+    ├─6 punctuationMark "." (1:18-1:19, 17-18)
+    ├─7 letter "m" (1:19-1:20, 18-19)
+    ├─8 letter "d" (1:20-1:21, 19-20)
+    └─9 letter "x" (1:21-1:22, 20-21)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/09.txt") 1`] = `
+root[2] (1:1-1:9, 0-8)
+├─0 punctuationMark "~" (1:1-1:2, 0-1)
+└─1 segment[6] (1:2-1:9, 1-8)
+    ├─0 punctuationMark "." (1:3-1:4, 2-3)
+    ├─1 letter "n" (1:4-1:5, 3-4)
+    ├─2 letter "p" (1:5-1:6, 4-5)
+    ├─3 letter "m" (1:6-1:7, 5-6)
+    ├─4 letter "r" (1:7-1:8, 6-7)
+    └─5 letter "c" (1:8-1:9, 7-8)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/10.txt") 1`] = `
+root[10] (1:1-1:24, 0-23)
+├─0 letter "p" (1:1-1:2, 0-1)
+├─1 letter "a" (1:2-1:3, 1-2)
+├─2 letter "c" (1:3-1:4, 2-3)
+├─3 letter "k" (1:4-1:5, 3-4)
+├─4 letter "a" (1:5-1:6, 4-5)
+├─5 letter "g" (1:6-1:7, 5-6)
+├─6 letter "e" (1:7-1:8, 6-7)
+├─7 letter "s" (1:8-1:9, 7-8)
+├─8 segment[1] (1:9-1:11, 8-10)
+│   └─0 wildcard "*" (1:10-1:11, 9-10)
+└─9 segment[12] (1:11-1:24, 10-23)
+    ├─0  letter "p" (1:12-1:13, 11-12)
+    ├─1  letter "a" (1:13-1:14, 12-13)
+    ├─2  letter "c" (1:14-1:15, 13-14)
+    ├─3  letter "k" (1:15-1:16, 14-15)
+    ├─4  letter "a" (1:16-1:17, 15-16)
+    ├─5  letter "g" (1:17-1:18, 16-17)
+    ├─6  letter "e" (1:18-1:19, 17-18)
+    ├─7  punctuationMark "." (1:19-1:20, 18-19)
+    ├─8  letter "j" (1:20-1:21, 19-20)
+    ├─9  letter "s" (1:21-1:22, 20-21)
+    ├─10 letter "o" (1:22-1:23, 21-22)
+    └─11 letter "n" (1:23-1:24, 22-23)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/11.txt") 1`] = `
+root[4] (1:1-1:13, 0-12)
+├─0 letter "s" (1:1-1:2, 0-1)
+├─1 letter "r" (1:2-1:3, 1-2)
+├─2 letter "c" (1:3-1:4, 2-3)
+└─3 segment[5] (1:4-1:13, 3-12)
+    ├─0 wildcard "*" (1:5-1:6, 4-5)
+    ├─1 punctuationMark "." (1:6-1:7, 5-6)
+    ├─2 bracketExpression[2] (1:7-1:11, 6-10)
+    │   ├─0 letter "c" (1:8-1:9, 7-8)
+    │   └─1 letter "m" (1:9-1:10, 8-9)
+    ├─3 letter "t" (1:11-1:12, 10-11)
+    └─4 letter "s" (1:12-1:13, 11-12)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/12.txt") 1`] = `
+root[5] (1:1-1:13, 0-12)
+├─0 letter "s" (1:1-1:2, 0-1)
+├─1 letter "r" (1:2-1:3, 1-2)
+├─2 letter "c" (1:3-1:4, 2-3)
+├─3 segment[1] (1:4-1:7, 3-6)
+│   └─0 globstar (1:5-1:7, 4-6)
+└─4 segment[5] (1:7-1:13, 6-12)
+    ├─0 wildcard "*" (1:8-1:9, 7-8)
+    ├─1 punctuationMark "." (1:9-1:10, 8-9)
+    ├─2 letter "m" (1:10-1:11, 9-10)
+    ├─3 letter "t" (1:11-1:12, 10-11)
+    └─4 letter "s" (1:12-1:13, 11-12)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/13.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 segment[1] (1:1-1:4, 0-3)
+    └─0 globstar (1:2-1:4, 1-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/14.txt") 1`] = `
+root[2] (1:1-1:6, 0-5)
+├─0 globstar (1:1-1:3, 0-2)
+└─1 segment[1] (1:3-1:6, 2-5)
+    └─0 globstar (1:4-1:6, 3-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/15.txt") 1`] = `
+root[3] (1:1-1:8, 0-7)
+├─0 segment[1] (1:1-1:4, 0-3)
+│   └─0 globstar (1:2-1:4, 1-3)
+├─1 segment[1] (1:4-1:7, 3-6)
+│   └─0 globstar (1:5-1:7, 4-6)
+└─2 segment[0] (1:7-1:8, 6-7)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/16.txt") 1`] = `
+root[2] (1:1-1:13, 0-12)
+├─0 globstar (1:1-1:3, 0-2)
+└─1 segment[9] (1:3-1:13, 2-12)
+    ├─0 letter "i" (1:4-1:5, 3-4)
+    ├─1 letter "n" (1:5-1:6, 4-5)
+    ├─2 letter "d" (1:6-1:7, 5-6)
+    ├─3 letter "e" (1:7-1:8, 6-7)
+    ├─4 letter "x" (1:8-1:9, 7-8)
+    ├─5 punctuationMark "." (1:9-1:10, 8-9)
+    ├─6 letter "m" (1:10-1:11, 9-10)
+    ├─7 letter "t" (1:11-1:12, 10-11)
+    └─8 letter "s" (1:12-1:13, 11-12)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/17.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 segment[3] (1:1-1:6, 0-5)
+    ├─0 letter "a" (1:2-1:3, 1-2)
+    ├─1 wildcard "**" (1:3-1:5, 2-4)
+    └─2 letter "b" (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/18.txt") 1`] = `
+root[3] (1:1-1:7, 0-6)
+├─0 negation "!" (1:1-1:2, 0-1)
+├─1 globstar (1:2-1:4, 1-3)
+└─2 segment[1] (1:4-1:7, 3-6)
+    └─0 globstar (1:5-1:7, 4-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/19.txt") 1`] = `
+root[3] (1:1-1:5, 0-4)
+├─0 negation "!" (1:1-1:2, 0-1)
+├─1 globstar (1:2-1:4, 1-3)
+└─2 segment[0] (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/20.txt") 1`] = `
+root[3] (1:1-1:8, 0-7)
+├─0 negation "!" (1:1-1:2, 0-1)
+├─1 segment[1] (1:2-1:5, 1-4)
+│   └─0 globstar (1:3-1:5, 2-4)
+└─2 segment[1] (1:5-1:8, 4-7)
+    └─0 globstar (1:6-1:8, 5-7)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/21.txt") 1`] = `
+root[6] (1:1-1:19, 0-18)
+├─0 negation "!" (1:1-1:2, 0-1)
+├─1 letter "s" (1:2-1:3, 1-2)
+├─2 letter "r" (1:3-1:4, 2-3)
+├─3 letter "c" (1:4-1:5, 3-4)
+├─4 segment[1] (1:5-1:8, 4-7)
+│   └─0 globstar (1:6-1:8, 5-7)
+└─5 segment[10] (1:8-1:19, 7-18)
+    ├─0 wildcard "*" (1:9-1:10, 8-9)
+    ├─1 punctuationMark "." (1:10-1:11, 9-10)
+    ├─2 letter "s" (1:11-1:12, 10-11)
+    ├─3 letter "p" (1:12-1:13, 11-12)
+    ├─4 letter "e" (1:13-1:14, 12-13)
+    ├─5 letter "c" (1:14-1:15, 13-14)
+    ├─6 punctuationMark "." (1:15-1:16, 14-15)
+    ├─7 letter "m" (1:16-1:17, 15-16)
+    ├─8 letter "t" (1:17-1:18, 16-17)
+    └─9 letter "s" (1:18-1:19, 17-18)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("segments/22.txt") 1`] = `
+root[4] (1:1-1:7, 0-6)
+├─0 text "日" (1:1-1:2, 0-1)
+├─1 text "本" (1:2-1:3, 1-2)
+├─2 text "語" (1:3-1:4, 2-3)
+└─3 segment[2] (1:4-1:7, 3-6)
+    ├─0 text "文" (1:5-1:6, 4-5)
+    └─1 text "件" (1:6-1:7, 5-6)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 wildcard "*" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/02.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 wildcard "***" (1:1-1:4, 0-3)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/03.txt") 1`] = `
+root[1] (1:1-1:5, 0-4)
+└─0 wildcard "****" (1:1-1:5, 0-4)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/04.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 wildcard "*" (1:1-1:2, 0-1)
+└─1 letter "a" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/05.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 letter "a" (1:1-1:2, 0-1)
+└─1 wildcard "*" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/06.txt") 1`] = `
+root[7] (1:1-1:8, 0-7)
+├─0 letter "i" (1:1-1:2, 0-1)
+├─1 letter "n" (1:2-1:3, 1-2)
+├─2 letter "d" (1:3-1:4, 2-3)
+├─3 letter "e" (1:4-1:5, 3-4)
+├─4 letter "x" (1:5-1:6, 4-5)
+├─5 punctuationMark "." (1:6-1:7, 5-6)
+└─6 wildcard "*" (1:7-1:8, 6-7)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/07.txt") 1`] = `
+root[26] (1:1-1:27, 0-26)
+├─0  letter "f" (1:1-1:2, 0-1)
+├─1  letter "l" (1:2-1:3, 1-2)
+├─2  letter "e" (1:3-1:4, 2-3)
+├─3  letter "x" (1:4-1:5, 3-4)
+├─4  punctuationMark "-" (1:5-1:6, 4-5)
+├─5  letter "d" (1:6-1:7, 5-6)
+├─6  letter "e" (1:7-1:8, 6-7)
+├─7  letter "v" (1:8-1:9, 7-8)
+├─8  letter "e" (1:9-1:10, 8-9)
+├─9  letter "l" (1:10-1:11, 9-10)
+├─10 letter "o" (1:11-1:12, 10-11)
+├─11 letter "p" (1:12-1:13, 11-12)
+├─12 letter "m" (1:13-1:14, 12-13)
+├─13 letter "e" (1:14-1:15, 13-14)
+├─14 letter "n" (1:15-1:16, 14-15)
+├─15 letter "t" (1:16-1:17, 15-16)
+├─16 punctuationMark "-" (1:17-1:18, 16-17)
+├─17 wildcard "*" (1:18-1:19, 17-18)
+├─18 punctuationMark "-" (1:19-1:20, 18-19)
+├─19 letter "e" (1:20-1:21, 19-20)
+├─20 letter "s" (1:21-1:22, 20-21)
+├─21 letter "m" (1:22-1:23, 21-22)
+├─22 punctuationMark "." (1:23-1:24, 22-23)
+├─23 letter "m" (1:24-1:25, 23-24)
+├─24 letter "j" (1:25-1:26, 24-25)
+└─25 letter "s" (1:26-1:27, 25-26)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/08.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 negation "!" (1:1-1:2, 0-1)
+└─1 wildcard "*" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/asterisk/09.txt") 1`] = `
+root[11] (1:1-1:13, 0-12)
+├─0  negation "!" (1:1-1:2, 0-1)
+├─1  wildcard "**" (1:2-1:4, 1-3)
+├─2  letter "i" (1:4-1:5, 3-4)
+├─3  letter "n" (1:5-1:6, 4-5)
+├─4  letter "d" (1:6-1:7, 5-6)
+├─5  letter "e" (1:7-1:8, 6-7)
+├─6  letter "x" (1:8-1:9, 7-8)
+├─7  punctuationMark "." (1:9-1:10, 8-9)
+├─8  letter "m" (1:10-1:11, 9-10)
+├─9  letter "t" (1:11-1:12, 10-11)
+└─10 letter "s" (1:12-1:13, 11-12)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/question-mark/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 wildcard "?" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/question-mark/02.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 wildcard "?" (1:1-1:2, 0-1)
+└─1 wildcard "?" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/question-mark/03.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 letter "q" (1:1-1:2, 0-1)
+└─1 wildcard "?" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/question-mark/04.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 wildcard "?" (1:1-1:2, 0-1)
+└─1 letter "q" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/question-mark/05.txt") 1`] = `
+root[12] (1:1-1:13, 0-12)
+├─0  letter "h" (1:1-1:2, 0-1)
+├─1  letter "e" (1:2-1:3, 1-2)
+├─2  letter "l" (1:3-1:4, 2-3)
+├─3  letter "l" (1:4-1:5, 3-4)
+├─4  letter "o" (1:5-1:6, 4-5)
+├─5  whitespace " " (1:6-1:7, 5-6)
+├─6  wildcard "?" (1:7-1:8, 6-7)
+├─7  letter "w" (1:8-1:9, 7-8)
+├─8  letter "o" (1:9-1:10, 8-9)
+├─9  letter "r" (1:10-1:11, 9-10)
+├─10 letter "l" (1:11-1:12, 10-11)
+└─11 letter "d" (1:12-1:13, 11-12)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/question-mark/06.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 negation "!" (1:1-1:2, 0-1)
+└─1 wildcard "?" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > pattern > should parse pattern content ("wildcards/question-mark/07.txt") 1`] = `
+root[4] (1:1-1:5, 0-4)
+├─0 negation "!" (1:1-1:2, 0-1)
+├─1 letter "a" (1:2-1:3, 1-2)
+├─2 letter "a" (1:3-1:4, 2-3)
+└─3 wildcard "?" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("all/01.txt") 1`] = `
+root[2] (1:1-1:5, 0-4)
+├─0 letter "b" (1:1-1:2, 0-1)
+└─1 rangeExpression[2] (1:2-1:5, 1-4)
+    ├─0 rangeStart[1] (1:2-1:3, 1-2)
+    │   └─0 digit 1 (1:2-1:3, 1-2)
+    └─1 rangeEnd[1] (1:4-1:5, 3-4)
+        └─0 digit 9 (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("all/02.txt") 1`] = `
+root[3] (1:1-1:12, 0-11)
+├─0 letter "h" (1:1-1:2, 0-1)
+├─1 characterClass "space" (1:2-1:11, 1-10)
+└─2 letter "i" (1:11-1:12, 10-11)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("all/03.txt") 1`] = `
+root[2] (1:1-1:13, 0-12)
+├─0 characterClass "ascii" (1:1-1:10, 0-9)
+└─1 rangeExpression[2] (1:10-1:13, 9-12)
+    ├─0 rangeStart[1] (1:10-1:11, 9-10)
+    │   └─0 digit 0 (1:10-1:11, 9-10)
+    └─1 rangeEnd[1] (1:12-1:13, 11-12)
+        └─0 digit 9 (1:12-1:13, 11-12)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/alnum.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "alnum" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/alpha.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "alpha" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/ascii.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "ascii" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/blank.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "blank" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/cntrl.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "cntrl" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/custom.txt") 1`] = `
+root[1] (1:1-1:11, 0-10)
+└─0 characterClass "custom" (1:1-1:11, 0-10)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/digit.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "digit" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/graph.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "graph" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/lower.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "lower" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/malformed/alnum.txt") 1`] = `
+root[7] (1:1-1:8, 0-7)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark ":" (1:2-1:3, 1-2)
+├─2 letter "a" (1:3-1:4, 2-3)
+├─3 letter "l" (1:4-1:5, 3-4)
+├─4 letter "n" (1:5-1:6, 4-5)
+├─5 letter "u" (1:6-1:7, 5-6)
+└─6 letter "m" (1:7-1:8, 6-7)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/malformed/alpha.txt") 1`] = `
+root[8] (1:1-1:9, 0-8)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark ":" (1:2-1:3, 1-2)
+├─2 letter "a" (1:3-1:4, 2-3)
+├─3 letter "l" (1:4-1:5, 3-4)
+├─4 letter "p" (1:5-1:6, 4-5)
+├─5 letter "h" (1:6-1:7, 5-6)
+├─6 letter "a" (1:7-1:8, 6-7)
+└─7 punctuationMark ":" (1:8-1:9, 7-8)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/malformed/unknown.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+└─1 punctuationMark ":" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/print.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "print" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/punct.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "punct" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/space.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "space" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/upper.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 characterClass "upper" (1:1-1:10, 0-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/word.txt") 1`] = `
+root[1] (1:1-1:9, 0-8)
+└─0 characterClass "word" (1:1-1:9, 0-8)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("character-class/xdigit.txt") 1`] = `
+root[1] (1:1-1:11, 0-10)
+└─0 characterClass "xdigit" (1:1-1:11, 0-10)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("collating-symbol/01.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 collatingSymbol "c" (1:1-1:6, 0-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("collating-symbol/02.txt") 1`] = `
+root[1] (1:1-1:7, 0-6)
+└─0 collatingSymbol "ch" (1:1-1:7, 0-6)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("collating-symbol/03.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 collatingSymbol "é" (1:1-1:6, 0-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("collating-symbol/04.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 collatingSymbol "." (1:1-1:6, 0-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("collating-symbol/malformed/01.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+└─1 punctuationMark "." (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("collating-symbol/malformed/02.txt") 1`] = `
+root[4] (1:1-1:5, 0-4)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "." (1:2-1:3, 1-2)
+├─2 letter "c" (1:3-1:4, 2-3)
+└─3 letter "h" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("collating-symbol/malformed/03.txt") 1`] = `
+root[5] (1:1-1:6, 0-5)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "." (1:2-1:3, 1-2)
+├─2 letter "c" (1:3-1:4, 2-3)
+├─3 letter "h" (1:4-1:5, 3-4)
+└─4 punctuationMark "." (1:5-1:6, 4-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("equivalence-class/01.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 equivalenceClass "e" (1:1-1:6, 0-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("equivalence-class/02.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 equivalenceClass "é" (1:1-1:6, 0-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("equivalence-class/03.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 equivalenceClass "=" (1:1-1:6, 0-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("equivalence-class/04.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 equivalenceClass "]" (1:1-1:6, 0-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("equivalence-class/malformed/01.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+└─1 punctuationMark "=" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("equivalence-class/malformed/02.txt") 1`] = `
+root[3] (1:1-1:4, 0-3)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "=" (1:2-1:3, 1-2)
+└─2 letter "e" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("equivalence-class/malformed/03.txt") 1`] = `
+root[4] (1:1-1:5, 0-4)
+├─0 punctuationMark "[" (1:1-1:2, 0-1)
+├─1 punctuationMark "=" (1:2-1:3, 1-2)
+├─2 letter "e" (1:3-1:4, 2-3)
+└─3 punctuationMark "=" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/character-escape/01.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 rangeExpression[2] (1:1-1:6, 0-5)
+    ├─0 rangeStart[1] (1:1-1:3, 0-2)
+    │   └─0 characterEscape "]" (1:1-1:3, 0-2)
+    └─1 rangeEnd[1] (1:4-1:6, 3-5)
+        └─0 characterEscape "_" (1:4-1:6, 3-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/control-character/01.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 controlCharacter "\\u0000" (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 controlCharacter "\\b" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/data/01.txt") 1`] = `
+root[1] (1:1-1:4, 0-5)
+└─0 rangeExpression[2] (1:1-1:4, 0-5)
+    ├─0 rangeStart[1] (1:1-1:2, 0-2)
+    │   └─0 text "😀" (1:1-1:2, 0-2)
+    └─1 rangeEnd[1] (1:3-1:4, 3-5)
+        └─0 text "🙏" (1:3-1:4, 3-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/data/02.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 text "β" (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 text "ώ" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/digit/01.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 digit 0 (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 digit 9 (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/hex-escape/01.txt") 1`] = `
+root[1] (1:1-1:10, 0-9)
+└─0 rangeExpression[2] (1:1-1:10, 0-9)
+    ├─0 rangeStart[1] (1:1-1:5, 0-4)
+    │   └─0 hexEscape "13" (1:1-1:5, 0-4)
+    └─1 rangeEnd[1] (1:6-1:10, 5-9)
+        └─0 hexEscape "26" (1:6-1:10, 5-9)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/letter/01.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 letter "a" (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 letter "z" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/letter/02.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 letter "A" (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 letter "Z" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/line-ending/01.txt") 1`] = `
+root[1] (1:1-3:1, 0-3)
+└─0 rangeExpression[2] (1:1-3:1, 0-3)
+    ├─0 rangeStart[1] (1:1-2:1, 0-1)
+    │   └─0 break (1:1-2:1, 0-1)
+    └─1 rangeEnd[1] (2:2-3:1, 2-3)
+        └─0 break (2:2-3:1, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/malformed/01.txt") 1`] = `
+root[2] (1:1-1:3, 0-2)
+├─0 letter "r" (1:1-1:2, 0-1)
+└─1 punctuationMark "-" (1:2-1:3, 1-2)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/negated/01.txt") 1`] = `
+root[2] (1:1-1:5, 0-4)
+├─0 negation "!" (1:1-1:2, 0-1)
+└─1 rangeExpression[2] (1:2-1:5, 1-4)
+    ├─0 rangeStart[1] (1:2-1:3, 1-2)
+    │   └─0 letter "a" (1:2-1:3, 1-2)
+    └─1 rangeEnd[1] (1:4-1:5, 3-4)
+        └─0 digit 9 (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/nul-escape/01.txt") 1`] = `
+root[1] (1:1-1:6, 0-5)
+└─0 rangeExpression[2] (1:1-1:6, 0-5)
+    ├─0 rangeStart[1] (1:1-1:3, 0-2)
+    │   └─0 nulEscape 0 (1:1-1:3, 0-2)
+    └─1 rangeEnd[1] (1:4-1:6, 3-5)
+        └─0 nulEscape 0 (1:4-1:6, 3-5)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/punctuation-mark/01.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 punctuationMark "-" (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 punctuationMark "-" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/punctuation-mark/02.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 punctuationMark "[" (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 punctuationMark "[" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/unicode-escape/01.txt") 1`] = `
+root[1] (1:1-1:14, 0-13)
+└─0 rangeExpression[2] (1:1-1:14, 0-13)
+    ├─0 rangeStart[1] (1:1-1:7, 0-6)
+    │   └─0 unicodeEscape "0000" (1:1-1:7, 0-6)
+    └─1 rangeEnd[1] (1:8-1:14, 7-13)
+        └─0 unicodeEscape "0020" (1:8-1:14, 7-13)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/whitespace/01.txt") 1`] = `
+root[1] (1:1-1:4, 0-3)
+└─0 rangeExpression[2] (1:1-1:4, 0-3)
+    ├─0 rangeStart[1] (1:1-1:2, 0-1)
+    │   └─0 whitespace " " (1:1-1:2, 0-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 whitespace " " (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("ranges/whitespace/02.txt") 1`] = `
+root[2] (1:1-1:4, 0-3)
+├─0 whitespace " " (1:1-1:2, 0-1)
+└─1 rangeExpression[2] (1:2-1:4, 1-3)
+    ├─0 rangeStart[1] (1:2-1:2, 1-1)
+    │   └─0 whitespace " " (1:2-1:2, 1-1)
+    └─1 rangeEnd[1] (1:3-1:4, 2-3)
+        └─0 whitespace " " (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/01.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 letter "e" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/02.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 text "日" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/03.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 punctuationMark "]" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/04.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 punctuationMark "*" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/05.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 negation "^" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/06.txt") 1`] = `
+root[1] (1:1-1:2, 0-1)
+└─0 negation "!" (1:1-1:2, 0-1)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/07.txt") 1`] = `
+root[3] (1:1-1:4, 0-3)
+├─0 letter "d" (1:1-1:2, 0-1)
+├─1 letter "e" (1:2-1:3, 1-2)
+└─2 letter "f" (1:3-1:4, 2-3)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/08.txt") 1`] = `
+root[4] (1:1-1:5, 0-4)
+├─0 punctuationMark "-" (1:1-1:2, 0-1)
+├─1 letter "a" (1:2-1:3, 1-2)
+├─2 letter "b" (1:3-1:4, 2-3)
+└─3 letter "c" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/09.txt") 1`] = `
+root[4] (1:1-1:5, 0-4)
+├─0 letter "a" (1:1-1:2, 0-1)
+├─1 letter "b" (1:2-1:3, 1-2)
+├─2 letter "c" (1:3-1:4, 2-3)
+└─3 punctuationMark "-" (1:4-1:5, 3-4)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/10.txt") 1`] = `
+root[12] (1:1-1:13, 0-12)
+├─0  letter "a" (1:1-1:2, 0-1)
+├─1  letter "b" (1:2-1:3, 1-2)
+├─2  letter "c" (1:3-1:4, 2-3)
+├─3  digit 1 (1:4-1:5, 3-4)
+├─4  digit 2 (1:5-1:6, 4-5)
+├─5  digit 3 (1:6-1:7, 5-6)
+├─6  punctuationMark "?" (1:7-1:8, 6-7)
+├─7  punctuationMark "*" (1:8-1:9, 7-8)
+├─8  punctuationMark "!" (1:9-1:10, 8-9)
+├─9  letter "X" (1:10-1:11, 9-10)
+├─10 letter "Y" (1:11-1:12, 10-11)
+└─11 letter "Z" (1:12-1:13, 11-12)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/11.txt") 1`] = `
+root[1] (1:1-2:1, 0-1)
+└─0 break (1:1-2:1, 0-1)
+`;
+
+exports[`integration:compile > set > should parse bracket expression content ("unstructured/12.txt") 1`] = `
+root[3] (1:1-2:2, 0-3)
+├─0 letter "x" (1:1-1:2, 0-1)
+├─1 break (1:2-2:1, 1-2)
+└─2 letter "z" (2:1-2:2, 2-3)
+`;

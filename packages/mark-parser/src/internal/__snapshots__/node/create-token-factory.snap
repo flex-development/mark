@@ -2,8 +2,10 @@
 
 exports[`unit:internal/createTokenFactory > token > should return new token 1`] = `
 {
+  "type": "eoc",
   "end": {
     "_bufferIndex": -1,
+    "_graphIndex": -1,
     "_index": 6,
     "column": 10,
     "line": 1,
@@ -11,11 +13,11 @@ exports[`unit:internal/createTokenFactory > token > should return new token 1`] 
   },
   "start": {
     "_bufferIndex": -1,
+    "_graphIndex": -1,
     "_index": 5,
     "column": 10,
     "line": 1,
     "offset": 9,
   },
-  "type": "eoc",
 }
 `;

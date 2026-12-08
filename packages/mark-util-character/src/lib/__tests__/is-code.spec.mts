@@ -12,14 +12,15 @@ describe('unit:lib/isCode', () => {
     expect(testSubject(import.meta.url)).to.be.false
   })
 
-  it('should return `true` if `value` is end-of-stream code', () => {
+  it('should return `true` if `value` is `codes.eos`', () => {
     expect(testSubject(codes.eos)).to.be.true
   })
 
   it.each<Parameters<typeof testSubject>>([
     [Number.NaN],
     [codes.break],
-    [codes.cr]
+    [codes.nul],
+    [codes.maxCodePoint]
   ])('should return `true` if `value` is a number (%#)', value => {
     expect(testSubject(value)).to.be.true
   })

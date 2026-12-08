@@ -11,8 +11,9 @@ import isCode from './is-code.mts'
 /**
  * Check whether a character code is an ASCII control character.
  *
- * An ***ASCII control*** is a character in the inclusive range `U+0000` NULL
- * (`NUL`) to `U+001F` (`US`), or `U+007F` (`DEL`).
+ * An ***ASCII control*** is a character in the
+ * inclusive range `U+0000` NULL (`NUL`) to `U+001F` (`US`),
+ * or `U+007F` (`DEL`).
  *
  * @see {@linkcode CodeCheck}
  *

@@ -1,0 +1,620 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`unit:parse > should return parse context (0) 1`] = `
+{
+  "constructs": {
+    "disable": {
+      "null": [],
+    },
+    "pattern": {
+      "33": [
+        {
+          "name": "patternNegation",
+          "previous": [Function bos],
+          "tokenize": [Function tokenizePatternNegation],
+        },
+      ],
+      "42": [
+        {
+          "resolveAll": [Function resolveAllAsterisk],
+          "tokenize": [Function tokenizeAsterisk],
+        },
+      ],
+      "47": [
+        {
+          "tokenize": [Function tokenizeSegment],
+        },
+      ],
+      "63": [
+        {
+          "tokenize": [Function tokenizeQuestionMark],
+        },
+      ],
+      "91": [
+        {
+          "name": "bracketExpression",
+          "tokenize": [Function tokenizeBracketExpression],
+        },
+      ],
+      "92": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+      ],
+    },
+    "set": {
+      "33": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+      "91": [
+        {
+          "name": "characterClass",
+          "tokenize": [Function tokenizeCharacterClass],
+        },
+        {
+          "name": "collatingSymbol",
+          "tokenize": [Function tokenizeCollatingSymbol],
+        },
+        {
+          "name": "equivalenceClass",
+          "tokenize": [Function tokenizeEquivalenceClass],
+        },
+      ],
+      "94": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+    },
+    "literal": {
+      "null": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+        {
+          "tokenize": [Function tokenizeDigit],
+        },
+        {
+          "tokenize": [Function tokenizeLetter],
+        },
+        {
+          "tokenize": [Function tokenizeLineEnding],
+        },
+        {
+          "tokenize": [Function tokenizeWhitespace],
+        },
+        {
+          "tokenize": [Function tokenizeControlCharacter],
+        },
+        {
+          "tokenize": [Function tokenizePunctuationMark],
+        },
+      ],
+    },
+  },
+  "pattern": [Function create],
+  "set": [Function create],
+  "literal": [Function create],
+}
+`;
+
+exports[`unit:parse > should return parse context (1) 1`] = `
+{
+  "constructs": {
+    "disable": {
+      "null": [
+        "characterClass",
+        "collatingSymbol",
+        "equivalenceClass",
+      ],
+    },
+    "pattern": {
+      "33": [
+        {
+          "name": "patternNegation",
+          "previous": [Function bos],
+          "tokenize": [Function tokenizePatternNegation],
+        },
+      ],
+      "42": [
+        {
+          "resolveAll": [Function resolveAllAsterisk],
+          "tokenize": [Function tokenizeAsterisk],
+        },
+      ],
+      "47": [
+        {
+          "tokenize": [Function tokenizeSegment],
+        },
+      ],
+      "63": [
+        {
+          "tokenize": [Function tokenizeQuestionMark],
+        },
+      ],
+      "91": [
+        {
+          "name": "bracketExpression",
+          "tokenize": [Function tokenizeBracketExpression],
+        },
+      ],
+      "92": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+      ],
+    },
+    "set": {
+      "33": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+      "91": [
+        {
+          "name": "characterClass",
+          "tokenize": [Function tokenizeCharacterClass],
+        },
+        {
+          "name": "collatingSymbol",
+          "tokenize": [Function tokenizeCollatingSymbol],
+        },
+        {
+          "name": "equivalenceClass",
+          "tokenize": [Function tokenizeEquivalenceClass],
+        },
+      ],
+      "94": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+    },
+    "literal": {
+      "null": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+        {
+          "tokenize": [Function tokenizeDigit],
+        },
+        {
+          "tokenize": [Function tokenizeLetter],
+        },
+        {
+          "tokenize": [Function tokenizeLineEnding],
+        },
+        {
+          "tokenize": [Function tokenizeWhitespace],
+        },
+        {
+          "tokenize": [Function tokenizeControlCharacter],
+        },
+        {
+          "tokenize": [Function tokenizePunctuationMark],
+        },
+      ],
+    },
+  },
+  "pattern": [Function create],
+  "set": [Function create],
+  "literal": [Function create],
+}
+`;
+
+exports[`unit:parse > should return parse context (2) 1`] = `
+{
+  "constructs": {
+    "disable": {
+      "null": [
+        "rangeExpression",
+        "characterClass",
+        "collatingSymbol",
+        "equivalenceClass",
+      ],
+    },
+    "pattern": {
+      "33": [
+        {
+          "name": "patternNegation",
+          "previous": [Function bos],
+          "tokenize": [Function tokenizePatternNegation],
+        },
+      ],
+      "42": [
+        {
+          "resolveAll": [Function resolveAllAsterisk],
+          "tokenize": [Function tokenizeAsterisk],
+        },
+      ],
+      "47": [
+        {
+          "tokenize": [Function tokenizeSegment],
+        },
+      ],
+      "63": [
+        {
+          "tokenize": [Function tokenizeQuestionMark],
+        },
+      ],
+      "91": [
+        {
+          "name": "bracketExpression",
+          "tokenize": [Function tokenizeBracketExpression],
+        },
+      ],
+      "92": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+      ],
+    },
+    "set": {
+      "33": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+      "91": [
+        {
+          "name": "characterClass",
+          "tokenize": [Function tokenizeCharacterClass],
+        },
+        {
+          "name": "collatingSymbol",
+          "tokenize": [Function tokenizeCollatingSymbol],
+        },
+        {
+          "name": "equivalenceClass",
+          "tokenize": [Function tokenizeEquivalenceClass],
+        },
+      ],
+      "94": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+    },
+    "literal": {
+      "null": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+        {
+          "tokenize": [Function tokenizeDigit],
+        },
+        {
+          "tokenize": [Function tokenizeLetter],
+        },
+        {
+          "tokenize": [Function tokenizeLineEnding],
+        },
+        {
+          "tokenize": [Function tokenizeWhitespace],
+        },
+        {
+          "tokenize": [Function tokenizeControlCharacter],
+        },
+        {
+          "tokenize": [Function tokenizePunctuationMark],
+        },
+      ],
+    },
+  },
+  "pattern": [Function create],
+  "set": [Function create],
+  "literal": [Function create],
+}
+`;
+
+exports[`unit:parse > should return parse context (3) 1`] = `
+{
+  "constructs": {
+    "disable": {
+      "null": [],
+    },
+    "pattern": {
+      "33": [
+        {
+          "name": "patternNegation",
+          "previous": [Function bos],
+          "tokenize": [Function tokenizePatternNegation],
+        },
+      ],
+      "42": [
+        {
+          "resolveAll": [Function resolveAllAsterisk],
+          "tokenize": [Function tokenizeAsterisk],
+        },
+      ],
+      "47": [
+        {
+          "tokenize": [Function tokenizeSegment],
+        },
+      ],
+      "63": [
+        {
+          "tokenize": [Function tokenizeQuestionMark],
+        },
+      ],
+      "91": [
+        {
+          "name": "bracketExpression",
+          "tokenize": [Function tokenizeBracketExpression],
+        },
+      ],
+      "92": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+      ],
+    },
+    "set": {
+      "33": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+      "91": [
+        {
+          "name": "characterClass",
+          "tokenize": [Function tokenizeCharacterClass],
+        },
+        {
+          "name": "collatingSymbol",
+          "tokenize": [Function tokenizeCollatingSymbol],
+        },
+        {
+          "name": "equivalenceClass",
+          "tokenize": [Function tokenizeEquivalenceClass],
+        },
+      ],
+      "94": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+    },
+    "literal": {
+      "null": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+        {
+          "tokenize": [Function tokenizeDigit],
+        },
+        {
+          "tokenize": [Function tokenizeLetter],
+        },
+        {
+          "tokenize": [Function tokenizeLineEnding],
+        },
+        {
+          "tokenize": [Function tokenizeWhitespace],
+        },
+        {
+          "tokenize": [Function tokenizeControlCharacter],
+        },
+        {
+          "tokenize": [Function tokenizePunctuationMark],
+        },
+      ],
+    },
+  },
+  "pattern": [Function create],
+  "set": [Function create],
+  "literal": [Function create],
+}
+`;
+
+exports[`unit:parse > should return parse context (4) 1`] = `
+{
+  "constructs": {
+    "disable": {
+      "null": [],
+    },
+    "pattern": {
+      "33": [
+        {
+          "name": "patternNegation",
+          "previous": [Function bos],
+          "tokenize": [Function tokenizePatternNegation],
+        },
+      ],
+      "42": [
+        {
+          "resolveAll": [Function resolveAllAsterisk],
+          "tokenize": [Function tokenizeAsterisk],
+        },
+      ],
+      "47": [
+        {
+          "tokenize": [Function tokenizeSegment],
+        },
+      ],
+      "63": [
+        {
+          "tokenize": [Function tokenizeQuestionMark],
+        },
+      ],
+      "91": [
+        {
+          "name": "bracketExpression",
+          "tokenize": [Function tokenizeBracketExpression],
+        },
+      ],
+      "92": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+      ],
+    },
+    "set": {
+      "33": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+      "91": [
+        {
+          "name": "characterClass",
+          "tokenize": [Function tokenizeCharacterClass],
+        },
+        {
+          "name": "collatingSymbol",
+          "tokenize": [Function tokenizeCollatingSymbol],
+        },
+        {
+          "name": "equivalenceClass",
+          "tokenize": [Function tokenizeEquivalenceClass],
+        },
+      ],
+      "94": [
+        {
+          "name": "bracketNegation",
+          "previous": [Function previousBracketNegation],
+          "tokenize": [Function tokenizeBracketNegation],
+        },
+      ],
+    },
+    "literal": {
+      "null": [
+        {
+          "tokenize": [Function tokenizeHexEscape],
+        },
+        {
+          "tokenize": [Function tokenizeNulEscape],
+        },
+        {
+          "tokenize": [Function tokenizeUnicodeEscape],
+        },
+        {
+          "tokenize": [Function tokenizeCharacterEscape],
+        },
+        {
+          "tokenize": [Function tokenizeDigit],
+        },
+        {
+          "tokenize": [Function tokenizeLetter],
+        },
+        {
+          "tokenize": [Function tokenizeLineEnding],
+        },
+        {
+          "tokenize": [Function tokenizeWhitespace],
+        },
+        {
+          "tokenize": [Function tokenizeControlCharacter],
+        },
+        {
+          "tokenize": [Function tokenizePunctuationMark],
+        },
+      ],
+    },
+  },
+  "pattern": [Function create],
+  "set": [Function create],
+  "literal": [Function create],
+}
+`;

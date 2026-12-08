@@ -35,7 +35,7 @@ const tt = {
   chunkComment: 'chunkComment',
   chunkContent: 'chunkContent',
   chunkDocument: 'chunkDocument',
-  chunkExpression: 'chunkExpression', // common chunk type for lang parsers.
+  chunkExpression: 'chunkExpression',
   chunkFlow: 'chunkFlow',
   chunkLanguage: 'chunkLanguage',
   chunkMarkdown: 'chunkMarkdown',

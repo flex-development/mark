@@ -38,7 +38,7 @@ const markdown: NormalizedExtension = {
   [constants.contentTypeDocument]: {
     [codes.asterisk]: list,
     [codes.plusSign]: list,
-    [codes.dash]: list,
+    [codes.hyphenMinus]: list,
     [codes.digit0]: list,
     [codes.digit1]: list,
     [codes.digit2]: list,
@@ -54,9 +54,9 @@ const markdown: NormalizedExtension = {
   [constants.contentTypeFlow]: {
     [codes.numberSign]: headingAtx,
     [codes.asterisk]: thematicBreak,
-    [codes.dash]: [setextUnderline, thematicBreak],
+    [codes.hyphenMinus]: [setextUnderline, thematicBreak],
     [codes.lessThan]: htmlFlow,
-    [codes.equalsTo]: setextUnderline,
+    [codes.equals]: setextUnderline,
     [codes.underscore]: thematicBreak,
     [codes.graveAccent]: codeFenced,
     [codes.tilde]: codeFenced

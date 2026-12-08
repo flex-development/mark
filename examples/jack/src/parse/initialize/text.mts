@@ -388,6 +388,7 @@ function resolveLineSuffixes(
            */
           const start: Place = {
             _bufferIndex,
+            _graphIndex: -1,
             _index: data.start._index + chunkIndex,
             column: data.end.column - size,
             line: data.end.line,

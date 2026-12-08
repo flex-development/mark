@@ -4,7 +4,6 @@ exports[`e2e:mark-parser > should expose public api 1`] = `
 [
   "createTokenizer",
   "preprocess",
-  "tokenize",
   "initialize",
 ]
 `;

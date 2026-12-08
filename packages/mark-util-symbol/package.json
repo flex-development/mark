@@ -57,8 +57,5 @@
   },
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
-  "devDependencies": {
-    "micromark-util-symbol": "2.0.1"
-  },
   "sideEffects": false
 }

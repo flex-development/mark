@@ -19,8 +19,4 @@ describe('unit:lib/htab', () => {
   it('should return `true` if `code` is `codes.ht`', () => {
     expect(testSubject(codes.ht)).to.be.true
   })
-
-  it('should return `true` if `code` is `codes.vht`', () => {
-    expect(testSubject(codes.horizontalTab)).to.be.true
-  })
 })

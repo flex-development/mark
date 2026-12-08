@@ -9,6 +9,7 @@ import type {
 } from '@flex-development/mark-parser'
 import type {
   CodeCheck,
+  CodePoint,
   CreateExtensions,
   CreateToken,
   Extensions,
@@ -29,6 +30,13 @@ interface Options {
    *  import('@flex-development/mark-util-character').streamBreak
    */
   break?: CodeCheck | null | undefined
+
+  /**
+   * The stream break code.
+   *
+   * @default codes.break
+   */
+  breakcode?: CodePoint | null | undefined
 
   /**
    * The name of the debug logger.

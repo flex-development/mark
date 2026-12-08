@@ -69,8 +69,8 @@ exports[`unit:mark-util-combine-extensions > should return combined extension (6
         "tokenize": [Function tokenizeConsumeThenSucc],
       },
       {
-        "add": "after",
         "tokenize": [Function tokenizeConsumeThenFail],
+        "add": "after",
       },
     ],
   },

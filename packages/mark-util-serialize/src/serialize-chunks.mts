@@ -4,7 +4,11 @@
  */
 
 import { chars, codes } from '@flex-development/mark-util-symbol'
-import type { Chunk, SerializeOptions } from '@flex-development/mark/parse'
+import type {
+  Chunk,
+  CodePoint,
+  SerializeOptions
+} from '@flex-development/mark/parse'
 import { ok } from 'devlop'
 
 /**
@@ -58,14 +62,14 @@ function serializeChunks(
      *
      * @const {Chunk | undefined} chunk
      */
-    const chunk: Chunk | undefined = [...chunks][index]
+    const chunk: Chunk | undefined = chunks[index]
 
     /**
      * The serialized chunk.
      *
-     * @var {string} value
+     * @var {string | undefined} value
      */
-    let value: string
+    let value: string | undefined
 
     ok(typeof chunk !== 'undefined', 'expected `chunk`')
 
@@ -82,10 +86,11 @@ function serializeChunks(
 
           break
         case chunk === codes.carriageReturnLineFeed:
-          value = chars.crlf
+          value = chars.carriageReturnLineFeed
           break
         case chunk === codes.bos:
         case chunk === codes.empty:
+        case chunk === codes.eos:
           value = chars.empty
           break
         case chunk === codes.carriageReturn:
@@ -101,9 +106,22 @@ function serializeChunks(
           if (!options.expandTabs && tab) continue
           value = chars.space
           break
+        case Array.isArray<CodePoint>(chunk):
+          value = chunk.map(pt => String.fromCodePoint(pt)).join(chars.empty)
+          break
         default:
           ok(typeof chunk === 'number', 'expected code point')
-          value = String.fromCodePoint(chunk)
+
+          // lookup the code in the dictionary.
+          for (const [seed, code] of Object.entries(codes)) {
+            if (chunk === code) {
+              value = chars[seed as keyof typeof codes]!
+              break
+            }
+          }
+
+          // use `String.fromCodePoint` if `chunk` is not in code dictionary.
+          value ??= String.fromCodePoint(chunk)
       }
     }
 

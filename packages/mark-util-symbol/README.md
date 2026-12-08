@@ -66,17 +66,18 @@ In browsers with [`esm.sh`][esmsh]:
 ## Use
 
 ```js
-import { chars, codes, constants, ev } from '@flex-development/mark-util-symbol'
+import { chars, codes, constants, ev, tt } from '@flex-development/mark-util-symbol'
 
 console.log(chars.at) // '@'
 console.log(codes.at) // 64
 console.log(constants.tabSize) // 2
 console.log(ev.enter) // 'enter'
+console.log(tt.eoc) // 'eoc'
 ```
 
 ## API
 
-This package exports the identifiers `chars`, `codes`, `constants`, and `ev`.\
+This package exports the identifiers `chars`, `codes`, `constants`, `ev`, and `tt`.\
 There is no default export.
 
 Each identifier is an object mapping strings to values.\

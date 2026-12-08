@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`unit:tt > should be token type dictionary 1`] = `
+{
+  "characterEscape": "characterEscape",
+  "characterEscapeValue": "characterEscapeValue",
+  "escapeMarker": "escapeMarker",
+  "hexEscape": "hexEscape",
+  "hexEscapeValue": "hexEscapeValue",
+  "nulEscape": "nulEscape",
+  "nulEscapeValue": "nulEscapeValue",
+  "unicodeEscape": "unicodeEscape",
+  "unicodeEscapeValue": "unicodeEscapeValue",
+}
+`;

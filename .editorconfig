@@ -41,6 +41,10 @@ switch_case_indent = true
 [*.snap]
 max_line_length = 130
 
+# plaintext
+[*.txt]
+insert_final_newline = false
+
 # yaml
 [{*.yaml,*.yml}]
 max_line_length = 100

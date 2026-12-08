@@ -3,6 +3,8 @@
  * @module mark/parse/interfaces/PreprocessOptions
  */
 
+import type { CodeCheck } from '@flex-development/mark/parse'
+
 /**
  * Options for configuring a preprocessor.
  */
@@ -11,6 +13,16 @@ interface PreprocessOptions {
    * Whether to preserve decoded empty string chunks.
    */
   allowEmptyChunk?: boolean | null | undefined
+
+  /**
+   * Check if a character code represents a line ending.
+   *
+   * @see {@linkcode CodeCheck}
+   *
+   * @default
+   *  import('@flex-development/mark-util-character').eol
+   */
+  eol?: CodeCheck | null | undefined
 
   /**
    * Whether to ignore byte order marks (BOMs).

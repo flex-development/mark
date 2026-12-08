@@ -2,35 +2,126 @@
 
 exports[`unit:createTokenizer > #effects.enter > should return open token 1`] = `
 {
-  "start": {
-    "_bufferIndex": -1,
-    "_index": 0,
-    "column": 1,
-    "line": 1,
-    "offset": 0,
-  },
   "type": "succ",
   "value": "ok",
+  "start": {
+    "line": 1,
+    "column": 1,
+    "offset": 0,
+    "_index": 0,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at beginning of stream 1`] = `
+{
+  "type": "succ",
+  "start": {
+    "line": 1,
+    "column": 1,
+    "offset": 0,
+    "_index": 0,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+  "end": {
+    "line": 1,
+    "column": 1,
+    "offset": 0,
+    "_index": 0,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at end of character code chunk 1`] = `
+{
+  "type": "succ",
+  "start": {
+    "line": 1,
+    "column": 2,
+    "offset": 1,
+    "_index": 1,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+  "end": {
+    "line": 1,
+    "column": 2,
+    "offset": 1,
+    "_index": 1,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at end of grapheme chunk 1`] = `
+{
+  "type": "succ",
+  "start": {
+    "line": 1,
+    "column": 3,
+    "offset": 4,
+    "_index": 1,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+  "end": {
+    "line": 1,
+    "column": 3,
+    "offset": 4,
+    "_index": 1,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at end of string chunk 1`] = `
+{
+  "type": "succ",
+  "start": {
+    "line": 1,
+    "column": 6,
+    "offset": 5,
+    "_index": 1,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+  "end": {
+    "line": 1,
+    "column": 6,
+    "offset": 5,
+    "_index": 1,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
 }
 `;
 
 exports[`unit:createTokenizer > #effects.exit > should return closed token 1`] = `
 {
-  "end": {
-    "_bufferIndex": -1,
-    "_index": 0,
-    "column": 1,
-    "line": 1,
-    "offset": 0,
-  },
-  "start": {
-    "_bufferIndex": -1,
-    "_index": 0,
-    "column": 1,
-    "line": 1,
-    "offset": 0,
-  },
   "type": "eoc",
+  "start": {
+    "line": 1,
+    "column": 1,
+    "offset": 0,
+    "_index": 0,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
+  "end": {
+    "line": 1,
+    "column": 1,
+    "offset": 0,
+    "_index": 0,
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+  },
 }
 `;
 

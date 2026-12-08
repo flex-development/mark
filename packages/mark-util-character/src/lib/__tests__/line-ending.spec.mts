@@ -17,9 +17,7 @@ describe('unit:lib/lineEnding', () => {
     ['carriageReturnLineFeed'],
     ['cr'],
     ['lf'],
-    ['lineFeed'],
-    ['ls'],
-    ['ps']
+    ['lineFeed']
   ])('should return `true` if `code` is line ending code (`codes.%s`)', key => {
     expect(testSubject(codes[key])).to.be.true
   })

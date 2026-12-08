@@ -96,6 +96,12 @@ const config = [
     }
   },
   {
+    files: ['packages/mark-util-symbol/src/chars.mts'],
+    rules: {
+      'unicorn/escape-case': [2, 'lowercase']
+    }
+  },
+  {
     files: ['packages/mark-util-symbol/src/codes.mts'],
     rules: {
       'sort-keys': 0

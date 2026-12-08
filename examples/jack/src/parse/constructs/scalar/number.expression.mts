@@ -1131,5 +1131,9 @@ function tokenizeSignOperator(
  *  Whether `code` is a sign operator
  */
 function sign(this: void, code: unknown): boolean {
-  return code === codes.plusSign || code === codes.dash
+  return (
+    code === codes.plusSign ||
+    code === codes.hyphenMinus ||
+    code === codes.minusSign
+  )
 }

@@ -80,7 +80,7 @@ root[1] (1:1-4:4, 0-43)
     │   ├─0 commentPadding (2:1-2:2, 3-4)
     │   ├─1 commentMarker "*" (2:2-2:3, 4-5)
     │   └─2 commentPadding (2:3-2:4, 5-6)
-    ├─3 code "{ hello: 'world' }*  ^" (2:4-3:11, 6-39)
+    ├─3 code "    { hello: 'world' }\\n      ^" (2:4-3:11, 6-39)
     │     lang: null
     │     meta: null
     ├─4 break (3:11-4:1, 39-40)

@@ -127,6 +127,8 @@ This package exports the following identifiers:
 
 There is no default export.
 
+**TODO**: update api documentation
+
 ### `asciiAlpha(code)`
 
 Check whether a character code represents an ASCII alpha (`a` through `z`, case insensitive).
@@ -413,13 +415,13 @@ or an ASCII punctuation (see [`asciiPunctuation`][api-ascii-punctuation]).
 
 See also:
 
-- <https://www.fileformat.info/info/unicode/category/Pc/list.htm>
-- <https://www.fileformat.info/info/unicode/category/Pd/list.htm>
-- <https://www.fileformat.info/info/unicode/category/Pe/list.htm>
-- <https://www.fileformat.info/info/unicode/category/Pf/list.htm>
-- <https://www.fileformat.info/info/unicode/category/Pi/list.htm>
-- <https://www.fileformat.info/info/unicode/category/Po/list.htm>
-- <https://www.fileformat.info/info/unicode/category/Ps/list.htm>
+- <https://www.compart.com/en/unicode/category/Pc>
+- <https://www.compart.com/en/unicode/category/Pd>
+- <https://www.compart.com/en/unicode/category/Pe>
+- <https://www.compart.com/en/unicode/category/Pf>
+- <https://www.compart.com/en/unicode/category/Pi>
+- <https://www.compart.com/en/unicode/category/Po>
+- <https://www.compart.com/en/unicode/category/Ps>
 
 #### Parameters
 
@@ -443,7 +445,7 @@ A ***Unicode whitespace*** is a character in the Unicode `Zs` (Separator, Space)
 
 See also:
 
-- <https://www.fileformat.info/info/unicode/category/Zs/list.htm>
+- <https://www.compart.com/en/unicode/category/Zs>
 
 #### Parameters
 
