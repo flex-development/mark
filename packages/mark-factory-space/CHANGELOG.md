@@ -1,3 +1,27 @@
+## [mark-factory-space@1.0.0-alpha.3](https://github.com/flex-development/mark/compare/mark-factory-space@1.0.0-alpha.2...mark-factory-space@1.0.0-alpha.3) (2026-12-08)
+
+### ⚠ BREAKING CHANGES
+
+- **examples:** `splat`
+- **examples:** `jack`
+
+### :robot: Continuous Integration
+
+- [[`b7508e0`](https://github.com/flex-development/mark/commit/b7508e0073dc76592ecc39682f56d9515e811b75)] **deps:** Bump actions/add-to-project from 2.0.0 to 2.0.1 ([#188](https://github.com/flex-development/mark/issues/188))
+- [[`f32e37f`](https://github.com/flex-development/mark/commit/f32e37f136f325c0fde57c80f27fd91115923e78)] **deps:** Bump actions/create-github-app-token from 3.3.0 to 3.4.0 ([#198](https://github.com/flex-development/mark/issues/198))
+- [[`dc68882`](https://github.com/flex-development/mark/commit/dc6888211f7476e2c43d3e7725cf2025531e1cb1)] **deps:** Bump actions/setup-node from 7.1.0 to 7.2.0 ([#204](https://github.com/flex-development/mark/issues/204))
+- [[`b6fb7ff`](https://github.com/flex-development/mark/commit/b6fb7ff281b121356f0e2c259f61c67850ac4662)] **deps:** Bump dprint/check from 2.5 to 2.7 ([#205](https://github.com/flex-development/mark/issues/205))
+- [[`e9e3ea7`](https://github.com/flex-development/mark/commit/e9e3ea7a931004e49b5f80bbdfda87fd74dbf2ed)] **deps:** Bump streetsidesoftware/cspell-action from 9.2.0 to 9.3.0 ([#202](https://github.com/flex-development/mark/issues/202))
+
+### :mechanical_arm: Refactors
+
+- [[`51806e8`](https://github.com/flex-development/mark/commit/51806e8274a3c04dff18620636766873c64cf025)] skip application
+
+### :white_check_mark: Testing
+
+- [[`ec97a49`](https://github.com/flex-development/mark/commit/ec97a49858c6238c597508b569827c2f3d6f6ce7)] **examples:** `jack`
+- [[`79ae6ee`](https://github.com/flex-development/mark/commit/79ae6ee6152255a94a2de17c4f93ad8278cd65b6)] **examples:** `splat`
+
 ## [mark-factory-space@1.0.0-alpha.2](https://github.com/flex-development/mark/compare/mark-factory-space@1.0.0-alpha.1...mark-factory-space@1.0.0-alpha.2) (2026-11-07)
 
 ### :robot: Continuous Integration
@@ -195,6 +219,7 @@
 - [[`a0a5161`](https://github.com/flex-development/mark/commit/a0a5161ad240e24930c68a91b0e721c61d1f5f2a)] **parse:** forbid token type `null`
 - [[`cde4845`](https://github.com/flex-development/mark/commit/cde4845c3550ee23279e61ff594962110c61713e)] **parse:** improvements
 - [[`d742e57`](https://github.com/flex-development/mark/commit/d742e57367980a39ee3bb87583cb1f80b5eacf0f)] **parse:** move `Numeric` to `core`
+
 
 
 
