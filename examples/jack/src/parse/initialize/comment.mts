@@ -1027,10 +1027,11 @@ function tokenizeComment(this: TokenizeContext, effects: Effects): State {
     if (md) md.next = token
     md = token
 
-    // tell the `markdown` tokenizer where normalized content starts.
-    // regions can "nibble" a prefix from margins.
-    // where a logical markdown line starts is defined here.
-    if (token.previous) markdown.defineSkip(token.start)
+    // define where normalized comment content starts on a new line.
+    // chunks on the same line do not redefine the skip point.
+    if (token.previous && token.previous.start.line !== token.start.line) {
+      markdown.defineSkip(token.start)
+    }
 
     // write the chunk to the child tokenizer.
     markdown.write(stream)

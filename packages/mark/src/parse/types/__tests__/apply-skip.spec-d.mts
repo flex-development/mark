@@ -13,10 +13,10 @@ describe('unit-d:parse/types/ApplySkip', () => {
   })
 
   describe('parameters', () => {
-    it('should be callable with [(Code | false | undefined)?]', () => {
+    it('should be callable with [(Code | undefined)?]', () => {
       expectTypeOf<TestSubject>()
         .parameters
-        .toEqualTypeOf<[(Code | false | undefined)?]>()
+        .toEqualTypeOf<[(Code | undefined)?]>()
     })
   })
 

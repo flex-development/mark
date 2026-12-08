@@ -936,10 +936,11 @@ function tokenizeComments(this: TokenizeContext, effects: Effects): State {
       // this inserts the chunk represented by `token` into the child stream.
       content = link(content, chunk)
 
-      // tell the child tokenizer where normalized content starts.
-      // comments can "nibble" a prefix from margins.
-      // where a logical comment line starts is defined here.
-      if (chunk.previous) comment.defineSkip(chunk.start)
+      // define where normalized comment content starts on a new line.
+      // chunks on the same line do not redefine the skip point.
+      if (chunk.previous && chunk.previous.start.line !== chunk.start.line) {
+        comment.defineSkip(chunk.start)
+      }
 
       // write the chunk to the child stream.
       comment.write(stream)

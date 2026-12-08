@@ -124,10 +124,14 @@ function subcontent(
        */
       const chunks: Chunk[] = context.sliceStream(current)
 
-      // tell the `child` tokenizer where the current line starts.
-      // since containers "nibble" a prefix from margins,
-      // where a line starts after that prefix is defined here.
-      if (current.previous) child.defineSkip(current.start)
+      // define where normalized content starts on a new line.
+      // chunks on the same line do not redefine the skip point.
+      if (
+        current.previous &&
+        current.previous.start.line !== current.start.line
+      ) {
+        child.defineSkip(current.start)
+      }
 
       // signal end of `child` stream.
       if (!current.next) chunks.push(codes.eos)

@@ -355,7 +355,7 @@ function createTokenizer(
    * @return {undefined}
    */
   function applySkip(this: void): undefined {
-    if (context.place.line in context.skips && context.place.column < 2) {
+    if (context.place.column < 2 && context.place.line in context.skips) {
       context.place.column = context.skips[context.place.line]!
       context.place.offset += context.place.column - 1
     }
@@ -629,6 +629,9 @@ function createTokenizer(
     // allow users to prepare for code consumption.
     context.hooks.beforeConsume?.call(context, code, context.place)
 
+    // apply potential skip.
+    context.applySkip(code)
+
     /**
      * The width of {@linkcode code}.
      *
@@ -647,7 +650,6 @@ function createTokenizer(
         context.place.column = 1
         context.place.line++
         context.place.offset += code === codes.carriageReturnLineFeed ? 2 : 1
-        context.applySkip(code)
         context.debug('position after eol: %o', context.place)
       } else if (!context.break(code) || context.moveOnBreak) {
         context.place.column++
@@ -813,7 +815,6 @@ function createTokenizer(
    */
   function defineSkip(this: void, point: Point): undefined {
     context.skips[point.line] = point.column
-    context.applySkip()
     return void context.debug('position: define skip: `%j`', point)
   }
 
@@ -838,6 +839,9 @@ function createTokenizer(
 
     // allow users to do something before entering a token.
     context.hooks.beforeEnter?.call(context, type, fields)
+
+    // apply potential skip.
+    context.applySkip()
 
     /**
      * Where the token starts.
@@ -1237,9 +1241,7 @@ function createTokenizer(
 
       stack = lastStack
 
-      self.applySkip(false)
       self.hooks.afterRestore?.call(self)
-
       return void self.debug('restore: %o', self.place)
     }
   }

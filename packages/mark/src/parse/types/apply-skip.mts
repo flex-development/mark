@@ -12,11 +12,10 @@ import type { Code } from '@flex-development/mark/parse'
  *
  * @this {void}
  *
- * @param {Code | false | undefined} [code]
- *  The character code being consumed, if any,
- *  or `false` if the skip is being applied during state restoration
+ * @param {Code | undefined} [code]
+ *  The character code being consumed
  * @return {undefined}
  */
-type ApplySkip = (this: void, code?: Code | false | undefined) => undefined
+type ApplySkip = (this: void, code?: Code | undefined) => undefined
 
 export type { ApplySkip as default }
