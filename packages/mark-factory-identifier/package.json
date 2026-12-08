@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/mark-factory-identifier",
   "description": "mark factory to parse identifiers",
-  "version": "0.0.0",
+  "version": "1.0.0-alpha.1",
   "keywords": [
     "factory",
     "id-continue",
@@ -55,9 +55,9 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "dependencies": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.15",
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.2",
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.15",
+    "@flex-development/mark": "workspace:1.0.0-alpha.16",
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.3",
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16",
     "devlop": "1.1.0"
   },
   "sideEffects": false

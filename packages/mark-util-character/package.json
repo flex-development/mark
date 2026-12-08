@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/mark-util-character",
   "description": "mark utility to handle character codes",
-  "version": "2.0.0-alpha.2",
+  "version": "2.0.0-alpha.3",
   "keywords": [
     "character",
     "charcode",
@@ -58,8 +58,8 @@
   },
   "types": "./dist/index.d.mts",
   "dependencies": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.15",
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.15"
+    "@flex-development/mark": "workspace:1.0.0-alpha.16",
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
   },
   "sideEffects": false
 }
