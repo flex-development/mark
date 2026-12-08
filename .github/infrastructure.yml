@@ -28,6 +28,7 @@ branches:
           - context: artifacts (@flex-development/mark-factory-markers)
           - context: artifacts (@flex-development/mark-factory-space)
           - context: artifacts (@flex-development/mark-parser)
+          - context: artifacts (@flex-development/mark-record-escapes)
           - context: artifacts (@flex-development/mark-util-character)
           - context: artifacts (@flex-development/mark-util-chunked)
           - context: artifacts (@flex-development/mark-util-combine-extensions)
@@ -46,6 +47,7 @@ branches:
           - context: codecov/project/mark-factory-markers
           - context: codecov/project/mark-factory-space
           - context: codecov/project/mark-parser
+          - context: codecov/project/mark-record-escapes
           - context: codecov/project/mark-util-character
           - context: codecov/project/mark-util-chunked
           - context: codecov/project/mark-util-combine-extensions
@@ -127,6 +129,9 @@ labels:
     color: c6cde1
   - name: package:mark-parser
     description: '@flex-development/mark-parser'
+    color: c6cde1
+  - name: package:mark-record-escapes
+    description: '@flex-development/mark-record-escapes'
     color: c6cde1
   - name: package:mark-util-character
     description: '@flex-development/mark-util-character'

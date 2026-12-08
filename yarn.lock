@@ -2137,7 +2137,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark@workspace:1.0.0-alpha.15, @flex-development/mark@workspace:packages/mark":
+"@flex-development/mark@workspace:*, @flex-development/mark@workspace:packages/mark":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark@workspace:packages/mark"
   dependencies:

@@ -127,7 +127,7 @@
     "vitest": "5.1.2"
   },
   "resolutions": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.15",
+    "@flex-development/mark": "workspace:*",
     "@typescript-eslint/eslint-plugin": "8.75.0",
     "@typescript-eslint/parser": "8.75.0",
     "rolldown": "1.4.0"
