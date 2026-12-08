@@ -12,11 +12,12 @@ describe('unit:lib/idContinue', () => {
     expect(testSubject(codes.questionMark)).to.be.false
   })
 
-  it.each<Parameters<typeof testSubject>>([
-    [codes.dollarSign],
-    [codes.uppercaseA],
-    [codes.lowercaseO]
-  ])('should return `true` if `code` can continue identifier', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['dollarSign'],
+    ['lowercaseA'],
+    ['underscore'],
+    ['uppercaseA']
+  ])('should return `true` if `code` can continue identifier (codes.%s)', k => {
+    expect(testSubject(codes[k])).to.be.true
   })
 })

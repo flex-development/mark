@@ -6,6 +6,7 @@
 import { eos } from '@flex-development/mark-util-character'
 import type {
   Code,
+  ContentType,
   Effects,
   InitialConstruct,
   State,
@@ -118,19 +119,20 @@ function tokenizePattern(this: TokenizeContext, effects: Effects): State {
       effects.enter(tt.eoc)
       effects.consume(code)
       effects.exit(tt.eoc)
-
-      return eat
+      return void code
     }
 
-    // start a new literal container.
-    effects.enter(tt.literal)
+    /**
+     * The content type of the new chunk.
+     *
+     * @const {ContentType} contentType
+     */
+    const contentType: ContentType = constants.contentTypeLiteral
 
     // start a new chunk.
-    chunk = effects.enter(tt.chunkLiteral, {
-      contentType: constants.contentTypeLiteral
-    })
+    chunk = effects.enter(tt.chunkLiteral, { contentType })
 
-    // consume the current code.
+    // consume the current code and recheck constructs.
     return swallow(code)
   }
 
@@ -159,7 +161,6 @@ function tokenizePattern(this: TokenizeContext, effects: Effects): State {
    */
   function dump(this: void): undefined {
     assert(chunk, 'expected current chunk')
-    chunk = undefined
-    return effects.exit(tt.chunkLiteral), void effects.exit(tt.literal)
+    return chunk = undefined, void effects.exit(tt.chunkLiteral)
   }
 }

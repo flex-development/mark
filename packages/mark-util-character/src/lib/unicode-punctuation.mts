@@ -7,10 +7,10 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code represents Unicode punctuation.
+ * Check whether a character code represents a Unicode punctuation mark.
  *
- * A ***Unicode punctuation*** is a character in the
- * following Unicode categories:
+ * A ***Unicode punctuation*** mark is a character in one of the following
+ * categories:
  *
  * - `Pc` (Punctuation, Connector)
  * - `Pd` (Punctuation, Dash)
@@ -20,16 +20,14 @@ import checker from './checker.mts'
  * - `Po` (Punctuation, Other)
  * - `Ps` (Punctuation, Open)
  *
- * or an ASCII punctuation (see {@linkcode asciiPunctuation}).
- *
  * @see {@linkcode CodeCheck}
- * @see https://www.fileformat.info/info/unicode/category/Pc/list.htm
- * @see https://www.fileformat.info/info/unicode/category/Pd/list.htm
- * @see https://www.fileformat.info/info/unicode/category/Pe/list.htm
- * @see https://www.fileformat.info/info/unicode/category/Pf/list.htm
- * @see https://www.fileformat.info/info/unicode/category/Pi/list.htm
- * @see https://www.fileformat.info/info/unicode/category/Po/list.htm
- * @see https://www.fileformat.info/info/unicode/category/Ps/list.htm
+ * @see https://www.compart.com/en/unicode/category/Pc
+ * @see https://www.compart.com/en/unicode/category/Pd
+ * @see https://www.compart.com/en/unicode/category/Pe
+ * @see https://www.compart.com/en/unicode/category/Pf
+ * @see https://www.compart.com/en/unicode/category/Pi
+ * @see https://www.compart.com/en/unicode/category/Po
+ * @see https://www.compart.com/en/unicode/category/Ps
  *
  * @this {void}
  *
@@ -38,6 +36,6 @@ import checker from './checker.mts'
  * @return {boolean}
  *  Whether the character code matches
  */
-const unicodePunctuation: CodeCheck = checker(/\p{P}|\p{S}/u)
+const unicodePunctuation: CodeCheck = checker(/\p{P}/u)
 
 export default unicodePunctuation

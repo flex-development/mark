@@ -13,7 +13,7 @@ describe('unit:internal/nil', () => {
   })
 
   it('should return `true` if `value` is `null`', () => {
-    expect(testSubject(codes.eof)).to.be.true
+    expect(testSubject(codes.eos)).to.be.true
   })
 
   it('should return `true` if `value` is `undefined`', () => {

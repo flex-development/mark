@@ -14,7 +14,7 @@ import checker from './checker.mts'
  * - `U+0021` EXCLAMATION MARK (`!`) to `U+002F` SLASH (`/`)
  * - `U+003A` COLON (`:`) to `U+0040` AT SIGN (`@`)
  * - `U+005B` LEFT SQUARE BRACKET (`[`) to `U+0060` GRAVE ACCENT (`` ` ``)
- * - `U+007B` LEFT CURLY BRACE (`{`) to `U+007E` TILDE (`~`)
+ * - `U+007B` LEFT CURLY BRACKET (`{`) to `U+007E` TILDE (`~`)
  *
  * @see {@linkcode CodeCheck}
  *

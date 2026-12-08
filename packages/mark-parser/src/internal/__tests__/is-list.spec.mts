@@ -17,7 +17,7 @@ describe('unit:internal/isList', () => {
   })
 
   it.each<Parameters<typeof testSubject>>([
-    [[codes.eof]],
+    [[codes.eos]],
     [new Set(['0', '1', 'false', 'true'])]
   ])('should return `true` if `value` is a list (%#)', value => {
     expect(testSubject(value)).to.be.true

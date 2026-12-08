@@ -9,8 +9,10 @@
  * @enum {number | string}
  */
 const constants = {
+  contentTypeList: 'list',
   contentTypeLiteral: 'literal',
   contentTypePattern: 'pattern',
+  contentTypeSet: 'set',
   tabSize: 2
 } as const
 

@@ -27,14 +27,18 @@ function snapshotEvents(this: void, events: Event[]): [EventType, Token][] {
       event === ev.enter &&
       token.type !== tt.bracketExpression &&
       token.type !== tt.characterClass &&
+      token.type !== tt.characterEscape &&
       token.type !== tt.collatingSymbol &&
       token.type !== tt.eoc &&
       token.type !== tt.equivalenceClass &&
-      token.type !== tt.escape &&
       token.type !== tt.escapeMarker &&
-      token.type !== tt.literal &&
+      token.type !== tt.hexEscape &&
+      token.type !== tt.nulEscape &&
+      token.type !== tt.rangeEnd &&
       token.type !== tt.rangeExpression &&
+      token.type !== tt.rangeStart &&
       token.type !== tt.segment &&
+      token.type !== tt.unicodeEscape &&
       !Object.prototype.hasOwnProperty.call(token, 'value')
     ) {
       token.value = self.sliceSerialize(token)

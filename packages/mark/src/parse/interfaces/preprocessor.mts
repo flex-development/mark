@@ -8,11 +8,12 @@ import type {
   Code,
   Encoding,
   FileLike,
+  Grapheme,
   Value
 } from '@flex-development/mark/parse'
 
 /**
- * Turn a code, file, or value into chunks.
+ * Turn input into chunks.
  *
  * @see {@linkcode Chunk}
  * @see {@linkcode Code}
@@ -30,12 +31,13 @@ interface Preprocessor<T extends Chunk = Chunk> {
    * @see {@linkcode Code}
    * @see {@linkcode Encoding}
    * @see {@linkcode FileLike}
+   * @see {@linkcode Grapheme}
    * @see {@linkcode Value}
    *
    * @this {void}
    *
-   * @param {Code | FileLike | Value | undefined} value
-   *  The code, file, or value to preprocess
+   * @param {Code | FileLike | Grapheme | Value | undefined} value
+   *  The code, file, grapheme, or value to preprocess
    * @param {Encoding | null | undefined} encoding
    *  The character encoding to use when `value`
    *  or its contents is an {@linkcode Uint8Array}
@@ -46,7 +48,7 @@ interface Preprocessor<T extends Chunk = Chunk> {
    */
   (
     this: void,
-    value: Code | FileLike | Value | undefined,
+    value: Code | FileLike | Grapheme | Value | undefined,
     encoding: Encoding | null | undefined,
     end: true
   ): [...NonNullable<T>[], null]
@@ -57,12 +59,13 @@ interface Preprocessor<T extends Chunk = Chunk> {
    * @see {@linkcode Code}
    * @see {@linkcode Encoding}
    * @see {@linkcode FileLike}
+   * @see {@linkcode Grapheme}
    * @see {@linkcode Value}
    *
    * @this {void}
    *
-   * @param {Code | FileLike | Value | undefined} value
-   *  The code, file, or value to preprocess
+   * @param {Code | FileLike | Grapheme | Value | undefined} value
+   *  The code, file, grapheme, or value to preprocess
    * @param {Encoding | null | undefined} encoding
    *  The character encoding to use when `value`
    *  or its contents is an {@linkcode Uint8Array}
@@ -73,7 +76,7 @@ interface Preprocessor<T extends Chunk = Chunk> {
    */
   (
     this: void,
-    value: Code | FileLike | Value | undefined,
+    value: Code | FileLike | Grapheme | Value | undefined,
     encoding?: Encoding | null | undefined,
     end?: false | null | undefined
   ): NonNullable<T>[]
@@ -84,12 +87,13 @@ interface Preprocessor<T extends Chunk = Chunk> {
    * @see {@linkcode Code}
    * @see {@linkcode Encoding}
    * @see {@linkcode FileLike}
+   * @see {@linkcode Grapheme}
    * @see {@linkcode Value}
    *
    * @this {void}
    *
-   * @param {Code | FileLike | Value | undefined} value
-   *  The code, file, or value to preprocess
+   * @param {Code | FileLike | Grapheme | Value | undefined} value
+   *  The code, file, grapheme, or value to preprocess
    * @param {Encoding | null | undefined} [encoding]
    *  The character encoding to use when `value`
    *  or its contents is an {@linkcode Uint8Array}
@@ -100,7 +104,7 @@ interface Preprocessor<T extends Chunk = Chunk> {
    */
   (
     this: void,
-    value: Code | FileLike | Value | undefined,
+    value: Code | FileLike | Grapheme | Value | undefined,
     encoding?: Encoding | null | undefined,
     end?: boolean | null | undefined
   ): T[]

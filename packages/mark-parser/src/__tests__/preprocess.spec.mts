@@ -9,6 +9,7 @@ import type {
   Code,
   Encoding,
   FileLike,
+  Grapheme,
   PreprocessOptions,
   Preprocessor,
   Value
@@ -31,31 +32,90 @@ describe('unit:preprocess', () => {
   })
 
   describe('preprocessor', () => {
-    it.each<[
-      value: Code | FileLike | Value | undefined,
+    describe('codes', () => {
+      it.each<[
+        value: Code,
+        end?: boolean | null | undefined,
+        options?: PreprocessOptions | null | undefined
+      ]>([
+        [codes.eos],
+        [codes.empty],
+        [codes.break],
+        [codes.eos, true],
+        [codes.break, true],
+        [codes.empty, true],
+        [codes.empty, undefined, { allowEmptyChunk: true }],
+        [codes.empty, true, { allowEmptyChunk: true }]
+      ])('should return chunk list (%#)', (value, end, options) => {
+        void test(value, undefined, end, options)
+      })
+    })
+
+    describe('graphemes', () => {
+      it.each<[value: Grapheme, end?: boolean | null | undefined]>([
+        [[128075, 127998]],
+        [[128077, 127998], true]
+      ])('should return chunk list (%#)', (value, end) => {
+        void test(value, undefined, end)
+      })
+    })
+
+    describe('files', () => {
+      it.each<[
+        value: FileLike,
+        end?: boolean | null | undefined,
+        options?: PreprocessOptions | null | undefined
+      ]>([
+        [{ value: Buffer.from(chars.nul) }, true],
+        [{ value: chars.nul }, true, { nul: false }],
+        [{ value: chars.bom }, true, { ignoreBOM: true }],
+        [{ value: chars.ls }, false, { eol: code => code === codes.ls }],
+        [{ value: Buffer.from(`${chars.bom}hello 👋🏾${chars.ht}world 🌎`) }]
+      ])('should return chunk list (%#)', (value, end, options) => {
+        void test(value, 'utf8', end, options)
+      })
+    })
+
+    describe('values', () => {
+      it.each<[
+        value: Value,
+        end?: boolean | null | undefined,
+        options?: PreprocessOptions | null | undefined
+      ]>([
+        [chars.empty],
+        [chars.empty, true, { allowEmptyChunk: true }],
+        [chars.lf + chars.cr, true],
+        [chars.cr + chars.lowercaseH],
+        [chars.cr + chars.lf + chars.lowercaseA + chars.lowercaseB],
+        [Buffer.from(`👋🏾hello${chars.ht}world🌎`), null, { tabSize: 4 }],
+        [Buffer.from('--debug=true --pizza-type meat --small')]
+      ])('should return chunk list (%#)', (value, end, options) => {
+        void test(value, 'utf8', end, options)
+      })
+    })
+
+    /**
+     * @this {void}
+     *
+     * @param {Code | FileLike | Grapheme | Value | undefined} value
+     *  The code, file, grapheme, or value to preprocess
+     * @param {Encoding | null | undefined} [encoding]
+     *  The character encoding to use when `value`
+     *  or its contents is {@linkcode Uint8Array}
+     * @param {boolean | null | undefined} [end]
+     *  Whether the end of stream has been reached
+     * @param {PreprocessOptions | null | undefined} [options]
+     *  The options for creating the preprocessor
+     * @return {undefined}
+     */
+    function test(
+      this: void,
+      value: Code | FileLike | Grapheme | Value | undefined,
+      encoding?: Encoding | null | undefined,
       end?: boolean | null | undefined,
       options?: PreprocessOptions | null | undefined
-    ]>([
-      [codes.break],
-      [codes.empty],
-      [codes.empty, true, { allowEmptyChunk: true }],
-      [codes.eos, true],
-      [chars.empty],
-      [chars.empty, true, { allowEmptyChunk: true }],
-      [chars.bom, true],
-      [chars.bom, true, { ignoreBOM: true }],
-      [chars.nul, true],
-      [chars.nul, true, { nul: false }],
-      [chars.ls],
-      [chars.lf + chars.cr, true],
-      [chars.cr + chars.lowercaseH],
-      [chars.cr + chars.lf + chars.lowercaseA + chars.lowercaseB],
-      [{ value: Buffer.from('hello 👋' + chars.ht + 'world 🌎') }],
-      [Buffer.from('hello' + chars.ht + 'world'), null, { tabSize: 4 }],
-      [Buffer.from('--debug=true --pizza-type meat --small')]
-    ])('should return chunk list (%#)', (value, end, options) => {
+    ): undefined {
       // Arrange
-      const encoding: Encoding | null | undefined = 'utf8'
       const subject: Preprocessor = testSubject(options)
 
       // Act
@@ -68,12 +128,15 @@ describe('unit:preprocess', () => {
       if (end) expect(result.at(-1)).to.eq(codes.eos)
 
       // Expect (conditional, decode)
-      if (typeof value === 'string' || value && typeof value === 'object') {
+      if (
+        typeof value === 'string' ||
+        value && typeof value === 'object' && !Array.isArray(value)
+      ) {
         expect(decode).toHaveBeenCalledExactlyOnceWith(value, encoding)
       }
 
       // Expect (snapshot)
-      expect(result).toMatchSnapshot()
-    })
+      return void expect(result).toMatchSnapshot()
+    }
   })
 })

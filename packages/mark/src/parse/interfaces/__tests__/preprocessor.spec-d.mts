@@ -7,6 +7,7 @@ import type {
   Code,
   Encoding,
   FileLike,
+  Grapheme,
   Value
 } from '@flex-development/mark/parse'
 import { describe, expectTypeOf, it } from 'vitest'
@@ -18,10 +19,10 @@ describe('unit-d:parse/interfaces/Preprocessor', () => {
   })
 
   describe('parameters', () => {
-    it('should be callable with [Code | FileLike | Value | undefined, Encoding | null | undefined, true]', () => {
+    it('should be callable with [Code | FileLike | Grapheme | Value | undefined, Encoding | null | undefined, true]', () => {
       // Arrange
       type Expect = [
-        value: Code | FileLike | Value | undefined,
+        value: Code | FileLike | Grapheme | Value | undefined,
         encoding: Encoding | null | undefined,
         end: true
       ]
@@ -30,10 +31,10 @@ describe('unit-d:parse/interfaces/Preprocessor', () => {
       expectTypeOf<TestSubject>().parameters.extract<Expect>().not.toBeNever()
     })
 
-    it('should be callable with [Code | FileLike | Value | undefined, (Encoding | null | undefined)?, (boolean | null | undefined)?]', () => {
+    it('should be callable with [Code | FileLike | Grapheme | Value | undefined, (Encoding | null | undefined)?, (boolean | null | undefined)?]', () => {
       // Arrange
       type Expect = [
-        value: Code | FileLike | Value | undefined,
+        value: Code | FileLike | Grapheme | Value | undefined,
         encoding?: Encoding | null | undefined,
         end?: boolean | null | undefined
       ]
@@ -42,10 +43,10 @@ describe('unit-d:parse/interfaces/Preprocessor', () => {
       expectTypeOf<TestSubject>().parameters.extract<Expect>().not.toBeNever()
     })
 
-    it('should be callable with [Code | FileLike | Value | undefined, (Encoding | null | undefined)?, (false | null | undefined)?]', () => {
+    it('should be callable with [Code | FileLike | Grapheme | Value | undefined, (Encoding | null | undefined)?, (false | null | undefined)?]', () => {
       // Arrange
       type Expect = [
-        value: Code | FileLike | Value | undefined,
+        value: Code | FileLike | Grapheme | Value | undefined,
         encoding?: Encoding | null | undefined,
         end?: false | null | undefined
       ]

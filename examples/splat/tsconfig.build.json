@@ -6,7 +6,10 @@
     "rootDir": "src"
   },
   "extends": "../../tsconfig.build.json",
-  "files": ["typings/@flex-development/mark/parse/index.d.mts"],
+  "files": [
+    "typings/@flex-development/mark/ast/index.d.mts",
+    "typings/@flex-development/mark/parse/index.d.mts"
+  ],
   "include": ["src/**/**.mts"],
   "references": [
     {
@@ -19,7 +22,13 @@
       "path": "../../packages/mark-factory-space/tsconfig.build.json"
     },
     {
+      "path": "../../packages/mark-compiler/tsconfig.build.json"
+    },
+    {
       "path": "../../packages/mark-parser/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/mark-record-escapes/tsconfig.build.json"
     },
     {
       "path": "../../packages/mark-util-character/tsconfig.build.json"

@@ -11,15 +11,9 @@ import type TestSubject from '../construct-record.mts'
 describe('unit-d:parse/interfaces/ConstructRecord', () => {
   type Value = Nilable<ConstructPack>
 
-  it('should match [[x: Numeric]: ConstructPack | null | undefined]', () => {
+  it('should match [[x: CodePoint]: ConstructPack | null | undefined]', () => {
     expectTypeOf<TestSubject>()
-      .toHaveProperty('42')
-      .toEqualTypeOf<Value>()
-  })
-
-  it('should match [[x: number]: ConstructPack | null | undefined]', () => {
-    expectTypeOf<TestSubject>()
-      .toHaveProperty(32)
+      .toHaveProperty(13)
       .toEqualTypeOf<Value>()
   })
 

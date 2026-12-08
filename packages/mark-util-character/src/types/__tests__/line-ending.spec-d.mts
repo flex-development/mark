@@ -31,12 +31,4 @@ describe('unit-d:types/LineEnding', () => {
   it('should extract typeof codes.lineFeed', () => {
     expectTypeOf<TestSubject>().extract<typeof codes.lineFeed>().not.toBeNever()
   })
-
-  it('should extract typeof codes.ls', () => {
-    expectTypeOf<TestSubject>().extract<typeof codes.ls>().not.toBeNever()
-  })
-
-  it('should extract typeof codes.ps', () => {
-    expectTypeOf<TestSubject>().extract<typeof codes.ps>().not.toBeNever()
-  })
 })

@@ -529,15 +529,15 @@ function create(
     /**
      * The last value on the stack.
      *
-     * @const {CompileValue | undefined} value
+     * @const {CompileValue | undefined} tail
      */
-    const value: CompileValue | undefined = this.stack.pop()
+    const tail: CompileValue | undefined = this.stack.pop()
 
     // use custom serializer.
-    if (options.serializeValue) return options.serializeValue(value)
+    if (options.serializeValue) return options.serializeValue(tail)
 
     // eslint-disable-next-line @typescript-eslint/no-base-to-string
-    return value === undefined ? value : String(value)
+    return tail === undefined ? tail : String(tail)
   }
 
   /**

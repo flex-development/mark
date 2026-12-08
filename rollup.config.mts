@@ -139,7 +139,7 @@ function options(this: void): RollupOptions[] {
 
       if (typeof input === 'string') {
         // bundle declaration files and fix `type` modifiers.
-        plugins.unshift(dts(workspace))
+        plugins.unshift(dts())
 
         // locate modules using the node resolution algorithm.
         plugins.unshift(resolve({ extensions: ['.d.mts', '.mts'] }))
@@ -289,12 +289,10 @@ function options(this: void): RollupOptions[] {
  *
  * @this {void}
  *
- * @param {Workspace} workspace
- *  The workspace metadata object
  * @return {Plugin[]}
  *  The plugin pack
  */
-function dts(this: void, workspace: Workspace): Plugin[] {
+function dts(this: void): Plugin[] {
   return [
     dtsBundle(),
     {
@@ -325,18 +323,6 @@ function dts(this: void, workspace: Workspace): Plugin[] {
               specifier: string | undefined
             ) => {
               ok(specifier, 'expected `specifier`')
-
-              // re-exporting `Numeric` from `@flex-development/mark/core`
-              // only to remove it is annoying, but unfortunately required
-              // because `rollup-plugin-dts` does not know how to bundle types
-              // only used in index signatures.
-              if (
-                output.facadeModuleId?.endsWith('dist/parse/index.d.mts') &&
-                specifier === `${workspace.manifest.name}/core`
-              ) {
-                return match.replace('export {', 'import type {')
-              }
-
               return type ? match : match.replace('export {', 'export type {')
             })
 

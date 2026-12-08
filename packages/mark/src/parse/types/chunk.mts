@@ -3,13 +3,15 @@
  * @module mark/parse/types/Chunk
  */
 
-import type { Code } from '@flex-development/mark/parse'
+import type { Code, Grapheme } from '@flex-development/mark/parse'
 
 /**
- * A character code or slice of a buffer in the form of a string.
+ * A character code, grapheme cluster,
+ * or slice of a buffer in the form of a string.
  *
  * @see {@linkcode Code}
+ * @see {@linkcode Grapheme}
  */
-type Chunk = Code | string
+type Chunk = Code | Grapheme | string
 
 export type { Chunk as default }

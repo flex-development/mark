@@ -13,6 +13,7 @@ import type {
   Node,
   Tree
 } from '@flex-development/mark/ast'
+import type {} from '@flex-development/mark/ast/compile'
 import type { IfNever } from '@flex-development/mark/core'
 import type { Position, Token } from '@flex-development/mark/parse'
 import { u } from '@flex-development/unist-util-builder'

@@ -18,6 +18,12 @@ describe('unit-d:parse/interfaces/Place', () => {
       .toEqualTypeOf<number>()
   })
 
+  it('should match [_graphIndex: number]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('_graphIndex')
+      .toEqualTypeOf<number>()
+  })
+
   it('should match [_index: number]', () => {
     expectTypeOf<TestSubject>().toHaveProperty('_index').toEqualTypeOf<number>()
   })

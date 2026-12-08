@@ -15,9 +15,16 @@ import type { Point } from '@flex-development/mark/parse'
  */
 interface Place extends Point {
   /**
-   * The position in a string chunk (or `-1` when pointing to a numeric chunk).
+   * The position in a string chunk (or `-1` when pointing to a grapheme or
+   * numeric chunk).
    */
   _bufferIndex: number
+
+  /**
+   * The position in a grapheme chunk (or `-1` when pointing to a numeric or
+   * string chunk).
+   */
+  _graphIndex: number
 
   /**
    * The position in a list of chunks.

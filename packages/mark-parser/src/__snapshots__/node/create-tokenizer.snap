@@ -4,6 +4,7 @@ exports[`unit:createTokenizer > #effects.enter > should return open token 1`] = 
 {
   "start": {
     "_bufferIndex": -1,
+    "_graphIndex": -1,
     "_index": 0,
     "column": 1,
     "line": 1,
@@ -14,10 +15,11 @@ exports[`unit:createTokenizer > #effects.enter > should return open token 1`] = 
 }
 `;
 
-exports[`unit:createTokenizer > #effects.exit > should return closed token 1`] = `
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at beginning of stream 1`] = `
 {
   "end": {
     "_bufferIndex": -1,
+    "_graphIndex": -1,
     "_index": 0,
     "column": 1,
     "line": 1,
@@ -25,6 +27,95 @@ exports[`unit:createTokenizer > #effects.exit > should return closed token 1`] =
   },
   "start": {
     "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 0,
+    "column": 1,
+    "line": 1,
+    "offset": 0,
+  },
+  "type": "succ",
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at end of character code chunk 1`] = `
+{
+  "end": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 1,
+    "column": 2,
+    "line": 1,
+    "offset": 1,
+  },
+  "start": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 1,
+    "column": 2,
+    "line": 1,
+    "offset": 1,
+  },
+  "type": "succ",
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at end of grapheme chunk 1`] = `
+{
+  "end": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 1,
+    "column": 3,
+    "line": 1,
+    "offset": 4,
+  },
+  "start": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 1,
+    "column": 3,
+    "line": 1,
+    "offset": 4,
+  },
+  "type": "succ",
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > empty tokens > should close empty token at end of string chunk 1`] = `
+{
+  "end": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 1,
+    "column": 6,
+    "line": 1,
+    "offset": 5,
+  },
+  "start": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 1,
+    "column": 6,
+    "line": 1,
+    "offset": 5,
+  },
+  "type": "succ",
+}
+`;
+
+exports[`unit:createTokenizer > #effects.exit > should return closed token 1`] = `
+{
+  "end": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
+    "_index": 0,
+    "column": 1,
+    "line": 1,
+    "offset": 0,
+  },
+  "start": {
+    "_bufferIndex": -1,
+    "_graphIndex": -1,
     "_index": 0,
     "column": 1,
     "line": 1,

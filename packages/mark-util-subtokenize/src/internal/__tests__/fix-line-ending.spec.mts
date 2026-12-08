@@ -15,8 +15,23 @@ describe('unit:internal/fixLineEnding', () => {
     let start: Place
 
     beforeAll(() => {
-      start = { _bufferIndex: -1, _index: 1, column: 2, line: 1, offset: 1 }
-      end = { _bufferIndex: -1, _index: 2, column: 2, line: 2, offset: 4 }
+      start = {
+        _bufferIndex: -1,
+        _graphIndex: -1,
+        _index: 1,
+        column: 2,
+        line: 1,
+        offset: 1
+      }
+
+      end = {
+        _bufferIndex: -1,
+        _graphIndex: -1,
+        _index: 2,
+        column: 2,
+        line: 2,
+        offset: 4
+      }
     })
 
     it.each<[code: LineEnding]>([
@@ -47,11 +62,14 @@ describe('unit:internal/fixLineEnding', () => {
   describe('noop', () => {
     it('should do nothing if `token` does not represent line ending', () => {
       // Arrange
+      const place: Place = { _bufferIndex: -1, _graphIndex: -1 } as Place
       const token: Token = { type: 'eoc' } as Token
-      let place: Place
 
       // Setup
-      place = { _bufferIndex: -1, _index: 8, column: 3, line: 5, offset: 122 }
+      place.line = 5
+      place.column = 3
+      place.offset = 122
+      place._index = 8
       token.start = { ...place }
       token.end = { ...place }
 
@@ -67,12 +85,18 @@ describe('unit:internal/fixLineEnding', () => {
     it('should do nothing if `token` ends at column `1`', () => {
       // Arrange
       const token: Token = { type: 'lineEnding' } as Token
-      let end: Place
-      let start: Place
+      const end: Place = { _bufferIndex: -1, _graphIndex: -1 } as Place
+      const start: Place = { _bufferIndex: -1, _graphIndex: -1 } as Place
 
       // Setup
-      start = { _bufferIndex: -1, _index: 1, column: 2, line: 1, offset: 1 }
-      end = { _bufferIndex: -1, _index: 2, column: 1, line: 2, offset: 3 }
+      start.line = 1
+      start.column = 2
+      start.offset = 1
+      start._index = 1
+      end.line = 2
+      end.column = 1
+      end.offset = 3
+      end._index = 2
       token.start = { ...start }
       token.end = { ...end }
 

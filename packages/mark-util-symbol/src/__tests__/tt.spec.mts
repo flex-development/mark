@@ -1,0 +1,13 @@
+/**
+ * @file Unit Tests - tt
+ * @module mark-util-symbol/tests/unit/tt
+ */
+
+import { describe, expect, it } from 'vitest'
+import testSubject from '../tt.mts'
+
+describe('unit:tt', () => {
+  it('should be token type dictionary', () => {
+    expect(testSubject).toMatchSnapshot()
+  })
+})

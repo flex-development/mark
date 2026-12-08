@@ -8,6 +8,9 @@ import {
   bos,
   eol,
   eos,
+  isCode,
+  isCodePoint,
+  isGrapheme,
   streamBreak
 } from '@flex-development/mark-util-character'
 import { push, splice } from '@flex-development/mark-util-chunked'
@@ -23,6 +26,7 @@ import type {
   Attempt,
   Chunk,
   Code,
+  CodePoint,
   Construct,
   ConstructRecord,
   Constructs,
@@ -191,13 +195,6 @@ function createTokenizer(
   let expected: Code
 
   /**
-   * The last consumed buffer index within the current string chunk.
-   *
-   * @var {number} lastBufferIndex
-   */
-  let lastBufferIndex: number = -1
-
-  /**
    * The token stack.
    *
    * @var {Token[]} stack
@@ -289,8 +286,9 @@ function createTokenizer(
     }
   })
 
-  context.place._bufferIndex = lastBufferIndex
   context.place._index = 0
+  context.place._bufferIndex = -1
+  context.place._graphIndex = -1
 
   context.store = store.bind(context)
 
@@ -490,10 +488,13 @@ function createTokenizer(
            */
           const list: Construct[] = []
 
-          if (!eos(code)) {
-            code in map && list.push(...toList(map[code] as Construct))
-            map.null && list.push(...toList(map.null))
+          // try constructs that start with a specific code point.
+          if (!eos(code) && code in map) {
+            list.push(...toList(map[code] as Construct))
           }
+
+          // try constructs that start with any character code.
+          map.null && list.push(...toList(map.null))
 
           return handleConstructList(list)(code)
         }
@@ -655,9 +656,9 @@ function createTokenizer(
     }
 
     // move position in list of chunks.
-    if (context.place._bufferIndex < 0) { // not in a string chunk.
-      context.place._index++
-    } else { // inside string chunk.
+    if (context.place._bufferIndex < 0 && context.place._graphIndex < 0) {
+      context.place._index++ // character code chunk.
+    } else {
       /**
        * The current chunk.
        *
@@ -665,16 +666,35 @@ function createTokenizer(
        */
       const chunk: Chunk | undefined = context.chunks[context.place._index]
 
-      assert(typeof chunk === 'string', 'expected string chunk')
+      assert(chunk !== undefined, 'expected `chunks[place._index]`')
+      assert(!isCode(chunk), 'did not expect character code chunk')
 
-      context.place._bufferIndex += width
-      lastBufferIndex = context.place._bufferIndex - 1
+      if (typeof chunk === 'string') {
+        assert(context.place._bufferIndex >= 0, 'expected valid `_bufferIndex`')
+        assert(context.place._graphIndex < 0, 'expected valid `_graphIndex`')
 
-      // at end of string chunk.
-      // points with non-negative `_bufferIndex` values reference strings.
-      if (context.place._bufferIndex === chunk.length) {
-        context.place._index++
-        context.place._bufferIndex = -1
+        // move position in string by width of current code.
+        context.place._bufferIndex += width
+
+        // at end of string chunk.
+        // points with non-negative `_bufferIndex` values reference strings.
+        if (context.place._bufferIndex === chunk.length) {
+          context.place._index++
+          context.place._bufferIndex = -1
+        }
+      } else {
+        assert(context.place._graphIndex >= 0, 'expected valid `_graphIndex`')
+        assert(context.place._bufferIndex < 0, 'expected valid `_bufferIndex`')
+
+        // move position in grapheme.
+        context.place._graphIndex++
+
+        // at end of grapheme chunk.
+        // points with non-negative `_graphIndex` values reference graphemes.
+        if (context.place._graphIndex === chunk.length) {
+          context.place._index++
+          context.place._graphIndex = -1
+        }
       }
     }
 
@@ -884,24 +904,9 @@ function createTokenizer(
     // close token.
     token.end = context.now()
 
-    /**
-     * Whether the token is empty.
-     *
-     * @const {boolean} emptyToken
-     */
-    const emptyToken: boolean = token.start._index === token.end._index &&
-      token.start._bufferIndex === token.end._bufferIndex
-
-    // handle empty token closed at end of string chunk.
+    // error on empty token (development only).
     if (context.noEmptyTokens) {
-      assert(!emptyToken, 'expected non-empty token (`' + type + '`)')
-    } else if (
-      emptyToken &&
-      token.start._bufferIndex < 0 &&
-      typeof context.chunks[token.start._index - 1] === 'string'
-    ) {
-      token.start._index = token.end._index - 1
-      token.start._bufferIndex = lastBufferIndex
+      assert(!isEmptyToken(token), 'expected non-empty token (`' + type + '`)')
     }
 
     // add exit event.
@@ -957,6 +962,28 @@ function createTokenizer(
   }
 
   /**
+   * Check if `token` is empty.
+   *
+   * A token is empty if it spans no character codes in the chunk stream.
+   *
+   * > 👉 **Note**: Zero-width tokens are not necessarily empty.
+   *
+   * @this {void}
+   *
+   * @param {Token} token
+   *  The token to check
+   * @return {boolean}
+   *  Whether `token` is empty
+   */
+  function isEmptyToken(this: void, token: Token): boolean {
+    return (
+      token.start._index === token.end._index &&
+      token.start._bufferIndex === token.end._bufferIndex &&
+      token.start._graphIndex === token.end._graphIndex
+    )
+  }
+
+  /**
    * Deal with one character code.
    *
    * @this {void}
@@ -983,9 +1010,14 @@ function createTokenizer(
    *  The current point
    */
   function now(this: void): Place {
-    const { _bufferIndex, _index, column, line, offset } = context.place
-    // eslint-disable-next-line sort-keys
-    return { line, column, offset, _index, _bufferIndex }
+    return {
+      line: context.place.line, // eslint-disable-next-line sort-keys
+      column: context.place.column,
+      offset: context.place.offset, // eslint-disable-next-line sort-keys
+      _index: context.place._index, // eslint-disable-next-line sort-keys
+      _bufferIndex: context.place._bufferIndex,
+      _graphIndex: context.place._graphIndex
+    }
   }
 
   /**
@@ -1027,8 +1059,7 @@ function createTokenizer(
   }
 
   /**
-   * Get the next character code without changing position without changing
-   * the position of the tokenizer.
+   * Get the next character code without changing the position of the tokenizer.
    *
    * @this {void}
    *
@@ -1036,6 +1067,8 @@ function createTokenizer(
    *  The peeked character code
    */
   function peek(this: void): Code {
+    assert(options && 'initialize' in options, 'expected options object')
+
     /**
      * The peeked character code.
      *
@@ -1053,26 +1086,24 @@ function createTokenizer(
 
       assert(chunk !== undefined, 'expected `chunk`')
 
-      if (typeof chunk !== 'string') { // not in string chunk.
-        assert(
-          context.place._bufferIndex < 0,
-          'expected negative `_bufferIndex`'
-        )
-
+      if (typeof chunk === 'string') { // inside string chunk.
+        assert(context.place._graphIndex < 0, 'expected non-grapheme chunk')
+        code = chunk.codePointAt(Math.max(0, context.place._bufferIndex))
+      } else if (Array.isArray(chunk)) { // inside grapheme chunk.
+        assert(context.place._bufferIndex < 0, 'expected non-string chunk')
+        code = chunk[Math.max(0, context.place._graphIndex)]
+      } else { // inside character code chunk.
+        assert(context.place._bufferIndex < 0, 'expected non-string chunk')
+        assert(context.place._graphIndex < 0, 'expected non-grapheme chunk')
         code = chunk
-      } else if (context.place._bufferIndex < 0) {
-        // at beginning of string chunk.
-        code = chunk.codePointAt(0)
-      } else {
-        // in or at end of string chunk.
-        code = chunk.codePointAt(context.place._bufferIndex)
       }
 
-      assert(code !== undefined, 'expected `code`')
+      assert(isCode(code), 'expected `code`')
       return code
     }
 
-    return eos(context.chunks.at(-1)) ? codes.eos : codes.break
+    if (eos(context.chunks.at(-1))) return codes.eos
+    return options.breakcode ?? codes.break
   }
 
   /**
@@ -1205,7 +1236,6 @@ function createTokenizer(
       self.events.length = from
 
       stack = lastStack
-      lastBufferIndex = self.place._bufferIndex
 
       self.applySkip(false)
       self.hooks.afterRestore?.call(self)
@@ -1217,8 +1247,9 @@ function createTokenizer(
   /**
    * Main loop to walk through chunks.
    *
-   * > 👉 **Note**: {@linkcode consume} modifies `bufferIndex` and `_index` in
-   * > {@linkcode place} to advance the loop until end of stream.
+   * > 👉 **Note**: {@linkcode consume} modifies `_bufferIndex`, `_graphIndex`,
+   * > and `_index` in {@linkcode context.place} to advance the loop until end
+   * > of stream.
    *
    * @this {void}
    *
@@ -1233,6 +1264,8 @@ function createTokenizer(
     let chunkIndex: number
 
     while (context.place._index < context.chunks.length) {
+      chunkIndex = context.place._index // capture the current chunk index.
+
       /**
        * The current chunk.
        *
@@ -1240,37 +1273,61 @@ function createTokenizer(
        */
       const chunk: Chunk | undefined = context.chunks[context.place._index]
 
-      if (typeof chunk === 'string') {
-        chunkIndex = context.place._index
+      // deal with character code chunk.
+      if (isCode(chunk)) {
+        go(chunk)
+        continue
+      }
 
+      /**
+       * The current code point in the current grapheme or string chunk.
+       *
+       * @var {CodePoint | undefined} code
+       */
+      let code: CodePoint | undefined
+
+      // deal with string chunk.
+      if (typeof chunk === 'string') {
         // normalize buffer index to loop through string chunk.
-        /* v8 ignore else -- @preserve */ if (context.place._bufferIndex < 0) {
-          context.place._bufferIndex = 0
-        }
+        // note: no tests cover resuming in the middle of a grapheme,
+        // but there are tests covering resuming in the middle of a string.
+        // so unlike the `_graphIndex` normalization logic below,
+        // a conditional is used here to audit the tokenizer's execution paths.
+        if (context.place._bufferIndex < 0) context.place._bufferIndex = 0
 
         // loop through string chunk to deal with character codes.
+        // the current `_bufferIndex` is used to get the current code point.
         while (
           context.place._index === chunkIndex &&
           context.place._bufferIndex < chunk.length
         ) {
-          /**
-           * The current character code.
-           *
-           * @var {Code | undefined} code
-           */
-          let code: Code | undefined
-
-          // get current character code from string chunk.
           code = chunk.codePointAt(context.place._bufferIndex)
-
-          // deal with character code.
-          assert(code !== undefined, 'expected `chunk[place._bufferIndex]`')
+          assert(isCodePoint(code), 'expected `chunk[place._bufferIndex]`')
           go(code)
         }
-      } else {
-        // deal with character code.
-        assert(chunk !== undefined, 'expected `chunk`')
-        go(chunk)
+
+        // move onto the next chunk.
+        continue
+      }
+
+      // deal with grapheme chunk.
+      assert(Array.isArray(chunk), 'expected grapheme chunk')
+
+      // normalize grapheme index before looping through grapheme chunk.
+      // note: no tests cover resuming in the middle of a grapheme.
+      // this is a known coverage gap, however, so unlike the `_bufferIndex`
+      // normalization logic above, a conditional is not used here.
+      context.place._graphIndex = Math.max(0, context.place._graphIndex)
+
+      // loop through grapheme chunk to deal with character codes.
+      // the current `_graphIndex` is used to get the current code point.
+      while (
+        context.place._index === chunkIndex &&
+        context.place._graphIndex < chunk.length
+      ) {
+        code = chunk[context.place._graphIndex]
+        assert(isCodePoint(code), 'expected `chunk[place._graphIndex]`')
+        go(code)
       }
     }
 
@@ -1290,7 +1347,23 @@ function createTokenizer(
    *  The list of events if at the end of stream, otherwise an empty array
    */
   function write(this: void, slice: Writable): Event[] {
-    context.chunks = push(context.chunks, [...toList(slice)])
+    /**
+     * The chunks to add.
+     *
+     * @const {Chunk[]} chunks
+     */
+    const chunks: Chunk[] = [...toList(slice)]
+
+    // validate chunks before adding them to stream.
+    for (const chunk of chunks) {
+      assert(
+        typeof chunk === 'string' || isCode(chunk) || isGrapheme(chunk),
+        'expected `chunk` to be a character code, grapheme, or string'
+      )
+    }
+
+    // add new chunks.
+    context.chunks = push(context.chunks, chunks)
 
     // run constructs on new chunks.
     tokenize()

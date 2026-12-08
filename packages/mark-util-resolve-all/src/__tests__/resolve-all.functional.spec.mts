@@ -24,7 +24,15 @@ describe('functional:resolveAll', () => {
   let token: Token
 
   beforeEach(() => {
-    point = { _bufferIndex: -1, _index: 0, column: 1, line: 1, offset: 0 }
+    point = {
+      _bufferIndex: -1,
+      _graphIndex: -1,
+      _index: 0,
+      column: 1,
+      line: 1,
+      offset: 0
+    }
+
     token = { end: point, start: point, type: 'eoc' }
 
     context = {} as unknown as TokenizeContext

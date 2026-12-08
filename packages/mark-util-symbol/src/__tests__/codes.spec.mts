@@ -3,8 +3,8 @@
  * @module mark-util-symbol/tests/unit/codes
  */
 
-import * as micromark from 'micromark-util-symbol'
 import { describe, expect, it } from 'vitest'
+import chars from '../chars.mts'
 import testSubject from '../codes.mts'
 
 describe('unit:codes', () => {
@@ -35,10 +35,15 @@ describe('unit:codes', () => {
   })
 
   it('should be character code dictionary', () => {
+    expect(testSubject).to.have.keys(Object.keys(chars))
     expect(testSubject).toMatchSnapshot()
   })
 
-  it('should be superset of micromark.codes', () => {
-    expect(testSubject).toMatchObject(micromark.codes)
+  it('should map code points', () => {
+    for (const [key, pt] of Object.entries(testSubject)) {
+      if (pt !== null && pt >= 0) {
+        expect(String.fromCodePoint(pt)).to.eq(chars[key as keyof typeof chars])
+      }
+    }
   })
 })

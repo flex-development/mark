@@ -9,8 +9,10 @@ import { codes, constants } from '@flex-development/mark-util-symbol'
 import type {
   Chunk,
   Code,
+  CodePoint,
   Encoding,
   FileLike,
+  Grapheme,
   PreprocessOptions,
   Preprocessor,
   Value
@@ -44,13 +46,22 @@ function preprocess(
    */
   const tabSize: number = options?.tabSize ?? constants.tabSize
 
+  /**
+   * The grapheme segmenter.
+   *
+   * @const {Intl.Segmenter} segmenter
+   */
+  const segmenter: Intl.Segmenter = new Intl.Segmenter(undefined, {
+    granularity: 'grapheme'
+  })
+
   return preprocessor as Preprocessor
 
   /**
    * @this {void}
    *
-   * @param {Code | FileLike | Value | undefined} value
-   *  The code, file, or value to preprocess
+   * @param {Code | FileLike | Grapheme | Value | undefined} value
+   *  The code, file, grapheme, or value to preprocess
    * @param {Encoding | null | undefined} [encoding]
    *  The character encoding to use when `value`
    *  or its contents is {@linkcode Uint8Array}
@@ -61,7 +72,7 @@ function preprocess(
    */
   function preprocessor(
     this: void,
-    value: Code | FileLike | Value | undefined,
+    value: Code | FileLike | Grapheme | Value | undefined,
     encoding?: Encoding | null | undefined,
     end?: boolean | null | undefined
   ): Chunk[] {
@@ -75,6 +86,13 @@ function preprocess(
     // add character code chunk.
     if (typeof value === 'number') {
       if (value !== codes.empty || options?.allowEmptyChunk) chunks.push(value)
+      if (end) chunks.push(codes.eos)
+      return chunks
+    }
+
+    // add graphmeme chunk.
+    if (Array.isArray(value)) {
+      chunks.push(value)
       if (end) chunks.push(codes.eos)
       return chunks
     }
@@ -129,9 +147,9 @@ function preprocess(
         /**
          * The current character code.
          *
-         * @const {NonNullable<Code>} code
+         * @const {CodePoint} code
          */
-        const code: NonNullable<Code> = value.codePointAt(index)!
+        const code: CodePoint = value.codePointAt(index)!
 
         /**
          * The difference between the next column and the current column.
@@ -141,7 +159,7 @@ function preprocess(
         let k: number = code > 0xffff ? 2 : 1
 
         // continue building string chunk.
-        if (code !== codes.nul && !eol(code) && !htab(code)) {
+        if (code !== codes.nul && !(options?.eol ?? eol)(code) && !htab(code)) {
           index += k
           continue
         }
@@ -155,7 +173,7 @@ function preprocess(
            */
           const chunk: string = value.slice(sliceIndex, index)
 
-          chunks.push(chunk)
+          graphemes(chunk, chunks)
           column += [...chunk].length
         }
 
@@ -217,9 +235,55 @@ function preprocess(
       }
 
       // final string chunk.
-      if (sliceIndex < value.length) chunks.push(value.slice(sliceIndex))
+      if (sliceIndex < value.length) graphemes(value.slice(sliceIndex), chunks)
     }
 
     return end && chunks.push(codes.eos), chunks
+  }
+
+  /**
+   * Segment a string into chunks with respect for graphemes.
+   *
+   * Graphemes containing multiple code points are turned into tuple chunks.\
+   * Ordinary strings remain string chunks.
+   *
+   * @this {void}
+   *
+   * @param {string} value
+   *  The string to segment
+   * @param {Chunk} chunks
+   *  The current list of chunks
+   * @return {undefined}
+   */
+  function graphemes(this: void, value: string, chunks: Chunk[]): undefined {
+    /**
+     * The start index of the next string chunk.
+     *
+     * @var {number} next
+     */
+    let next: number = 0
+
+    for (const { index, segment } of segmenter.segment(value)) {
+      /**
+       * The code points in the current grapheme cluster.
+       *
+       * @const {CodePoint[]} codes
+       */
+      const codes: CodePoint[] = [...segment].map(ch => ch.codePointAt(0)!)
+
+      // continue building ordinary string chunk.
+      if (codes.length === 1) continue
+
+      // string chunk before grapheme cluster.
+      if (next < index) chunks.push(value.slice(next, index))
+
+      // add multi-point grapheme cluster.
+      chunks.push(Object.freeze(codes) as Grapheme)
+      next = index + segment.length
+    }
+
+    // final ordinary string chunk.
+    if (next < value.length) chunks.push(value.slice(next))
+    return void value
   }
 }

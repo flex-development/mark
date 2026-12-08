@@ -43,7 +43,7 @@ function subcontent(
 
   ok(event === ev.enter, 'expected enter event')
   ok(token.contentType, 'expected `token.contentType`')
-  ok(/^chunk[A-Z][a-z]+$/.test(token.type), 'expected chunk token')
+  ok(/^chunk[A-Z][A-Za-z]+$/.test(token.type), 'expected chunk token')
 
   /**
    * The child tokenizer responsible for embedded content.

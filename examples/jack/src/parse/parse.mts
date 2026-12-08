@@ -5,9 +5,11 @@
 
 import { constants } from '@flex-development/jack/symbol'
 import { createTokenizer } from '@flex-development/mark-parser'
+import { lineEnding } from '@flex-development/mark-util-character'
 import combineExtensions from '@flex-development/mark-util-combine-extensions'
 import { codes } from '@flex-development/mark-util-symbol'
 import type {
+  Code,
   InitialConstructs,
   NormalizedExtension,
   ParseContext,
@@ -46,12 +48,27 @@ function parse(this: void): ParseContext {
    */
   const context: TokenizeContext = createTokenizer({
     debug: 'jack',
+    eol,
     extensions,
     finalizeContext,
     initialize
   })
 
   return context.parser
+
+  /**
+   * Check if `code` represents a line ending.
+   *
+   * @this {void}
+   *
+   * @param {unknown} code
+   *  The character code to check
+   * @return {code is NonNullable<Code>}
+   *  Whether `code` is a line ending code
+   */
+  function eol(this: void, code: unknown): code is NonNullable<Code> {
+    return code === codes.ls || code === codes.ps || lineEnding(code)
+  }
 
   /**
    * Create an extension.

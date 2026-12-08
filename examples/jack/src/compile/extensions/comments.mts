@@ -3,7 +3,7 @@
  * @module examples/jack/compile/extensions/comments
  */
 
-import { tt } from '@flex-development/jack/symbol'
+import { nt, tt } from '@flex-development/jack/symbol'
 import type {
   Buffer,
   Closer,
@@ -13,6 +13,10 @@ import type {
   Opener
 } from '@flex-development/mark/ast'
 import type { Token } from '@flex-development/mark/parse'
+import {
+  enterdata,
+  exitdata
+} from '@flex-development/mdast-util-from-markdown/handles'
 import { ok } from 'devlop'
 import {
   comment,
@@ -20,7 +24,9 @@ import {
   commentLinePrefix,
   commentMarker,
   commentOpener,
-  commentPadding
+  commentPadding,
+  lineEnding,
+  linePrefix
 } from '../creators.mts'
 import markdown from './markdown.mts'
 
@@ -49,21 +55,28 @@ function comments(
   return [
     markdown(opener, closer, buffer),
     {
+      canContainEols: [nt.fragment],
       enter: {
         [tt.comment]: opener(comment, entercomment),
         [tt.commentCloser]: opener(commentCloser),
         [tt.commentLinePrefix]: opener(commentLinePrefix),
         [tt.commentMarker]: opener(commentMarker, entercommentmarker),
         [tt.commentOpener]: opener(commentOpener),
-        [tt.commentPadding]: opener(commentPadding)
+        [tt.commentPadding]: opener(commentPadding),
+        [tt.lineEndingBlank]: enterlineending,
+        [tt.lineEnding]: enterlineending,
+        [tt.linePrefix]: enterlineprefix
       },
       exit: {
-        [tt.comment]: closer(exitcomment),
         [tt.commentCloser]: closer(),
         [tt.commentLinePrefix]: closer(),
         [tt.commentMarker]: closer(),
         [tt.commentOpener]: closer(),
-        [tt.commentPadding]: closer()
+        [tt.commentPadding]: closer(),
+        [tt.comment]: closer(exitcomment),
+        [tt.lineEndingBlank]: exitlineending,
+        [tt.lineEnding]: exitlineending,
+        [tt.linePrefix]: exitlineprefix
       }
     }
   ]
@@ -110,8 +123,88 @@ function entercommentmarker(this: CompileContext, token: Token): undefined {
   ok(tail, 'expected node on stack')
   ok(tail.type === token.type, 'expected `commentMarker` node')
 
-  // serialize the marker.
-  tail.value = this.sliceSerialize(token)
+  /**
+   * Whether we're inside fenced or indented code.
+   *
+   * @const {boolean} code
+   */
+  const code: boolean = this.stack.length >= 4 &&
+    this.stack.at(-2)!.type === nt.commentLinePrefix &&
+    this.stack.at(-3)!.type === nt.fragment &&
+    this.stack.at(-4)!.type === nt.code
+
+  // serialize the marker if we're not inside a code block.
+  if (!code) tail.value = this.sliceSerialize(token)
+
+  return void token
+}
+
+/**
+ * Enter a line ending.
+ *
+ * @internal
+ *
+ * @this {CompileContext}
+ *
+ * @param {Token} token
+ *  The corresponding token
+ * @return {undefined}
+ */
+function enterlineending(this: CompileContext, token: Token): undefined {
+  /**
+   * The last node on the stack.
+   *
+   * @const {Node | undefined} tail
+   */
+  const tail: Node | undefined = this.stack.at(-1)
+
+  /**
+   * The last parent node on the stack.
+   *
+   * @const {Node | undefined} parent
+   */
+  const parent: Node | undefined = this.stack.at(-2)
+
+  ok(tail, 'expected node on stack')
+
+  if (tail.type === nt.root || parent && 'children' in parent) {
+    this.enter(lineEnding(), token)
+  }
+
+  return void token
+}
+
+/**
+ * Enter a line prefix.
+ *
+ * @internal
+ *
+ * @this {CompileContext}
+ *
+ * @param {Token} token
+ *  The corresponding token
+ * @return {undefined}
+ */
+function enterlineprefix(this: CompileContext, token: Token): undefined {
+  /**
+   * The last node on the stack.
+   *
+   * @const {Node | undefined} tail
+   */
+  const tail: Node | undefined = this.stack.at(-1)
+
+  /**
+   * The last parent node on the stack.
+   *
+   * @const {Node | undefined} parent
+   */
+  const parent: Node | undefined = this.stack.at(-2)
+
+  ok(tail, 'expected node on stack')
+
+  if (tail.type === nt.root || parent && 'children' in parent) {
+    this.enter(linePrefix(), token)
+  }
 
   return void token
 }
@@ -130,5 +223,69 @@ function entercommentmarker(this: CompileContext, token: Token): undefined {
 function exitcomment(this: CompileContext, token: Token): undefined {
   ok(token.type === tt.comment, 'expected `comment` token')
   delete this.data.comment
+  return void token
+}
+
+/**
+ * Exit a line ending.
+ *
+ * @internal
+ *
+ * @this {CompileContext}
+ *
+ * @param {Token} token
+ *  The corresponding token
+ * @return {undefined}
+ */
+function exitlineending(this: CompileContext, token: Token): undefined {
+  /**
+   * The last node on the stack.
+   *
+   * @const {Node | undefined} tail
+   */
+  const tail: Node | undefined = this.stack.at(-1)
+
+  ok(tail, 'expected node on stack')
+
+  /* v8 ignore else -- @preserve */
+  if (tail.type === nt.break) {
+    this.exit(token)
+  } else if (this.config.canContainEols.includes(tail.type)) {
+    enterdata.call(this, token)
+    exitdata.call(this, token)
+  }
+
+  return void token
+}
+
+/**
+ * Exit a line prefix.
+ *
+ * @internal
+ *
+ * @this {CompileContext}
+ *
+ * @param {Token} token
+ *  The corresponding token
+ * @return {undefined}
+ */
+function exitlineprefix(this: CompileContext, token: Token): undefined {
+  /**
+   * The last node on the stack.
+   *
+   * @const {Node | undefined} tail
+   */
+  const tail: Node | undefined = this.stack.at(-1)
+
+  ok(tail, 'expected node on stack')
+
+  /* v8 ignore else -- @preserve */
+  if (tail.type === nt.linePrefix) {
+    this.exit(token)
+  } else if (tail.type === nt.fragment) {
+    enterdata.call(this, token)
+    exitdata.call(this, token)
+  }
+
   return void token
 }

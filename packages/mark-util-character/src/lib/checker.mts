@@ -3,10 +3,9 @@
  * @module mark-util-character/lib/checker
  */
 
-import LARGEST_CODE_POINT from '#internal/largest-code-point'
 import type { Serialize } from '@flex-development/mark-util-character'
-import { codes } from '@flex-development/mark-util-symbol'
 import type { CodeCheck } from '@flex-development/mark/parse'
+import isCodePoint from './is-code-point.mts'
 import isCode from './is-code.mts'
 
 export default checker
@@ -49,19 +48,16 @@ function checker(
   function check(this: RegExp, code: unknown): boolean {
     if (!isCode(code)) return false // cannot match.
 
+    // reset the last match index.
+    this.lastIndex = 0
+
     // check custom serialized code point.
     if (serialize) return this.test(serialize(code))
 
-    // possible eos code, or virtual code.
-    if (typeof code !== 'number' || code <= codes.virtualSpace) return false
+    // check valid code point.
+    if (isCodePoint(code)) return this.test(String.fromCodePoint(code))
 
     // invalid code point.
-    if (Number.isNaN(code)) return false
-
-    // greater than largest value returned by `codePointAt`.
-    if (code > LARGEST_CODE_POINT) return false
-
-    // check valid code point.
-    return this.test(String.fromCodePoint(code))
+    return false
   }
 }

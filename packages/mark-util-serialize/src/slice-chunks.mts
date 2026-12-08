@@ -4,14 +4,22 @@
  */
 
 import { chars } from '@flex-development/mark-util-symbol'
-import type { Chunk, Position } from '@flex-development/mark/parse'
+import type {
+  Chunk,
+  CodePoint,
+  Grapheme,
+  Position
+} from '@flex-development/mark/parse'
 import { ok } from 'devlop'
+
+export default sliceChunks
 
 /**
  * Get the chunks spanning a token (or location).
  *
  * Numeric chunks are addressed by `_index` only.\
- * String chunks are addressed by `_index` plus `_bufferIndex`.
+ * String chunks are addressed by `_index` and `_bufferIndex`.\
+ * Grapheme chunks are addressed by `_index` and `_graphIndex`.
  *
  * @this {void}
  *
@@ -23,8 +31,16 @@ import { ok } from 'devlop'
  *  The list of chunks spanning `range`
  */
 function sliceChunks(this: void, chunks: Chunk[], range: Position): Chunk[] {
-  const { _bufferIndex: endBufIndex, _index: endIndex } = range.end
-  const { _bufferIndex: startBufIndex, _index: startIndex } = range.start
+  const {
+    _bufferIndex: endBufferIndex,
+    _graphIndex: endGraphIndex,
+    _index: endIndex
+  } = range.end
+  const {
+    _bufferIndex: startBufferIndex,
+    _graphIndex: startGraphIndex,
+    _index: startIndex
+  } = range.start
 
   /**
    * The chunks spanning {@linkcode range}.
@@ -36,19 +52,25 @@ function sliceChunks(this: void, chunks: Chunk[], range: Position): Chunk[] {
   if (!chunks.length) {
     // no chunks, no view.
   } else if (startIndex === endIndex) { // within the same chunk.
-    if (startBufIndex === endBufIndex) {
+    if (
+      startBufferIndex === endBufferIndex &&
+      startGraphIndex === endGraphIndex
+    ) {
       view = [chars.empty]
+    } else if (startGraphIndex > -1) { // slice grapheme chunk.
+      ok(endGraphIndex > -1, 'expected non-negative end graph index')
+      ok(Array.isArray(chunks[startIndex]), 'expected grapheme chunk')
+      view = sliceGrapheme(chunks[startIndex], startGraphIndex, endGraphIndex)
     } else { // slice string chunk.
-      ok(endBufIndex > -1, 'expected non-negative end buffer index')
-      ok(startBufIndex > -1, 'expected non-negative start buffer index')
+      ok(endBufferIndex > -1, 'expected non-negative end buffer index')
+      ok(startBufferIndex > -1, 'expected non-negative start buffer index')
       ok(typeof chunks[startIndex] === 'string', 'expected string chunk')
-      view = [chunks[startIndex].slice(startBufIndex, endBufIndex)]
+      view = [chunks[startIndex].slice(startBufferIndex, endBufferIndex)]
     }
   } else { // spanning multiple chunks.
     view = chunks.slice(startIndex, endIndex)
 
-    // starts inside string chunk.
-    if (startBufIndex > -1) {
+    if (startBufferIndex > -1) { // starts inside string chunk.
       /**
        * The first chunk in the slice.
        *
@@ -58,16 +80,61 @@ function sliceChunks(this: void, chunks: Chunk[], range: Position): Chunk[] {
 
       // replace `head` with slice of itself.
       ok(typeof head === 'string', 'expected string chunk')
-      view[0] = head.slice(startBufIndex)
+      view[0] = head.slice(startBufferIndex)
+    } else if (startGraphIndex > -1) { // starts inside grapheme chunk.
+      /**
+       * The first chunk in the slice.
+       *
+       * @const {Chunk | undefined} head
+       */
+      const head: Chunk | undefined = view[0]
+
+      ok(Array.isArray(head), 'expected grapheme chunk')
+      view[0] = sliceGrapheme(head, startGraphIndex, head.length)[0]!
     }
 
-    if (endBufIndex > 0) { // ends inside string chunk.
+    if (endBufferIndex > 0) { // ends inside string chunk.
       ok(typeof chunks[endIndex] === 'string', 'expected string chunk')
-      view.push(chunks[endIndex].slice(0, endBufIndex))
+      view.push(chunks[endIndex].slice(0, endBufferIndex))
+    } else if (endGraphIndex > 0) { // ends inside grapheme chunk.
+      ok(Array.isArray(chunks[endIndex]), 'expected grapheme chunk')
+      view.push(sliceGrapheme(chunks[endIndex], 0, endGraphIndex)[0]!)
     }
   }
 
   return view
 }
 
-export default sliceChunks
+/**
+ * Slice a grapheme chunk.
+ *
+ * @internal
+ *
+ * @this {void}
+ *
+ * @param {CodePoint[]} grapheme
+ *  The grapheme chunk
+ * @param {number} start
+ *  The start code point index
+ * @param {number} end
+ *  The end code point index
+ * @return {Chunk[]}
+ *  The sliced grapheme
+ */
+function sliceGrapheme(
+  this: void,
+  grapheme: Grapheme,
+  start: number,
+  end: number
+): Chunk[] {
+  /**
+   * The sliced grapheme.
+   *
+   * @const {CodePoint[]} slice
+   */
+  const slice: CodePoint[] = grapheme.slice(start, end)
+
+  // slice an entire grapheme, or part of it.
+  ok(slice.length, 'expected at least `1` code point in sliced `grapheme`')
+  return [slice.length > 1 ? slice as unknown as Grapheme : slice.shift()!]
+}

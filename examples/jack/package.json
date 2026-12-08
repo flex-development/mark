@@ -79,6 +79,7 @@
     "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.2",
     "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.2",
     "@flex-development/mark-parser": "workspace:1.0.0-alpha.23",
+    "@flex-development/mark-record-escapes": "workspace:0.0.0",
     "@flex-development/mark-util-character": "workspace:2.0.0-alpha.2",
     "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.2",
     "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.3",

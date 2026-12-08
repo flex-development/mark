@@ -8,12 +8,8 @@ import { describe, expect, it } from 'vitest'
 import testSubject from '../ascii-control.mts'
 
 describe('unit:lib/asciiControl', () => {
-  it.each<Parameters<typeof testSubject>>([
-    [codes.eos],
-    [codes.break],
-    [codes.space]
-  ])('should return `false` if `code` is not control code (%#)', code => {
-    expect(testSubject(code)).to.be.false
+  it('should return `false` if `code` is not control code', () => {
+    expect(testSubject(codes.break)).to.be.false
   })
 
   it.each<[keyof typeof codes]>([

@@ -72,6 +72,8 @@ function group(
   if (
     token.start._bufferIndex < 0 &&
     token.end._bufferIndex < 0 &&
+    token.start._graphIndex < 0 &&
+    token.end._graphIndex < 0 &&
     token.end.offset !== token.start.offset
   ) {
     // line ending already added to bucket.

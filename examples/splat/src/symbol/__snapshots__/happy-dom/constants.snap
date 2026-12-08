@@ -1,0 +1,11 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`unit:symbol/constants > should be constants dictionary 1`] = `
+{
+  "contentTypeList": "list",
+  "contentTypeLiteral": "literal",
+  "contentTypePattern": "pattern",
+  "contentTypeSet": "set",
+  "tabSize": 2,
+}
+`;
