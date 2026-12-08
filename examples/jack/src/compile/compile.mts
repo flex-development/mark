@@ -1,6 +1,6 @@
 /**
  * @file compile
- * @module docast-util-from-comments/compile
+ * @module examples/jack/compile/compile
  */
 
 import type { Root } from '@flex-development/jack/ast'

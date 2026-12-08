@@ -3,8 +3,7 @@
  * @module mark/parse/interfaces/ConstructRecord
  */
 
-import type { Numeric } from '@flex-development/mark/core'
-import type { ConstructPack } from '@flex-development/mark/parse'
+import type { CodePoint, ConstructPack } from '@flex-development/mark/parse'
 
 /**
  * Several constructs, mapped from their initial codes.
@@ -13,10 +12,10 @@ interface ConstructRecord {
   /**
    * Try tokenizing constructs that start with the specified character code.
    *
+   * @see {@linkcode CodePoint}
    * @see {@linkcode ConstructPack}
-   * @see {@linkcode Numeric}
    */
-  [code: Numeric | number]: ConstructPack | null | undefined
+  [code: CodePoint]: ConstructPack | null | undefined
 
   /**
    * Try tokenizing constructs that start with any character code.
@@ -27,9 +26,3 @@ interface ConstructRecord {
 }
 
 export type { ConstructRecord as default }
-
-// this line will be replaced during the build phase.
-// re-exporting is annoying, but unfortunately required.
-// `rollup-plugin-dts` does not know how to bundle types only used in index
-// signatures, resulting in missing imported types and postbuild errors.
-export type { Numeric } from '@flex-development/mark/core'

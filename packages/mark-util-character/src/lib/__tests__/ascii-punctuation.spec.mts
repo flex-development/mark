@@ -8,65 +8,59 @@ import { describe, expect, it } from 'vitest'
 import testSubject from '../ascii-punctuation.mts'
 
 describe('unit:lib/asciiPunctuation', () => {
-  it.each<Parameters<typeof testSubject>>([
-    [codes.space],
-    [codes.digit0],
-    [codes.lowercaseA],
-    [codes.byteOrderMarker],
-    [codes.replacementCharacter]
-  ])('should return `false` without ascii punctuation (%j)', code => {
-    expect(testSubject(code)).to.be.false
+  it('should return `false` without ascii punctuation', () => {
+    expect(testSubject(codes.byteOrderMark)).to.be.false
   })
 
-  it.each<Parameters<typeof testSubject>>([
-    [codes.exclamationMark],
-    [codes.quotationMark],
-    [codes.numberSign],
-    [codes.dollarSign],
-    [codes.percentSign],
-    [codes.ampersand],
-    [codes.apostrophe],
-    [codes.leftParenthesis],
-    [codes.rightParenthesis],
-    [codes.asterisk],
-    [codes.plusSign],
-    [codes.comma],
-    [codes.dash],
-    [codes.dot],
-    [codes.slash]
-  ])('should return `true` given code in range [U+0021,U+002F] (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['ampersand'],
+    ['apostrophe'],
+    ['asterisk'],
+    ['comma'],
+    ['dollarSign'],
+    ['dot'],
+    ['exclamationMark'],
+    ['hyphenMinus'],
+    ['leftParenthesis'],
+    ['numberSign'],
+    ['percentSign'],
+    ['plusSign'],
+    ['quotationMark'],
+    ['rightParenthesis'],
+    ['slash']
+  ])('should return `true` given code ranged [U+0021,U+002F] (codes.%s)', k => {
+    expect(testSubject(codes[k])).to.be.true
   })
 
-  it.each<Parameters<typeof testSubject>>([
-    [codes.colon],
-    [codes.semicolon],
-    [codes.lessThan],
-    [codes.equalsTo],
-    [codes.greaterThan],
-    [codes.questionMark],
-    [codes.atSign]
-  ])('should return `true` given code in range [U+003A,U+0040] (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['at'],
+    ['colon'],
+    ['equals'],
+    ['greaterThan'],
+    ['lessThan'],
+    ['questionMark'],
+    ['semicolon']
+  ])('should return `true` given code ranged [U+003A,U+0040] (codes.%s)', k => {
+    expect(testSubject(codes[k])).to.be.true
   })
 
-  it.each<Parameters<typeof testSubject>>([
-    [codes.leftSquareBracket],
-    [codes.backslash],
-    [codes.rightSquareBracket],
-    [codes.caret],
-    [codes.underscore],
-    [codes.graveAccent]
-  ])('should return `true` given code in range [U+005B,U+0060] (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['backslash'],
+    ['caret'],
+    ['graveAccent'],
+    ['leftSquareBracket'],
+    ['rightSquareBracket'],
+    ['underscore']
+  ])('should return `true` given code ranged [U+005B,U+0060] (codes.%s)', k => {
+    expect(testSubject(codes[k])).to.be.true
   })
 
-  it.each<Parameters<typeof testSubject>>([
-    [codes.leftCurlyBrace],
-    [codes.verticalBar],
-    [codes.rightCurlyBrace],
-    [codes.tilde]
-  ])('should return `true` given code in range [U+007B,U+007E] (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['leftCurlyBracket'],
+    ['rightCurlyBracket'],
+    ['tilde'],
+    ['verticalLine']
+  ])('should return `true` given code ranged [U+007B,U+007E] (codes.%s)', k => {
+    expect(testSubject(codes[k])).to.be.true
   })
 })

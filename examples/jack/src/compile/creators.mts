@@ -67,7 +67,6 @@ export {
   hexEscapeValue,
   identifier,
   lineEnding,
-  lineEndingBlank,
   linePrefix,
   nulEscape,
   nulEscapeValue,
@@ -400,20 +399,6 @@ function identifier(this: void): Identifier {
  *  The new node
  */
 function lineEnding(this: void): Break {
-  return u(nt.break, { position: undefined })
-}
-
-/**
- * Create a blank line.
- *
- * @see {@linkcode Break}
- *
- * @this {void}
- *
- * @return {Break}
- *  The new node
- */
-function lineEndingBlank(this: void): Break {
   return u(nt.break, { position: undefined })
 }
 

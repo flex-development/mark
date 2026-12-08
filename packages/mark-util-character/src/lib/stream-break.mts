@@ -8,8 +8,8 @@ import { codes } from '@flex-development/mark-util-symbol'
 /**
  * Check if `code` represents a stream break.
  *
- * The stream break code can be written between chunks to signal separation, or
- * a "pause" in the current stream.
+ * The stream break code can be written between chunks to signal separation,
+ * or a "pause" in the current stream.
  *
  * @this {void}
  *

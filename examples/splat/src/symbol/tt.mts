@@ -11,32 +11,41 @@ import type { TokenType } from '@flex-development/mark/parse'
  * @enum {TokenType}
  */
 const tt = {
-  asterisk: 'asterisk', // Wildcard
-  bracketExpression: 'bracketExpression', // BracketExpression
-  bracketNegation: 'bracketNegation', // Negation
-  characterClass: 'characterClass', // CharacterClass
-  characterClassValue: 'characterClassValue', // CharacterClass#value
-  chunkBrackets: 'chunkBrackets',
+  asterisk: 'asterisk',
+  bracketExpression: 'bracketExpression',
+  bracketNegation: 'bracketNegation',
+  characterClass: 'characterClass',
+  characterClassValue: 'characterClassValue',
+  characterEscape: 'characterEscape',
+  characterEscapeValue: 'characterEscapeValue',
   chunkLiteral: 'chunkLiteral',
-  collatingSymbol: 'collatingSymbol', // CollatingSymbol
-  collatingSymbolValue: 'collatingSymbolValue', // CollatingSymbol#value
+  chunkPattern: 'chunkPattern',
+  chunkSet: 'chunkSet',
+  collatingSymbol: 'collatingSymbol',
+  collatingSymbolValue: 'collatingSymbolValue',
   controlCharacter: 'controlCharacter',
   data: 'data',
+  digit: 'digit',
   eoc: 'eoc',
-  equivalenceClass: 'equivalenceClass', // EquivalenceClass
-  equivalenceClassValue: 'equivalenceClassValue', // EquivalenceClass#value
-  escape: 'escape', // Escape
+  equivalenceClass: 'equivalenceClass',
+  equivalenceClassValue: 'equivalenceClassValue',
   escapeMarker: 'escapeMarker',
-  escapeValue: 'escapeValue', // Escape#value
+  hexEscape: 'hexEscape',
+  hexEscapeValue: 'hexEscapeValue',
+  letter: 'letter',
   lineEnding: 'lineEnding',
-  literal: 'literal', // Text
-  patternNegation: 'patternNegation', // Negation
-  questionMark: 'questionMark', // Wildcard
-  rangeEnd: 'rangeEnd', // RangeEnd
-  rangeExpression: 'rangeExpression', // RangeExpression
-  rangeStart: 'rangeStart', // RangeStart
+  nulEscape: 'nulEscape',
+  nulEscapeValue: 'nulEscapeValue',
+  patternNegation: 'patternNegation',
+  punctuationMark: 'punctuationMark',
+  questionMark: 'questionMark',
+  rangeEnd: 'rangeEnd',
+  rangeExpression: 'rangeExpression',
+  rangeStart: 'rangeStart',
   segment: 'segment',
-  separator: 'separator', // Separator
+  separator: 'separator',
+  unicodeEscape: 'unicodeEscape',
+  unicodeEscapeValue: 'unicodeEscapeValue',
   whitespace: 'whitespace'
 } as const
 

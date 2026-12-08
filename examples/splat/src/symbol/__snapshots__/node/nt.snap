@@ -1,0 +1,29 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`unit:symbol/nt > should be node type dictionary 1`] = `
+{
+  "bracketExpression": "bracketExpression",
+  "break": "break",
+  "characterClass": "characterClass",
+  "characterEscape": "characterEscape",
+  "collatingSymbol": "collatingSymbol",
+  "digit": "digit",
+  "equivalenceClass": "equivalenceClass",
+  "globstar": "globstar",
+  "hexEscape": "hexEscape",
+  "letter": "letter",
+  "negation": "negation",
+  "nulEscape": "nulEscape",
+  "punctuationMark": "punctuationMark",
+  "rangeEnd": "rangeEnd",
+  "rangeExpression": "rangeExpression",
+  "rangeStart": "rangeStart",
+  "root": "root",
+  "segment": "segment",
+  "separator": "separator",
+  "text": "text",
+  "unicodeEscape": "unicodeEscape",
+  "whitespace": "whitespace",
+  "wildcard": "wildcard",
+}
+`;

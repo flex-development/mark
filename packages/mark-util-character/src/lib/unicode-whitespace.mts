@@ -5,21 +5,18 @@
 
 import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
+import type unicodeLineEnding from './unicode-line-ending.mts'
 
 /**
  * Check whether a character code represents Unicode whitespace.
  *
  * A ***Unicode whitespace*** is a character in the Unicode `Zs` (Separator,
- * Space) category or one of the following:
+ * Space) category, a {@linkcode unicodeLineEnding}, or one of the following:
  *
  * - `U+0009` CHARACTER TABULATION (`HT`)
- * - `U+000A` LINE FEED (`LF`),
- * - `U+000C` FORM FEED (`FF`)
- * - `U+000D` CARRIAGE RETURN (`CR`)
  *
  * @see {@linkcode CodeCheck}
- * @see https://www.fileformat.info/info/unicode/category/Zs/list.htm
- * @see https://www.unicode.org/versions
+ * @see https://www.compart.com/en/unicode/category/Zs
  *
  * @this {void}
  *
@@ -28,6 +25,6 @@ import checker from './checker.mts'
  * @return {boolean}
  *  Whether the character code matches
  */
-const unicodeWhitespace: CodeCheck = checker(/\s/)
+const unicodeWhitespace: CodeCheck = checker(/\p{White_Space}/u)
 
 export default unicodeWhitespace

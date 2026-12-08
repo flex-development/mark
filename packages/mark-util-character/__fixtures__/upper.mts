@@ -4,40 +4,39 @@
  */
 
 import { codes } from '@flex-development/mark-util-symbol'
-import type { Code } from '@flex-development/mark/parse'
 
 /**
  * Uppercase letters.
  *
- * @const {[NonNullable<Code>][]} upper
+ * @const {[keyof typeof codes][]} upper
  */
-const upper: [NonNullable<Code>][] = [
-  [codes.uppercaseA],
-  [codes.uppercaseB],
-  [codes.uppercaseC],
-  [codes.uppercaseD],
-  [codes.uppercaseE],
-  [codes.uppercaseF],
-  [codes.uppercaseG],
-  [codes.uppercaseH],
-  [codes.uppercaseI],
-  [codes.uppercaseJ],
-  [codes.uppercaseK],
-  [codes.uppercaseL],
-  [codes.uppercaseM],
-  [codes.uppercaseN],
-  [codes.uppercaseO],
-  [codes.uppercaseP],
-  [codes.uppercaseQ],
-  [codes.uppercaseR],
-  [codes.uppercaseS],
-  [codes.uppercaseT],
-  [codes.uppercaseU],
-  [codes.uppercaseV],
-  [codes.uppercaseW],
-  [codes.uppercaseX],
-  [codes.uppercaseY],
-  [codes.uppercaseZ]
+const upper: [keyof typeof codes][] = [
+  ['uppercaseA'],
+  ['uppercaseB'],
+  ['uppercaseC'],
+  ['uppercaseD'],
+  ['uppercaseE'],
+  ['uppercaseF'],
+  ['uppercaseG'],
+  ['uppercaseH'],
+  ['uppercaseI'],
+  ['uppercaseJ'],
+  ['uppercaseK'],
+  ['uppercaseL'],
+  ['uppercaseM'],
+  ['uppercaseN'],
+  ['uppercaseO'],
+  ['uppercaseP'],
+  ['uppercaseQ'],
+  ['uppercaseR'],
+  ['uppercaseS'],
+  ['uppercaseT'],
+  ['uppercaseU'],
+  ['uppercaseV'],
+  ['uppercaseW'],
+  ['uppercaseX'],
+  ['uppercaseY'],
+  ['uppercaseZ']
 ]
 
 export default upper

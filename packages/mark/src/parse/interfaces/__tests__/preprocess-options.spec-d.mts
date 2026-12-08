@@ -3,6 +3,7 @@
  * @module mark/parse/interfaces/tests/unit-d/PreprocessOptions
  */
 
+import type { CodeCheck } from '@flex-development/mark/parse'
 import type { Nilable } from '@flex-development/tutils'
 import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../preprocess-options.mts'
@@ -12,6 +13,12 @@ describe('unit-d:parse/interfaces/PreprocessOptions', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('allowEmptyChunk')
       .toEqualTypeOf<Nilable<boolean>>()
+  })
+
+  it('should match [eol?: CodeCheck | null | undefined]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('eol')
+      .toEqualTypeOf<Nilable<CodeCheck>>()
   })
 
   it('should match [ignoreBOM?: boolean | null | undefined]', () => {

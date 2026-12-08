@@ -22,6 +22,9 @@
       "path": "../../packages/mark-compiler/tsconfig.json"
     },
     {
+      "path": "../../packages/mark-record-escapes/tsconfig.json"
+    },
+    {
       "path": "../../packages/mark-factory-identifier/tsconfig.json"
     },
     {

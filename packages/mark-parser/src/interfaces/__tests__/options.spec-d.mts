@@ -9,6 +9,7 @@ import type {
 } from '@flex-development/mark-parser'
 import type {
   CodeCheck,
+  CodePoint,
   CreateExtensions,
   CreateToken,
   Extensions,
@@ -23,6 +24,12 @@ describe('unit-d:interfaces/Options', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('break')
       .toEqualTypeOf<Nilable<CodeCheck>>()
+  })
+
+  it('should match [breakcode?: CodePoint | null | undefined]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('breakcode')
+      .toEqualTypeOf<Nilable<CodePoint>>()
   })
 
   it('should match [debug?: string | null | undefined]', () => {

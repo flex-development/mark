@@ -7,15 +7,17 @@ import { createTokenizer } from '@flex-development/mark-parser'
 import combineExtensions from '@flex-development/mark-util-combine-extensions'
 import { codes } from '@flex-development/mark-util-symbol'
 import type {
+  ConstructName,
   InitialConstructs,
   NormalizedExtension,
   ParseContext,
   TokenizeContext
 } from '@flex-development/mark/parse'
 import type { Options } from '@flex-development/splat/parse'
-import { constants } from '@flex-development/splat/symbol'
+import { constants, tt } from '@flex-development/splat/symbol'
 import literal from './initialize/literal.mts'
 import pattern from './initialize/pattern.mts'
+import set from './initialize/set.mts'
 import syntax from './syntax.mts'
 
 export default parse
@@ -46,6 +48,7 @@ function parse(
    * @const {TokenizeContext} context
    */
   const context: TokenizeContext = createTokenizer({
+    ...options,
     debug: 'splat',
     extensions,
     finalizeContext,
@@ -63,7 +66,20 @@ function parse(
    *  The new extension
    */
   function extensions(this: void): NormalizedExtension {
-    return combineExtensions(syntax)
+    /**
+     * The list of constructs to disable.
+     *
+     * @const {Set<ConstructName>} disable
+     */
+    const disable: Set<ConstructName> = new Set(options?.disable)
+
+    if (options?.posix === false) {
+      disable.add(tt.characterClass)
+      disable.add(tt.collatingSymbol)
+      disable.add(tt.equivalenceClass)
+    }
+
+    return combineExtensions(syntax, { disable: { null: [...disable] } })
   }
 
   /**
@@ -81,8 +97,11 @@ function parse(
       self.previous = codes.bos
       self.debug.namespace = `splat:${self.contentType}`
       self.containerState = {}
-      self.copyContainerState = true
       self.noEmptyTokens = true
+
+      if (self.contentType === constants.contentTypeLiteral) {
+        self.copyContainerState = true
+      }
     }
 
     return void Object.assign(self, options)
@@ -99,6 +118,7 @@ function parse(
   function initialize(this: void): InitialConstructs {
     return {
       [constants.contentTypePattern]: pattern,
+      [constants.contentTypeSet]: set,
       [constants.contentTypeLiteral]: literal
     }
   }

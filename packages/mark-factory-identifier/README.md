@@ -102,9 +102,9 @@ mark-factory-identifier adheres to [semver][].
 
 ### Contribute
 
-See [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
+See [`CONTRIBUTING.md`][contributing].
 
-This project has a [code of conduct](../../CODE_OF_CONDUCT.md).
+This project has a [code of conduct][code-of-conduct].
 By interacting with this repository, organization, or community you agree to abide by its terms.
 
 ### Sponsor
@@ -113,6 +113,10 @@ Small primitives power larger systems.
 Support long-term stability by sponsoring Flex Development.
 
 [api-factory]: #factoryidentifiereffects-ok-nok-type
+
+[code-of-conduct]: ../../CODE_OF_CONDUCT.md
+
+[contributing]: ../../CONTRIBUTING.md
 
 [mark]: ../../README.md
 

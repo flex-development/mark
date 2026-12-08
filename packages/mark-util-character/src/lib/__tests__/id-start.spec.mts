@@ -12,11 +12,12 @@ describe('unit:lib/idStart', () => {
     expect(testSubject(codes.numberSign)).to.be.false
   })
 
-  it.each<Parameters<typeof testSubject>>([
-    [codes.dollarSign],
-    [codes.uppercaseL],
-    [codes.lowercaseC]
-  ])('should return `true` if `code` can start identifier', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ['dollarSign'],
+    ['uppercaseH'],
+    ['underscore'],
+    ['lowercaseH']
+  ])('should return `true` if `code` can start identifier (codes.%s)', k => {
+    expect(testSubject(codes[k])).to.be.true
   })
 })

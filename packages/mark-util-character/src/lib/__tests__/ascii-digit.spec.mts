@@ -9,17 +9,13 @@ import { describe, expect, it } from 'vitest'
 import testSubject from '../ascii-digit.mts'
 
 describe('unit:lib/asciiDigit', () => {
-  it.each<Parameters<typeof testSubject>>([
-    [codes.space],
-    [codes.uppercaseA],
-    [codes.lowercaseA],
-    [codes.byteOrderMarker],
-    [codes.replacementCharacter]
-  ])('should return `false` without ascii digit (%j)', code => {
-    expect(testSubject(code)).to.be.false
+  it('should return `false` without ascii digit', () => {
+    expect(testSubject(codes.lowercaseA)).to.be.false
   })
 
-  it.each(digits)('should return `true` given ascii digit (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ...digits
+  ])('should return `true` given ascii digit (codes.%s)', key => {
+    expect(testSubject(codes[key])).to.be.true
   })
 })

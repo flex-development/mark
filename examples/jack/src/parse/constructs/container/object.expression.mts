@@ -167,7 +167,7 @@ function tokenizeObjectExpression(
    *  The next state
    */
   function startObject(this: void, code: Code): State | undefined {
-    assert(code === codes.leftCurlyBrace, 'expected `codes.leftCurlyBrace`')
+    assert(code === codes.leftCurlyBracket, 'expected `codes.leftCurlyBracket`')
     assert(self.containerState, 'expected `containerState` inside expression')
 
     // start the object expression.
@@ -329,7 +329,7 @@ function tokenizeObjectExpressionCloser(
     assert(self.containerState, 'expected `containerState` inside expression')
 
     // cannot be a closer.
-    if (code !== codes.rightCurlyBrace) return nok(code)
+    if (code !== codes.rightCurlyBracket) return nok(code)
 
     // capture the closing marker.
     effects.enter(tt.objectMarker, { _close: true })

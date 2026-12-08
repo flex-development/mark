@@ -16,15 +16,18 @@ describe('unit:lib/lineEndingOrWhitespace', () => {
     ['carriageReturn'],
     ['carriageReturnLineFeed'],
     ['cr'],
+    ['lf'],
+    ['lineFeed']
+  ])('should return `true` if `code` is line ending code (`codes.%s`)', k => {
+    expect(testSubject(codes[k])).to.be.true
+  })
+
+  it.each<[keyof typeof codes]>([
     ['horizontalTab'],
     ['ht'],
-    ['lf'],
-    ['lineFeed'],
-    ['ls'],
-    ['ps'],
     ['space'],
     ['virtualSpace']
-  ])('should return `true` if `code` is eol or ws code (`codes.%s`)', k => {
+  ])('should return `true` if `code` is whitespace code (`codes.%s`)', k => {
     expect(testSubject(codes[k])).to.be.true
   })
 })

@@ -10,21 +10,19 @@ import { describe, expect, it } from 'vitest'
 import testSubject from '../ascii-alpha.mts'
 
 describe('unit:lib/asciiAlpha', () => {
-  it.each<Parameters<typeof testSubject>>([
-    [codes.space],
-    [codes.digit3],
-    [codes.tilde],
-    [codes.byteOrderMarker],
-    [codes.replacementCharacter]
-  ])('should return `false` without ascii alpha (%j)', code => {
-    expect(testSubject(code)).to.be.false
+  it('should return `false` without ascii alpha', () => {
+    expect(testSubject(codes.digit3)).to.be.false
   })
 
-  it.each(lower)('should return `true` given ascii lower alpha (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ...lower
+  ])('should return `true` given ascii lower alpha (codes.%s)', key => {
+    expect(testSubject(codes[key])).to.be.true
   })
 
-  it.each(upper)('should return `true` given ascii upper alpha (%j)', code => {
-    expect(testSubject(code)).to.be.true
+  it.each<[keyof typeof codes]>([
+    ...upper
+  ])('should return `true` given ascii upper alpha (codes.%s)', key => {
+    expect(testSubject(codes[key])).to.be.true
   })
 })

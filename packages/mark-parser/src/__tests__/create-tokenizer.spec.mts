@@ -22,6 +22,7 @@ import type {
   Chunk,
   Code,
   Effects,
+  Grapheme,
   InitialConstruct,
   Place,
   Point,
@@ -51,7 +52,7 @@ describe('unit:createTokenizer', () => {
 
   beforeAll(() => {
     from = { column: 1, line: 3, offset: 3 }
-    place = { ...from, _bufferIndex: -1, _index: 0 }
+    place = { ...from, _bufferIndex: -1, _graphIndex: -1, _index: 0 }
 
     initialize = {
       /**
@@ -193,7 +194,7 @@ describe('unit:createTokenizer', () => {
   })
 
   describe('#effects.consume', () => {
-    it('should call consume hooks', () => {
+    it('should call consume hooks (code)', () => {
       // Arrange
       const subject: TokenizeContext = testSubject(initialize)
       let afterConsume: Mock<AfterConsume> = vi.fn().mockName('afterConsume')
@@ -218,12 +219,41 @@ describe('unit:createTokenizer', () => {
       expect(vi.mocked(afterConsume).mock.contexts[0]).to.eq(subject)
     })
 
+    it('should call consume hooks (grapheme)', () => {
+      // Arrange
+      const chunk: Grapheme = [9757, 127998] // ☝🏾
+      const subject: TokenizeContext = testSubject(initialize)
+      let afterConsume: Mock<AfterConsume> = vi.fn().mockName('afterConsume')
+      let beforeConsume: Mock<BeforeConsume> = vi.fn().mockName('beforeConsume')
+
+      // Setup
+      afterConsume = vi.fn().mockName('afterConsume')
+      beforeConsume = vi.fn().mockName('beforeConsume')
+      subject.hooks.afterConsume = afterConsume
+      subject.hooks.beforeConsume = beforeConsume
+
+      // Act
+      subject.write([chunk])
+
+      // Expect
+      expect(beforeConsume).toHaveBeenCalledTimes(chunk.length)
+      expect(beforeConsume).toHaveBeenCalledWith(chunk[0], subject.place)
+      expect(beforeConsume).toHaveBeenCalledWith(chunk[1], subject.place)
+      expect(vi.mocked(beforeConsume).mock.contexts[0]).to.eq(subject)
+      expect(vi.mocked(beforeConsume).mock.contexts[1]).to.eq(subject)
+      expect(afterConsume).toHaveBeenCalledTimes(chunk.length)
+      expect(afterConsume).toHaveBeenCalledWith(chunk[0], subject.place)
+      expect(afterConsume).toHaveBeenCalledWith(chunk[1], subject.place)
+      expect(afterConsume).toHaveBeenCalledAfter(vi.mocked(beforeConsume))
+      expect(vi.mocked(afterConsume).mock.contexts[0]).to.eq(subject)
+      expect(vi.mocked(afterConsume).mock.contexts[1]).to.eq(subject)
+    })
+
     it.each<[keyof typeof codes]>([
       ['bos'],
       ['break'],
       ['empty'],
       ['eos'],
-      ['sof'],
       ['virtualSpace']
     ])('should only move chunk position (`codes.%s`)', key => {
       // Arrange
@@ -244,9 +274,7 @@ describe('unit:createTokenizer', () => {
       ['carriageReturnLineFeed'],
       ['cr'],
       ['lf'],
-      ['lineFeed'],
-      ['ls'],
-      ['ps']
+      ['lineFeed']
     ])('should move line on line ending (%#)', (key, options) => {
       // Arrange
       const code: Code = codes[key]
@@ -266,7 +294,7 @@ describe('unit:createTokenizer', () => {
       })
     })
 
-    it('should move on `codes.break` if enabled', () => {
+    it('should move on stream break if enabled', () => {
       // Arrange
       const subject: TokenizeContext = testSubject(initialize)
       const now: Place = subject.now()
@@ -287,14 +315,15 @@ describe('unit:createTokenizer', () => {
     it.each<[chunk: Chunk]>([
       [chars.digit0],
       [chars.digit1 + chars.digit3],
-      [codes.digit3]
+      [codes.digit3],
+      [[128076, 127998]] // 👌🏾
     ])('should move tokenizer forward (%#)', chunk => {
       // Arrange
       const subject: TokenizeContext = testSubject(initialize)
       const now: Place = subject.now()
 
       // Act
-      const result = (subject.write(chunk), subject.now())
+      const result = (subject.write([chunk]), subject.now())
 
       // Expect
       expect(result._bufferIndex).to.eq(now._bufferIndex)
@@ -411,23 +440,51 @@ describe('unit:createTokenizer', () => {
     })
 
     describe('empty tokens', () => {
-      it('should close empty token if empty tokens are allowed', () => {
+      it('should close empty token at beginning of stream', () => {
         // Arrange
-        const chunk: string = import.meta.url
         const subject: TokenizeContext = testSubject(initialize)
 
         // Setup
-        subject.write(chunk)
         subject.effects.enter(tt.succ)
 
-        // Act
-        const result = subject.effects.exit(tt.succ)
+        // Act + Expect
+        expect(subject.effects.exit(tt.succ)).toMatchSnapshot()
+      })
 
-        // Expect
-        expect(result.start._bufferIndex).to.eq(chunk.length - 1)
-        expect(result.start._index).to.eq(result.end._index - 1)
-        expect(result.end._bufferIndex).to.eq(-1)
-        expect(result.end._index).to.eq(result.start._index + 1)
+      it('should close empty token at end of character code chunk', () => {
+        // Arrange
+        const subject: TokenizeContext = testSubject(initialize)
+
+        // Setup
+        subject.write(codes.digit3)
+        subject.effects.enter(tt.succ)
+
+        // Act + Expect
+        expect(subject.effects.exit(tt.succ)).toMatchSnapshot()
+      })
+
+      it('should close empty token at end of grapheme chunk', () => {
+        // Arrange
+        const subject: TokenizeContext = testSubject(initialize)
+
+        // Setup
+        subject.write([[128077, 127998]]) // 👍🏾
+        subject.effects.enter(tt.succ)
+
+        // Act + Expect
+        expect(subject.effects.exit(tt.succ)).toMatchSnapshot()
+      })
+
+      it('should close empty token at end of string chunk', () => {
+        // Arrange
+        const subject: TokenizeContext = testSubject(initialize)
+
+        // Setup
+        subject.write(import.meta.url)
+        subject.effects.enter(tt.succ)
+
+        // Act + Expect
+        expect(subject.effects.exit(tt.succ)).toMatchSnapshot()
       })
 
       it('should error on empty token if empty tokens are not allowed', () => {
@@ -486,7 +543,7 @@ describe('unit:createTokenizer', () => {
         codes.lineFeed,
         '****m**',
         codes.lineFeed,
-        codes.eof
+        codes.eos
       ]
     })
 
@@ -502,38 +559,122 @@ describe('unit:createTokenizer', () => {
     it.each<[range: Position]>([
       [
         {
-          end: { _bufferIndex: -1, _index: 0, column: 1, line: 1, offset: 0 },
-          start: { _bufferIndex: -1, _index: 0, column: 1, line: 1, offset: 0 }
+          end: {
+            _bufferIndex: -1,
+            _graphIndex: -1,
+            _index: 0,
+            column: 1,
+            line: 1,
+            offset: 0
+          },
+          start: {
+            _bufferIndex: -1,
+            _graphIndex: -1,
+            _index: 0,
+            column: 1,
+            line: 1,
+            offset: 0
+          }
         }
       ],
       [
         {
-          end: { _bufferIndex: 0, _index: 0, column: 1, line: 1, offset: 0 },
-          start: { _bufferIndex: 0, _index: 0, column: 1, line: 1, offset: 0 }
+          end: {
+            _bufferIndex: 0,
+            _graphIndex: -1,
+            _index: 0,
+            column: 1,
+            line: 1,
+            offset: 0
+          },
+          start: {
+            _bufferIndex: 0,
+            _graphIndex: -1,
+            _index: 0,
+            column: 1,
+            line: 1,
+            offset: 0
+          }
         }
       ],
       [
         {
-          end: { _bufferIndex: 3, _index: 2, column: 4, line: 2, offset: 7 },
-          start: { _bufferIndex: 2, _index: 2, column: 3, line: 2, offset: 6 }
+          end: {
+            _bufferIndex: 3,
+            _graphIndex: -1,
+            _index: 2,
+            column: 4,
+            line: 2,
+            offset: 7
+          },
+          start: {
+            _bufferIndex: 2,
+            _graphIndex: -1,
+            _index: 2,
+            column: 3,
+            line: 2,
+            offset: 6
+          }
         }
       ],
       [
         {
-          end: { _bufferIndex: -1, _index: 2, column: 1, line: 2, offset: 4 },
-          start: { _bufferIndex: -1, _index: 1, column: 4, line: 1, offset: 3 }
+          end: {
+            _bufferIndex: -1,
+            _graphIndex: -1,
+            _index: 2,
+            column: 1,
+            line: 2,
+            offset: 4
+          },
+          start: {
+            _bufferIndex: -1,
+            _graphIndex: -1,
+            _index: 1,
+            column: 4,
+            line: 1,
+            offset: 3
+          }
         }
       ],
       [
         {
-          end: { _bufferIndex: 9, _index: 6, column: 10, line: 4, offset: 27 },
-          start: { _bufferIndex: 0, _index: 4, column: 1, line: 3, offset: 10 }
+          end: {
+            _bufferIndex: 9,
+            _graphIndex: -1,
+            _index: 6,
+            column: 10,
+            line: 4,
+            offset: 27
+          },
+          start: {
+            _bufferIndex: 0,
+            _graphIndex: -1,
+            _index: 4,
+            column: 1,
+            line: 3,
+            offset: 10
+          }
         }
       ],
       [
         {
-          end: { _bufferIndex: -1, _index: 12, column: 5, line: 7, offset: 38 },
-          start: { _bufferIndex: 0, _index: 9, column: 1, line: 6, offset: 29 }
+          end: {
+            _bufferIndex: -1,
+            _graphIndex: -1,
+            _index: 12,
+            column: 5,
+            line: 7,
+            offset: 38
+          },
+          start: {
+            _bufferIndex: 0,
+            _graphIndex: -1,
+            _index: 9,
+            column: 1,
+            line: 6,
+            offset: 29
+          }
         }
       ]
     ])('should return list of chunks spanning `range` (%#)', range => {

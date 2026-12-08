@@ -9,6 +9,7 @@
   "extends": "../../tsconfig.json",
   "files": [
     "../../typings/chai/index.d.mts",
+    "typings/@flex-development/mark/ast/index.d.mts",
     "typings/@flex-development/mark/parse/index.d.mts"
   ],
   "include": ["**/*.mts"],
@@ -23,7 +24,13 @@
       "path": "../../packages/mark-factory-space/tsconfig.json"
     },
     {
+      "path": "../../packages/mark-compiler/tsconfig.json"
+    },
+    {
       "path": "../../packages/mark-parser/tsconfig.json"
+    },
+    {
+      "path": "../../packages/mark-record-escapes/tsconfig.json"
     },
     {
       "path": "../../packages/mark-util-character/tsconfig.json"

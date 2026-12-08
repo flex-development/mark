@@ -15,7 +15,7 @@ import type { Code } from '@flex-development/mark/parse'
  * @param {Code} code
  *  The character code to serialize
  * @return {string}
- *  The character produced from `code`
+ *  The serialized character code
  */
 type Serialize = (this: void, code: Code) => string
 

@@ -16,12 +16,12 @@ import checker from './checker.mts'
  * - `U+0023` NUMBER SIGN (`#`) to `U+0027` APOSTROPHE (`'`)
  * - `U+002A` ASTERISK (`*`)
  * - `U+002B` PLUS SIGN (`+`)
- * - `U+002D` DASH (`-`)
+ * - `U+002D` HYPHEN MINUS (`-`)
  * - `U+002F` SLASH (`/`)
- * - `U+003D` EQUALS TO (`=`)
+ * - `U+003D` EQUALS (`=`)
  * - `U+003F` QUESTION MARK (`?`)
  * - `U+005E` CARET (`^`) to `U+0060` GRAVE ACCENT (`` ` ``)
- * - `U+007B` LEFT CURLY BRACE (`{`) to `U+007E` TILDE (`~`)
+ * - `U+007B` LEFT CURLY BRACKET (`{`) to `U+007E` TILDE (`~`)
  *
  * See <https://tools.ietf.org/html/rfc5322> for more info.
  *

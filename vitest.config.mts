@@ -138,7 +138,7 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
           'packages/mark/'
         ],
         ignoreClassMethods: [],
-        include: ['examples/jack/src/**/*.mts', 'packages/**/src/**/*.mts'],
+        include: ['examples/**/src/**/*.mts', 'packages/**/src/**/*.mts'],
         provider: 'v8',
         reportOnFailure: !ci,
         reporter: env.mode === 'reports'
@@ -214,7 +214,9 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
           ]
         }
 
-        return environments.map(environment => {
+        return environments.map((
+          environment: BuiltinEnvironment
+        ): TestProjectInlineConfiguration => {
           /**
            * The list of conditions to apply.
            *
@@ -272,7 +274,9 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
               env: { VITEST_ENVIRONMENT: environment },
               environment,
               environmentOptions: {},
+              isolate: false,
               name: { color, label },
+              pool: environment === 'happy-dom' ? 'vmThreads' : 'forks',
               sequence: { groupOrder },
               setupFiles: [],
               typecheck: {

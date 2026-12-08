@@ -9,7 +9,7 @@ import testSubject from '../serialize-chunks.mts'
 
 describe('unit:utils/serializeChunks', () => {
   it.each<Parameters<typeof testSubject>>([
-    [[codes.bos, codes.sof, codes.empty]],
+    [[codes.bos, codes.bos, codes.empty, codes.eos]],
     [[codes.lineFeed, codes.carriageReturn, codes.carriageReturnLineFeed]],
     [[codes.horizontalTab, codes.virtualSpace, codes.digit1]],
     [[codes.horizontalTab, codes.virtualSpace, codes.digit3], true],

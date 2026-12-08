@@ -18,7 +18,7 @@ describe('unit:decode', () => {
   it.each<[chunk: Chunk]>([
     [chars.dot],
     [codes.dot],
-    [codes.eof]
+    [codes.eos]
   ])('should return `chunk` (%#)', chunk => {
     expect(testSubject(chunk)).to.eq(chunk)
   })
@@ -27,10 +27,10 @@ describe('unit:decode', () => {
     chunks: (Chunk | FileLike | Value)[],
     encoding?: Encoding | null | undefined
   ]>([
-    [[chars.empty, codes.lf, { value: Buffer.from(':+1:') }, codes.eof]],
+    [[chars.empty, codes.lf, { value: Buffer.from(':+1:') }, codes.eos]],
     [[chars.lowercaseA, chars.lowercaseB, chars.lowercaseC]],
-    [[codes.lowercaseA, codes.lowercaseB, codes.lowercaseC, codes.eof]],
-    [[Buffer.from(chars.empty), codes.eof], 'utf8']
+    [[codes.lowercaseA, codes.lowercaseB, codes.lowercaseC, codes.eos]],
+    [[Buffer.from(chars.empty), codes.eos], 'utf8']
   ])('should return decoded `chunks` (%#)', (chunks, encoding) => {
     // Act
     const result = testSubject(chunks, encoding)
@@ -45,8 +45,8 @@ describe('unit:decode', () => {
     encoding?: Encoding | null | undefined
   ]>([
     [[chars.lowercaseX, chars.lowercaseY, chars.lowercaseZ]],
-    [[codes.lowercaseX, codes.lowercaseY, codes.lowercaseZ, codes.eof]],
-    [new Set([Buffer.from('hello world'), chars.lf, chars.lf, codes.eof])]
+    [[codes.lowercaseX, codes.lowercaseY, codes.lowercaseZ, codes.eos]],
+    [new Set([Buffer.from('hello world'), chars.lf, chars.lf, codes.eos])]
   ])('should return new list from `chunks` (%#)', (chunks, encoding) => {
     // Arrange
     chunks = Object.freeze(chunks)
