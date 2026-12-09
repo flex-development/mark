@@ -28,10 +28,26 @@ component_management:
       name: mark-compiler
       paths:
         - packages/mark-compiler/**/*.mts
+    - component_id: mark-factory-identifier
+      name: mark-factory-identifier
+      paths:
+        - packages/mark-factory-identifier/**/*.mts
+    - component_id: mark-factory-markers
+      name: mark-factory-markers
+      paths:
+        - packages/mark-factory-markers/**/*.mts
+    - component_id: mark-factory-space
+      name: mark-factory-space
+      paths:
+        - packages/mark-factory-space/**/*.mts
     - component_id: mark-parser
       name: mark-parser
       paths:
         - packages/mark-parser/**/*.mts
+    - component_id: mark-record-escapes
+      name: mark-record-escapes
+      paths:
+        - packages/mark-record-escapes/**/*.mts
     - component_id: mark-util-character
       name: mark-util-character
       paths:
@@ -40,6 +56,26 @@ component_management:
       name: mark-util-chunked
       paths:
         - packages/mark-util-chunked/**/*.mts
+    - component_id: mark-util-combine-extensions
+      name: mark-util-combine-extensions
+      paths:
+        - packages/mark-util-combine-extensions/**/*.mts
+    - component_id: mark-util-decode
+      name: mark-util-decode
+      paths:
+        - packages/mark-util-decode/**/*.mts
+    - component_id: mark-util-resolve-all
+      name: mark-util-resolve-all
+      paths:
+        - packages/mark-util-resolve-all/**/*.mts
+    - component_id: mark-util-serialize
+      name: mark-util-serialize
+      paths:
+        - packages/mark-util-serialize/**/*.mts
+    - component_id: mark-util-subtokenize
+      name: mark-util-subtokenize
+      paths:
+        - packages/mark-util-subtokenize/**/*.mts
     - component_id: mark-util-symbol
       name: mark-util-symbol
       paths:
