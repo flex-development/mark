@@ -7,7 +7,7 @@ import type { CodePoint } from '@flex-development/mark/parse'
 import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../grapheme.mts'
 
-describe('unit-d:parse/types/Code', () => {
+describe('unit-d:parse/types/Grapheme', () => {
   it('should equal readonly [CodePoint, CodePoint, ...CodePoint[]]', () => {
     // Arrange
     type Expect = readonly [CodePoint, CodePoint, ...CodePoint[]]

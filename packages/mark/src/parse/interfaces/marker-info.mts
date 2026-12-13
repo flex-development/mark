@@ -31,7 +31,7 @@ interface MarkerInfo {
   fields?: TokenFields | null | undefined
 
   /**
-   * Whether the comment marker is optional.
+   * Whether the marker is optional.
    *
    * If `true`, an unexpected code successfully terminates the marker sequence.
    */

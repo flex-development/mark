@@ -16,7 +16,7 @@ import type {
  * Libraries and other tools can turn them into different things.
  *
  * Tokens are essentially names attached to a slice of character codes,
- * such as `eof` for end of file, or `whitespace` for whitespace characters.
+ * such as `eoc` for end of file, or `whitespace` for whitespace characters.
  *
  * Sometimes tokens need more info.
  * This interface can be augmented to register custom token fields.

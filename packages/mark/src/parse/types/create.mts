@@ -16,7 +16,7 @@ import type { Context, Point } from '@flex-development/mark/parse'
  * @param {Point | null | undefined} [from]
  *  Where to start parsing from
  * @return {Context}
- *  The new tokenize context
+ *  The new tokenization context
  */
 type Create = (this: void, from?: Point | null | undefined) => Context
 

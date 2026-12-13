@@ -9,8 +9,8 @@ import type { Code, Context } from '@flex-development/mark/parse'
  * Check if the previous character `code` can precede a construct.
  *
  * > 👉 **Note**: A construct can hook into many potential start characters.
- * > Instead of setting up an attempt to parse that construct for most
- * > characters, this is a speedy way to reduce that.
+ * > Instead of setting up an attempt to run the construct against most codes,
+ * > this is a speedy way to reduce that.
  *
  * @see {@linkcode Code}
  * @see {@linkcode Context}

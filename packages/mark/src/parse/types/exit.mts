@@ -8,8 +8,8 @@ import type { Token, TokenType } from '@flex-development/mark/parse'
 /**
  * Close an open token.
  *
- * @see {@linkcode Token}
  * @see {@linkcode TokenType}
+ * @see {@linkcode Token}
  *
  * @this {void}
  *

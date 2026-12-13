@@ -15,6 +15,6 @@ import type {
  * @see {@linkcode ConstructPack}
  * @see {@linkcode ConstructRecord}
  */
-type Constructs = ConstructRecord | ConstructPack
+type Constructs = ConstructPack | ConstructRecord
 
 export type { Constructs as default }

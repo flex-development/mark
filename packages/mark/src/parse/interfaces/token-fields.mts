@@ -3,12 +3,10 @@
  * @module mark/parse/interfaces/TokenFields
  */
 
-import type { IfNever } from '@flex-development/mark/core'
 import type {
   ContentType,
   Context,
-  Token,
-  TokenizeContext
+  Token
 } from '@flex-development/mark/parse'
 
 /**
@@ -28,10 +26,8 @@ interface TokenFields {
    * The connected tokenizer used when dealing with linked tokens.
    *
    * @see {@linkcode Context}
-   * @see {@linkcode IfNever}
-   * @see {@linkcode TokenizeContext}
    */
-  _tokenizer?: IfNever<Context, TokenizeContext, Context> | null | undefined
+  _tokenizer?: Context | null | undefined
 
   /**
    * Declare the token as having content of a certain type.

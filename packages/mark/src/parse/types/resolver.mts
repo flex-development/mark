@@ -6,11 +6,12 @@
 import type {
   Construct,
   Context,
-  Event
+  Event,
+  Tokenizer
 } from '@flex-development/mark/parse'
 
 /**
- * Handle events coming from `tokenize`.
+ * Handle events coming from a {@linkcode Tokenizer}.
  *
  * @see {@linkcode Construct.tokenize}
  * @see {@linkcode Context}

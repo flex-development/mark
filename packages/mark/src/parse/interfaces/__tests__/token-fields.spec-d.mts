@@ -3,12 +3,10 @@
  * @module mark/parse/interfaces/tests/unit-d/TokenFields
  */
 
-import type { IfNever } from '@flex-development/mark/core'
 import type {
   ContentType,
   Context,
-  Token,
-  TokenizeContext
+  Token
 } from '@flex-development/mark/parse'
 import type { Nilable, OptionalKeys } from '@flex-development/tutils'
 import { describe, expectTypeOf, it } from 'vitest'
@@ -19,10 +17,10 @@ describe('unit-d:parse/interfaces/TokenFields', () => {
     expectTypeOf<keyof TestSubject>().toEqualTypeOf<OptionalKeys<TestSubject>>()
   })
 
-  it('should match [_tokenizer?: IfNever<Context, TokenizeContext, Context> | null | undefined]', () => {
+  it('should match [_tokenizer?: Context | null | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('_tokenizer')
-      .toEqualTypeOf<Nilable<IfNever<Context, TokenizeContext, Context>>>()
+      .toEqualTypeOf<Nilable<Context>>()
   })
 
   it('should match [contentType?: ContentType | null | undefined]', () => {

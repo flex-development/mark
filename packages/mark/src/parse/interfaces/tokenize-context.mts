@@ -172,7 +172,7 @@ interface TokenizeContext {
   /**
    * The relevant parsing context.
    *
-   * Tokenizers typically deal with one content type.
+   * Tokenizers typically deal with one content type.\
    * The parser is the object dealing with it all.
    *
    * @see {@linkcode ParseContext}
