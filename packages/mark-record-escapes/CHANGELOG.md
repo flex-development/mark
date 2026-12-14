@@ -1,3 +1,22 @@
+## [mark-record-escapes@1.0.0-alpha.2](https://github.com/flex-development/mark/compare/mark-record-escapes@1.0.0-alpha.1...mark-record-escapes@1.0.0-alpha.2) (2026-12-13)
+
+### :package: Build
+
+- [[`4a977db`](https://github.com/flex-development/mark/commit/4a977db016dcdf9b08a8d244d2e32c4c2c37e6e0)] **deps-dev:** Bump vite from 8.4.1 to 8.4.2 ([#225](https://github.com/flex-development/mark/issues/225))
+
+### :robot: Continuous Integration
+
+- [[`3250954`](https://github.com/flex-development/mark/commit/3250954aec5866f3ed7d6134349b79d9386f50b3)] **deps:** Bump crazy-max/ghaction-import-gpg from 7.0.0 to 7.1.0 ([#224](https://github.com/flex-development/mark/issues/224))
+
+### :house_with_garden: Housekeeping
+
+- [[`fd36229`](https://github.com/flex-development/mark/commit/fd36229da179bf26279b92714c0fe47643140914)] [`codecov`] add missing components
+- [[`fd7811b`](https://github.com/flex-development/mark/commit/fd7811bd51ac0d4730e4abaa7e0e86da448b3e66)] **types:** cleanup
+
+### :white_check_mark: Testing
+
+- [[`ad6234f`](https://github.com/flex-development/mark/commit/ad6234ff7652582bdecc6869605ee1aef7800352)] **examples:** `micromark`
+
 ## mark-record-escapes@1.0.0-alpha.1 (2026-12-08)
 
 ### ⚠ BREAKING CHANGES
@@ -203,5 +222,6 @@
 
 - [[`ec97a49`](https://github.com/flex-development/mark/commit/ec97a49858c6238c597508b569827c2f3d6f6ce7)] **examples:** `jack`
 - [[`79ae6ee`](https://github.com/flex-development/mark/commit/79ae6ee6152255a94a2de17c4f93ad8278cd65b6)] **examples:** `splat`
+
 
 
