@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/mark-record-escapes",
   "description": "mark constructs to parse escape sequences",
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.2",
   "keywords": [
     "character",
     "constructs",
@@ -58,9 +58,9 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "dependencies": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.16",
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.3",
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.3",
+    "@flex-development/mark": "workspace:1.0.0-alpha.17",
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.4",
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.4",
     "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
   },
   "sideEffects": false
