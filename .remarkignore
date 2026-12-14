@@ -6,4 +6,4 @@
 **/CHANGELOG.md
 **/LICENSE.md
 **/RELEASE_NOTES.md
-packages/**/__fixtures__/markdown/
+examples/micromark/__fixtures__/

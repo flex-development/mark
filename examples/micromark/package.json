@@ -1,0 +1,84 @@
+{
+  "name": "@flex-development/micromark",
+  "description": "small commonmark compliant markdown parser with positional info and concrete tokens",
+  "version": "0.0.0",
+  "keywords": [],
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/flex-development/mark/tree/main/examples/micromark",
+  "repository": {
+    "directory": "examples/micromark",
+    "type": "git",
+    "url": "git+https://github.com/flex-development/mark.git"
+  },
+  "bugs": "https://github.com/flex-development/mark/issues",
+  "funding": [
+    {
+      "type": "GitHub Sponsors",
+      "url": "https://github.com/sponsors/flex-development"
+    }
+  ],
+  "author": {
+    "name": "Lexus Drumgold",
+    "url": "https://github.com/unicornware"
+  },
+  "publishConfig": {
+    "access": "public",
+    "diff-dst-prefix": "micromark",
+    "diff-src-prefix": "micromark",
+    "node-options": null,
+    "pack-destination": ".",
+    "parseable": true,
+    "prefer-dedupe": true,
+    "provenance": true,
+    "tag-version-prefix": "micromark@"
+  },
+  "type": "module",
+  "files": [
+    "LICENSE.md",
+    "README.md",
+    "dist"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./parse": {
+      "mark": "./src/parse/index.mts",
+      "default": "./dist/parse/index.mjs"
+    },
+    "./symbol": {
+      "mark": "./src/symbol/index.mts",
+      "default": "./dist/symbol/index.mjs"
+    }
+  },
+  "imports": {
+    "#constructs/*": {
+      "mark": "./src/parse/constructs/*.mts",
+      "default": "./dist/parse/constructs/*.mjs"
+    },
+    "#initialize/*": {
+      "mark": "./src/parse/initialize/*.mts",
+      "default": "./dist/parse/initialize/*.mjs"
+    },
+    "#tests/*": "./__tests__/*.mts"
+  },
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "dependencies": {
+    "@flex-development/mark": "workspace:1.0.0-alpha.16",
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.3",
+    "@flex-development/mark-parser": "workspace:1.0.0-alpha.24",
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.3",
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.3",
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.4",
+    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.3",
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16",
+    "devlop": "1.1.0",
+    "micromark-core-commonmark": "2.0.4"
+  },
+  "devDependencies": {
+    "commonmark.json": "0.31.0",
+    "micromark": "4.0.3",
+    "micromark-util-subtokenize": "2.1.0",
+    "micromark-util-types": "2.0.3"
+  },
+  "sideEffects": false
+}

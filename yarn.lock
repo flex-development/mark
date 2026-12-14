@@ -1952,6 +1952,7 @@ __metadata:
     "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.3"
     "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
     "@flex-development/mdast-util-from-markdown": "npm:2.0.0"
+    "@flex-development/micromark": "workspace:0.0.0"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@flex-development/unist-util-inspect": "npm:1.1.0"
     "@flex-development/unist-util-types": "npm:1.6.1"
@@ -2167,6 +2168,27 @@ __metadata:
   checksum: 10/60509056a5d5ef43353e8829d72a2cb96d94fd8327579b5bde2fab123bb01786da5d4cbddb802347a043d5acc229299ab7d5ca64ba8079f48746a90a638e064d
   languageName: node
   linkType: hard
+
+"@flex-development/micromark@workspace:0.0.0, @flex-development/micromark@workspace:examples/micromark":
+  version: 0.0.0-use.local
+  resolution: "@flex-development/micromark@workspace:examples/micromark"
+  dependencies:
+    "@flex-development/mark": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.3"
+    "@flex-development/mark-parser": "workspace:1.0.0-alpha.24"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.3"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.3"
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.4"
+    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.3"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    commonmark.json: "npm:0.31.0"
+    devlop: "npm:1.1.0"
+    micromark: "npm:4.0.3"
+    micromark-core-commonmark: "npm:2.0.4"
+    micromark-util-subtokenize: "npm:2.1.0"
+    micromark-util-types: "npm:2.0.3"
+  languageName: unknown
+  linkType: soft
 
 "@flex-development/mkbuild@npm:1.0.0-alpha.23":
   version: 1.0.0-alpha.23
@@ -4906,6 +4928,13 @@ __metadata:
   version: 1.4.1
   resolution: "comment-parser@npm:1.4.1"
   checksum: 10/16a3260b5e77819ebd9c99b0b65c7d6723b1ff73487bac9ce2d8f016a2847dd689e8663b88e1fad1444bbea89847c42f785708ac86a2c55f614f7095249bbf6b
+  languageName: node
+  linkType: hard
+
+"commonmark.json@npm:0.31.0":
+  version: 0.31.0
+  resolution: "commonmark.json@npm:0.31.0"
+  checksum: 10/457519df977443df620ef46230ca54b5ab3b5845ea85fc620ebb386eaceaafcc2dae1fa6b6785f858ddf8c55ed597e0c608c95180ea32e45bb97e52d7eb35aae
   languageName: node
   linkType: hard
 
@@ -8966,7 +8995,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"micromark-util-subtokenize@npm:^2.0.0":
+"micromark-util-subtokenize@npm:2.1.0, micromark-util-subtokenize@npm:^2.0.0":
   version: 2.1.0
   resolution: "micromark-util-subtokenize@npm:2.1.0"
   dependencies:

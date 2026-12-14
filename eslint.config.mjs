@@ -18,7 +18,8 @@ const config = [
   {
     ignores: [
       'examples/jack/__fixtures__/comments/*.json5',
-      'examples/jack/__fixtures__/files/empty.json5'
+      'examples/jack/__fixtures__/files/empty.json5',
+      'examples/micromark/__fixtures__/'
     ]
   },
   {

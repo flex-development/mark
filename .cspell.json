@@ -27,7 +27,7 @@
     ".husky/_/",
     ".vscode/settings.json",
     ".yarn/",
-    "packages/**/__fixtures__/markdown/",
+    "examples/micromark/__fixtures__/",
     "patches/",
     "yarn.lock"
   ],

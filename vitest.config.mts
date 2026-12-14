@@ -130,11 +130,7 @@ function config(this: void, env: ConfigEnv): ViteUserConfig {
           'examples/jack/src/parse/constructs/trailing-whitespace.mts',
           'examples/jack/src/parse/constructs/comments/*.mts',
           'examples/jack/src/parse/initialize/comment.mts',
-          'examples/jack/src/parse/initialize/content.mts',
-          'examples/jack/src/parse/initialize/document.mts',
-          'examples/jack/src/parse/initialize/flow.mts',
           'examples/jack/src/parse/initialize/source.mts',
-          'examples/jack/src/parse/initialize/text.mts',
           'packages/mark/'
         ],
         ignoreClassMethods: [],

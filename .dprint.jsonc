@@ -12,6 +12,7 @@
     ".husky/_/",
     ".yarn/",
     "examples/**/__fixtures__/**/*.json5",
+    "examples/micromark/__fixtures__/",
     "node_modules/",
     "yarn.lock"
   ],

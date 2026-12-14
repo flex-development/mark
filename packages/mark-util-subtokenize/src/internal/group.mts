@@ -6,7 +6,6 @@
 import { ev } from '@flex-development/mark-util-symbol'
 import type { Event, Token } from '@flex-development/mark/parse'
 import { ok } from 'devlop'
-import fixLineEnding from './fix-line-ending.mts'
 
 export default group
 
@@ -35,7 +34,7 @@ function group(
   bucket: Event[],
   seen: WeakSet<Token>
 ): number | undefined {
-  const [event, token, self] = child
+  const [event, token] = child
 
   // entering or exiting a token that starts and ends on the same line.
   if (token.start.line === token.end.line) {
@@ -82,12 +81,6 @@ function group(
       return bucket.unshift(child)
     }
 
-    // fix end point.
-    // tokens representing line endings should end at column `1`,
-    // but may not when the token is closed after `defineSkip` is called
-    // and a skip is applied.
-    fixLineEnding(self.sliceStream, token)
-
     // we move from back to front.
     ok(event === ev.exit, 'expected line ending `exit` event')
 
@@ -129,7 +122,15 @@ function group(
 function oor(this: void, token: Token, linked: Token): boolean {
   return (
     // token ends before the linked token starts...
-    token.end.offset <= linked.start.offset ||
+    token.end.offset < linked.start.offset ||
+    // ...where the linked token starts...
+    (
+      token.end.offset === linked.start.offset &&
+      (
+        !linked.previous ||
+        linked.previous.end.offset >= linked.start.offset
+      )
+    ) ||
     // ...or after the linked token ends.
     token.end.offset > linked.end.offset
   )

@@ -15,15 +15,18 @@ import type {
   ParseContext,
   TokenizeContext
 } from '@flex-development/mark/parse'
-import markdown from './extensions/markdown.mts'
+import {
+  content,
+  document,
+  flow,
+  extension as markdown,
+  string,
+  text
+} from '@flex-development/micromark/parse'
 import syntax from './extensions/syntax.mts'
 import comment from './initialize/comment.mts'
-import content from './initialize/content.mts'
-import document from './initialize/document.mts'
-import flow from './initialize/flow.mts'
 import language from './initialize/language.mts'
 import source from './initialize/source.mts'
-import { string, text } from './initialize/text.mts'
 
 export default parse
 
