@@ -63,7 +63,7 @@
   "lineWidth": 80,
   "newLineKind": "lf",
   "plugins": [
-    "npm:@dprint/typescript@0.104.1",
+    "npm:@dprint/typescript@0.104.2",
     "npm:@dprint/json@0.28.3",
     "npm:dprint-plugin-yaml@0.6.0",
     "npm:@dprint/exec@0.9.1/plugin.json@3d65dde97cc4ed73616d0d9c7c446cd2679e7064ff8c128b6a59cdb1a6d09863"
