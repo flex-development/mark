@@ -6,7 +6,7 @@
 import type {
   Code,
   CodeCheck,
-  Effects,
+  Effectors,
   MarkerInfo,
   Markers,
   State
@@ -25,13 +25,13 @@ import terminate from './internal/terminate.mts'
  * tokenization fails without consuming the mismatching character.
  *
  * @see {@linkcode CodeCheck}
- * @see {@linkcode Effects}
+ * @see {@linkcode Effectors}
  * @see {@linkcode Markers}
  * @see {@linkcode State}
  *
  * @this {void}
  *
- * @param {Effects} effects
+ * @param {Effectors} effects
  *  The context object used to transition the state machine
  * @param {State} ok
  *  The successful tokenization state
@@ -44,7 +44,7 @@ import terminate from './internal/terminate.mts'
  */
 function factoryMarkers(
   this: void,
-  effects: Effects,
+  effects: Effectors,
   ok: State,
   nok: State,
   markers: CodeCheck | Markers

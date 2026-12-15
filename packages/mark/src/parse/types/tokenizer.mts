@@ -5,7 +5,7 @@
 
 import type {
   Context,
-  Effects,
+  Effectors,
   State
 } from '@flex-development/mark/parse'
 
@@ -13,12 +13,12 @@ import type {
  * Set up a state machine to handle character codes streaming in.
  *
  * @see {@linkcode Context}
- * @see {@linkcode Effects}
+ * @see {@linkcode Effectors}
  * @see {@linkcode State}
  *
  * @this {Context}
  *
- * @param {Effects} effects
+ * @param {Effectors} effects
  *  The context object used to transition the state machine
  * @param {State} ok
  *  The successful tokenization state
@@ -29,7 +29,7 @@ import type {
  */
 type Tokenizer = (
   this: Context,
-  effects: Effects,
+  effects: Effectors,
   ok: State,
   nok: State
 ) => State

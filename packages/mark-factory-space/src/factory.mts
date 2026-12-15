@@ -8,6 +8,7 @@ import { whitespace } from '@flex-development/mark-util-character'
 import type {
   Code,
   CodeCheck,
+  Effectors,
   Effects,
   State,
   TokenFields,
@@ -20,13 +21,13 @@ export default factorySpace
 /**
  * Tokenize spaces and tabs.
  *
- * @see {@linkcode Effects}
+ * @see {@linkcode Effectors}
  * @see {@linkcode Options}
  * @see {@linkcode State}
  *
  * @this {void}
  *
- * @param {Effects} effects
+ * @param {Effectors} effects
  *  The context object used to transition the state machine
  * @param {State} ok
  *  The successful tokenization state
@@ -37,7 +38,7 @@ export default factorySpace
  */
 function factorySpace(
   this: void,
-  effects: Effects,
+  effects: Effectors,
   ok: State,
   options?: Options | null | undefined
 ): State
@@ -45,13 +46,13 @@ function factorySpace(
 /**
  * Tokenize spaces and tabs.
  *
- * @see {@linkcode Effects}
+ * @see {@linkcode Effectors}
  * @see {@linkcode State}
  * @see {@linkcode TokenType}
  *
  * @this {void}
  *
- * @param {Effects} effects
+ * @param {Effectors} effects
  *  The context object used to transition the state machine
  * @param {State} ok
  *  The successful tokenization state
@@ -65,7 +66,7 @@ function factorySpace(
  */
 function factorySpace(
   this: void,
-  effects: Effects,
+  effects: Effectors,
   ok: State,
   type?: TokenType | null | undefined,
   max?: number | null | undefined

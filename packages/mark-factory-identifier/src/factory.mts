@@ -6,7 +6,7 @@
 import { idContinue, idStart } from '@flex-development/mark-util-character'
 import type {
   Code,
-  Effects,
+  Effectors,
   State,
   TokenType
 } from '@flex-development/mark/parse'
@@ -14,13 +14,13 @@ import type {
 /**
  * Tokenize an identifier.
  *
- * @see {@linkcode Effects}
+ * @see {@linkcode Effectors}
  * @see {@linkcode State}
  * @see {@linkcode TokenType}
  *
  * @this {void}
  *
- * @param {Effects} effects
+ * @param {Effectors} effects
  *  The context object used to transition the state machine
  * @param {State} ok
  *  The successful tokenization state
@@ -33,7 +33,7 @@ import type {
  */
 function factoryIdentifier(
   this: void,
-  effects: Effects,
+  effects: Effectors,
   ok: State,
   nok: State,
   type?: TokenType | null | undefined

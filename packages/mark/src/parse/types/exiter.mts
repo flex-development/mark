@@ -5,7 +5,7 @@
 
 import type {
   Context,
-  Effects,
+  Effectors,
   Tokenizer
 } from '@flex-development/mark/parse'
 
@@ -16,14 +16,14 @@ import type {
  * > and returns `undefined`.
  *
  * @see {@linkcode Context}
- * @see {@linkcode Effects}
+ * @see {@linkcode Effectors}
  *
  * @this {Context}
  *
- * @param {Effects} effects
+ * @param {Effectors} effects
  *  The context object used to transition the state machine
  * @return {undefined}
  */
-type Exiter = (this: Context, effects: Effects) => undefined
+type Exiter = (this: Context, effects: Effectors) => undefined
 
 export type { Exiter as default }

@@ -5,7 +5,7 @@
 
 import type {
   Context,
-  Effects,
+  Effectors,
   State,
   Tokenizer
 } from '@flex-development/mark/parse'
@@ -16,16 +16,16 @@ import type {
  * > 👉 **Note**: Like a {@linkcode Tokenizer}, but without `ok` and `nok`.
  *
  * @see {@linkcode Context}
- * @see {@linkcode Effects}
+ * @see {@linkcode Effectors}
  * @see {@linkcode State}
  *
  * @this {Context}
  *
- * @param {Effects} effects
+ * @param {Effectors} effects
  *  The context object used to transition the state machine
  * @return {State}
  *  The initial state
  */
-type Initializer = (this: Context, effects: Effects) => State
+type Initializer = (this: Context, effects: Effectors) => State
 
 export type { Initializer as default }

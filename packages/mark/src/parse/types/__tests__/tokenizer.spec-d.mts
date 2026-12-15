@@ -3,7 +3,7 @@
  * @module mark/parse/types/tests/unit-d/Tokenizer
  */
 
-import type { Context, Effects, State } from '@flex-development/mark/parse'
+import type { Context, Effectors, State } from '@flex-development/mark/parse'
 import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../tokenizer.mts'
 
@@ -13,10 +13,10 @@ describe('unit-d:parse/types/Tokenizer', () => {
   })
 
   describe('parameters', () => {
-    it('should be callable with [Effects, State, State]', () => {
+    it('should be callable with [Effectors, State, State]', () => {
       expectTypeOf<TestSubject>()
         .parameters
-        .toEqualTypeOf<[Effects, State, State]>()
+        .toEqualTypeOf<[Effectors, State, State]>()
     })
   })
 

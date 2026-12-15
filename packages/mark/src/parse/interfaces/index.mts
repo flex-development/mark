@@ -16,6 +16,7 @@ export type { default as ContextMap } from './context-map.mts'
 export type {
   default as ContinuableConstruct
 } from './continuable-construct.mts'
+export type { default as EffectorsMap } from './effectors-map.mts'
 export type { default as Effects } from './effects.mts'
 export type { default as EncodingMap } from './encoding-map.mts'
 export type { default as Extension } from './extension.mts'

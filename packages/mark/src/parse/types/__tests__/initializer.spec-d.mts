@@ -3,7 +3,7 @@
  * @module mark/parse/types/tests/unit-d/Initializer
  */
 
-import type { Context, Effects, State } from '@flex-development/mark/parse'
+import type { Context, Effectors, State } from '@flex-development/mark/parse'
 import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../initializer.mts'
 
@@ -13,8 +13,8 @@ describe('unit-d:parse/types/Initializer', () => {
   })
 
   describe('parameters', () => {
-    it('should be callable with [Effects]', () => {
-      expectTypeOf<TestSubject>().parameters.toEqualTypeOf<[Effects]>()
+    it('should be callable with [Effectors]', () => {
+      expectTypeOf<TestSubject>().parameters.toEqualTypeOf<[Effectors]>()
     })
   })
 
