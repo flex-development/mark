@@ -49,9 +49,9 @@
     "@flex-development/docmark-factory-line": "workspace:*",
     "@flex-development/docmark-util-symbol": "workspace:*",
     "@flex-development/docmark-util-types": "workspace:*",
-    "@flex-development/mark": "workspace:1.0.0-alpha.17",
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.4",
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.18",
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5",
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.6"
   },
   "sideEffects": false
 }

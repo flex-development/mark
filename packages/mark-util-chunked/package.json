@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/mark-util-chunked",
   "description": "mark utility to splice and push into giant arrays",
-  "version": "2.0.0-alpha.4",
+  "version": "2.0.0-alpha.5",
   "keywords": [
     "chunk",
     "mark",
@@ -57,7 +57,7 @@
   },
   "types": "./dist/index.d.mts",
   "dependencies": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.17",
+    "@flex-development/mark": "workspace:1.0.0-alpha.18",
     "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
   },
   "sideEffects": false

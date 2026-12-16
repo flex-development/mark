@@ -1,3 +1,24 @@
+## [mark-util-combine-extensions@1.0.0-alpha.6](https://github.com/flex-development/mark/compare/mark-util-combine-extensions@1.0.0-alpha.5...mark-util-combine-extensions@1.0.0-alpha.6) (2026-12-16)
+
+### :package: Build
+
+- [[`79de447`](https://github.com/flex-development/mark/commit/79de447ba0477db2e57525090f75daac02fc0f92)] **deps-dev:** Bump @types/node from 26.6.11 to 26.6.12 ([#244](https://github.com/flex-development/mark/issues/244))
+- [[`a0e09bc`](https://github.com/flex-development/mark/commit/a0e09bce1e14d0b1ac47773c2e1d03ac1cf9f373)] **deps-dev:** Bump dprint from 0.66.2 to 0.66.3 ([#245](https://github.com/flex-development/mark/issues/245))
+- [[`b5f92da`](https://github.com/flex-development/mark/commit/b5f92daaededff585e9e4ee64a61057a335841b4)] **deps-dev:** Bump rolldown from 1.4.0 to 1.5.0 ([#243](https://github.com/flex-development/mark/issues/243))
+- [[`01be714`](https://github.com/flex-development/mark/commit/01be714474efd3f85f1bf4896ae13b469f8bad0a)] **deps-dev:** Bump the rollup group across 1 directory with 2 updates ([#242](https://github.com/flex-development/mark/issues/242))
+
+### :robot: Continuous Integration
+
+- [[`d57ffa5`](https://github.com/flex-development/mark/commit/d57ffa54895078d25a5c37c61bb6663a3e8055cf)] **deps:** Bump streetsidesoftware/cspell-action from 9.3.0 to 10.0.0 ([#241](https://github.com/flex-development/mark/issues/241))
+
+### :sparkles: Features
+
+- [[`e0915bd`](https://github.com/flex-development/mark/commit/e0915bdd503977ee6c3c7d170220dcc31c0c36d0)] **types:** `EffectorsMap`, `Effectors`
+
+### :white_check_mark: Testing
+
+- [[`88e7853`](https://github.com/flex-development/mark/commit/88e7853c9d34d05d3e499bf77cde4341c826bb13)] **examples:** `docmark`
+
 ## [mark-util-combine-extensions@1.0.0-alpha.5](https://github.com/flex-development/mark/compare/mark-util-combine-extensions@1.0.0-alpha.4...mark-util-combine-extensions@1.0.0-alpha.5) (2026-12-13)
 
 ### :package: Build
@@ -246,6 +267,7 @@
 - [[`a0a5161`](https://github.com/flex-development/mark/commit/a0a5161ad240e24930c68a91b0e721c61d1f5f2a)] **parse:** forbid token type `null`
 - [[`cde4845`](https://github.com/flex-development/mark/commit/cde4845c3550ee23279e61ff594962110c61713e)] **parse:** improvements
 - [[`d742e57`](https://github.com/flex-development/mark/commit/d742e57367980a39ee3bb87583cb1f80b5eacf0f)] **parse:** move `Numeric` to `core`
+
 
 
 
