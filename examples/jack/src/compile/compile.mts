@@ -3,17 +3,17 @@
  * @module examples/jack/compile/compile
  */
 
-import type { Root } from '@flex-development/jack/ast'
-import type { Options } from '@flex-development/jack/compile'
-import { parse, postprocess } from '@flex-development/jack/parse'
-import { preprocess } from '@flex-development/mark-parser'
 import type {
   Chunk,
   Encoding,
   FileLike,
   TokenizeContext,
   Value
-} from '@flex-development/mark/parse'
+} from '@flex-development/docmark-util-types'
+import type { Root } from '@flex-development/jack/ast'
+import type { Options } from '@flex-development/jack/compile'
+import { parse, postprocess } from '@flex-development/jack/parse'
+import { preprocess } from '@flex-development/mark-parser'
 import compiler from './compiler.mts'
 
 export default compile

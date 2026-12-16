@@ -208,7 +208,7 @@ function initialize(
      */
     const name: string = resolveAll.name + capt
 
-    Object.defineProperties(tokenize, { name: { value: name } })
+    Object.defineProperties(resolveAll, { name: { value: name } })
     return resolveAll
 
     /**

@@ -92,7 +92,10 @@ const markdown: NormalizedExtension = {
     [codes.space]: codeIndented
   },
   insideSpan: {
-    null: [attention, { resolveAll: string.resolveAll }]
+    null: [
+      { resolveAll: attention.resolveAll },
+      { resolveAll: string.resolveAll }
+    ]
   }
 } as unknown as NormalizedExtension
 

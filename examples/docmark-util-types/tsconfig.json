@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "outDir": "dist"
+  },
+  "exclude": ["dist/", "node_modules/"],
+  "extends": "../../tsconfig.json",
+  "files": [],
+  "include": ["**/*.mts"],
+  "references": [
+    {
+      "path": "../../packages/mark/tsconfig.json"
+    }
+  ]
+}

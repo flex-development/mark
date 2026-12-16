@@ -4,11 +4,11 @@
  */
 
 import snapshot from '#tests/utils/snapshot-events'
+import { ev } from '@flex-development/docmark-util-symbol'
+import type { Chunk, FileLike } from '@flex-development/docmark-util-types'
 import { parse, postprocess } from '@flex-development/jack/parse'
 import { tt } from '@flex-development/jack/symbol'
 import { preprocess } from '@flex-development/mark-parser'
-import { ev } from '@flex-development/mark-util-symbol'
-import type { Chunk, FileLike } from '@flex-development/mark/parse'
 import pathe from '@flex-development/pathe'
 import { readSync as read } from 'to-vfile'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -252,7 +252,8 @@ describe('integration:parse', () => {
   describe('files', () => {
     it.each<Case>([
       ['01.json5'],
-      ['02.json5']
+      ['02.json5'],
+      ['03.json5']
     ])('should parse files (%j)', path => {
       void test('files/' + path)
     })

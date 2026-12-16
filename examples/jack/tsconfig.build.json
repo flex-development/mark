@@ -7,9 +7,9 @@
   },
   "extends": "../../tsconfig.build.json",
   "files": [
+    "typings/@flex-development/docmark-util-types/index.d.mts",
     "typings/@flex-development/mark/ast/index.d.mts",
-    "typings/@flex-development/mark/parse/index.d.mts",
-    "typings/micromark-util-types/index.d.mts"
+    "typings/@flex-development/mark/parse/index.d.mts"
   ],
   "include": ["src/**/**.mts"],
   "references": [
@@ -18,9 +18,6 @@
     },
     {
       "path": "../../packages/mark-compiler/tsconfig.build.json"
-    },
-    {
-      "path": "../../packages/mark-record-escapes/tsconfig.build.json"
     },
     {
       "path": "../../packages/mark-factory-identifier/tsconfig.build.json"
@@ -35,19 +32,37 @@
       "path": "../../packages/mark-parser/tsconfig.build.json"
     },
     {
+      "path": "../../packages/mark-record-escapes/tsconfig.build.json"
+    },
+    {
       "path": "../../packages/mark-util-character/tsconfig.build.json"
     },
     {
       "path": "../../packages/mark-util-chunked/tsconfig.build.json"
     },
     {
-      "path": "../../packages/mark-util-combine-extensions/tsconfig.build.json"
-    },
-    {
       "path": "../../packages/mark-util-subtokenize/tsconfig.build.json"
     },
     {
-      "path": "../../packages/mark-util-symbol/tsconfig.build.json"
+      "path": "../docmark/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-extension-tags/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-factory-block/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-factory-line/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-grammar/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-util-symbol/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-util-types/tsconfig.build.json"
     }
   ]
 }

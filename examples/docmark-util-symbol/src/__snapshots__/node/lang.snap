@@ -1,0 +1,18 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`unit:lang > should be source language dictionary 1`] = `
+{
+  "css": "css",
+  "html": "html",
+  "javascript": "javascript",
+  "json": "json",
+  "markdown": "markdown",
+  "mdx": "mdx",
+  "null": null,
+  "sass": "sass",
+  "shell": "shell",
+  "typescript": "typescript",
+  "xml": "xml",
+  "yaml": "yaml",
+}
+`;

@@ -53,6 +53,27 @@ const config = [
     }
   },
   {
+    files: ['{examples,packages}/*-util-symbol/src/chars.mts'],
+    rules: {
+      'unicorn/escape-case': [2, 'lowercase']
+    }
+  },
+  {
+    files: ['{examples,packages}/*-util-symbol/src/codes.mts'],
+    rules: {
+      'sort-keys': 0
+    }
+  },
+  {
+    files: [
+      '{examples,packages}/**/interfaces/__tests__/encoding-map.spec-d.mts',
+      '{examples,packages}/**/interfaces/encoding-map.mts'
+    ],
+    rules: {
+      'unicorn/text-encoding-identifier-case': 0
+    }
+  },
+  {
     files: ['dprint/shfmt.mts'],
     rules: {
       '@typescript-eslint/no-misused-promises': 0
@@ -61,6 +82,7 @@ const config = [
   {
     files: [
       'examples/**/src/**/{constructs,initialize}/**/*.mts',
+      'examples/**/src/factory.mts',
       'packages/**/{__fixtures__,src}/{constructs,initialize}/**/*.mts',
       'packages/mark-parser/src/constructs/initialize.mts',
       'packages/mark-parser/src/create-tokenizer.mts'
@@ -71,15 +93,9 @@ const config = [
   },
   {
     files: [
-      'packages/mark/src/parse/interfaces/__tests__/encoding-map.spec-d.mts',
-      'packages/mark/src/parse/interfaces/encoding-map.mts'
+      'examples/docmark-util-types/src/types/preprocessor.mts',
+      'packages/mark/src/parse/interfaces/preprocessor.mts'
     ],
-    rules: {
-      'unicorn/text-encoding-identifier-case': 0
-    }
-  },
-  {
-    files: ['packages/mark/src/parse/interfaces/preprocessor.mts'],
     rules: {
       'jsdoc/valid-types': 0
     }
@@ -94,18 +110,6 @@ const config = [
     files: ['packages/mark-util-chunked/src/splice.mts'],
     rules: {
       '@typescript-eslint/no-unsafe-argument': 0
-    }
-  },
-  {
-    files: ['packages/mark-util-symbol/src/chars.mts'],
-    rules: {
-      'unicorn/escape-case': [2, 'lowercase']
-    }
-  },
-  {
-    files: ['packages/mark-util-symbol/src/codes.mts'],
-    rules: {
-      'sort-keys': 0
     }
   }
 ]

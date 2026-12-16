@@ -11,6 +11,7 @@ import type {
   CommentOpener,
   CommentPadding
 } from '@flex-development/docast'
+import { chars } from '@flex-development/docmark-util-symbol'
 import type {
   ArrayExpression,
   ArrayMarker,
@@ -44,7 +45,6 @@ import type {
   Whitespace
 } from '@flex-development/jack/ast'
 import { nt } from '@flex-development/jack/symbol'
-import { chars } from '@flex-development/mark-util-symbol'
 import type { Token } from '@flex-development/mark/parse'
 import { u } from '@flex-development/unist-util-builder'
 import { ok } from 'devlop'

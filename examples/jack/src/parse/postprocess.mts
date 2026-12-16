@@ -3,14 +3,11 @@
  * @module examples/jack/postprocess
  */
 
-import { subtokenize } from '@flex-development/mark-util-subtokenize'
-import type { Event } from '@flex-development/mark/parse'
+import * as docmark from '@flex-development/docmark'
+import type { Event } from '@flex-development/docmark-util-types'
 
 /**
  * Postprocess events.
- *
- * This function repeatedly calls {@linkcode subtokenize} until all embedded
- * content is parsed.
  *
  * @see {@linkcode Event}
  *
@@ -22,8 +19,7 @@ import type { Event } from '@flex-development/mark/parse'
  *  The list of changed events
  */
 function postprocess(this: void, events: Event[]): Event[] {
-  while (!subtokenize(events)); // tokenize subtokens.
-  return events
+  return docmark.postprocess(events)
 }
 
 export default postprocess

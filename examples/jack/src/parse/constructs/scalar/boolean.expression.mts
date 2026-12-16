@@ -3,18 +3,18 @@
  * @module examples/jack/parse/constructs/booleanExpression
  */
 
-import { tt } from '@flex-development/jack/symbol'
-import {
-  factoryMarkers,
-  fromString
-} from '@flex-development/mark-factory-markers'
 import type {
   Code,
   Construct,
   Effects,
   State,
   TokenizeContext
-} from '@flex-development/mark/parse'
+} from '@flex-development/docmark-util-types'
+import { tt } from '@flex-development/jack/symbol'
+import {
+  factoryMarkers,
+  fromString
+} from '@flex-development/mark-factory-markers'
 
 /**
  * The boolean expression construct.

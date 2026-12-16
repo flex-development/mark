@@ -3,9 +3,7 @@
  * @module examples/jack/parse/constructs/stringExpression
  */
 
-import { constants, tt } from '@flex-development/jack/symbol'
-import { eos } from '@flex-development/mark-util-character'
-import { codes } from '@flex-development/mark-util-symbol'
+import { codes } from '@flex-development/docmark-util-symbol'
 import type {
   Code,
   Construct,
@@ -13,7 +11,9 @@ import type {
   Marker,
   State,
   TokenizeContext
-} from '@flex-development/mark/parse'
+} from '@flex-development/docmark-util-types'
+import { constants, tt } from '@flex-development/jack/symbol'
+import { eos } from '@flex-development/mark-util-character'
 
 /**
  * The string expression construct.

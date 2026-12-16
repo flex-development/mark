@@ -3,12 +3,12 @@
  * @module examples/jack/compile/extensions/expressions
  */
 
+import { chars } from '@flex-development/docmark-util-symbol'
 import type {
   SerializedSignOperator,
   SerializedStringMarker
 } from '@flex-development/jack/ast'
 import { nt, tt } from '@flex-development/jack/symbol'
-import { chars } from '@flex-development/mark-util-symbol'
 import type {
   Closer,
   CompileContext,

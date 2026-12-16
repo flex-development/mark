@@ -3,6 +3,16 @@
  * @module examples/jack/parse/constructs/numberExpression
  */
 
+import { codes } from '@flex-development/docmark-util-symbol'
+import type {
+  Code,
+  Construct,
+  Effects,
+  PartialConstruct,
+  State,
+  Token,
+  TokenizeContext
+} from '@flex-development/docmark-util-types'
 import { tt } from '@flex-development/jack/symbol'
 import {
   factoryMarkers,
@@ -13,16 +23,6 @@ import {
   asciiHexDigit,
   eos
 } from '@flex-development/mark-util-character'
-import { codes } from '@flex-development/mark-util-symbol'
-import type {
-  Code,
-  Construct,
-  Effects,
-  PartialConstruct,
-  State,
-  Token,
-  TokenizeContext
-} from '@flex-development/mark/parse'
 import { ok as assert } from 'devlop'
 
 /**

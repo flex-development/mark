@@ -457,6 +457,10 @@ function tokenizeDocument(this: TokenizeContext, effects: Effects): State {
     // write chunks to child stream.
     childFlow.write(stream)
 
+    // signal concrete content was encountered.
+    // this prevents comment regions from piericing child concrete content.
+    self.concrete = childFlow.currentConstruct?.concrete
+
     // so we just added a lazy line:
     //
     // ```markdown

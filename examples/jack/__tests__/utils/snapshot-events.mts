@@ -3,8 +3,8 @@
  * @module examples/jack/tests/utils/snapshotEvents
  */
 
+import { ev } from '@flex-development/docmark-util-symbol'
 import { tt } from '@flex-development/jack/symbol'
-import { ev } from '@flex-development/mark-util-symbol'
 import type { Event, EventType, Token } from '@flex-development/mark/parse'
 
 /**
@@ -65,6 +65,13 @@ function snapshotEvents(this: void, events: Event[]): [EventType, Token][] {
       token.type !== tt.stringMarker &&
       token.type !== tt.strong &&
       token.type !== tt.strongText &&
+      token.type !== tt.summary &&
+      token.type !== tt.summaryMarker &&
+      token.type !== tt.tagName &&
+      token.type !== tt.tagNameMarker &&
+      token.type !== tt.typeExpression &&
+      token.type !== tt.typeMetadata &&
+      token.type !== tt.typeMetadataMarker &&
       token.type !== tt.unicodeEscape &&
       token.type !== tt.valueSeparator &&
       !token._container &&

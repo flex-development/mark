@@ -3,6 +3,17 @@
  * @module examples/jack/parse/constructs/wc
  */
 
+import {
+  blankLine,
+  trailingWhitespace
+} from '@flex-development/docmark-grammar'
+import type {
+  Code,
+  Effects,
+  PartialConstruct,
+  State,
+  TokenizeContext
+} from '@flex-development/docmark-util-types'
 import { tt } from '@flex-development/jack/symbol'
 import factorySpace from '@flex-development/mark-factory-space'
 import {
@@ -13,16 +24,7 @@ import {
   unicodeWhitespace,
   whitespace
 } from '@flex-development/mark-util-character'
-import type {
-  Code,
-  Effects,
-  PartialConstruct,
-  State,
-  TokenizeContext
-} from '@flex-development/mark/parse'
 import { ok as assert } from 'devlop'
-import blankLine from './blank-line.mts'
-import trailingWhitespace from './trailing-whitespace.mts'
 
 /**
  * The whitespace and comments construct.

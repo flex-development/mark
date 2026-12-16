@@ -5,10 +5,7 @@
 
 import stringExpression from '#constructs/scalar/string.expression'
 import wc from '#constructs/wc'
-import { tt } from '@flex-development/jack/symbol'
-import factoryIdentifier from '@flex-development/mark-factory-identifier'
-import { eos } from '@flex-development/mark-util-character'
-import { codes } from '@flex-development/mark-util-symbol'
+import { codes } from '@flex-development/docmark-util-symbol'
 import type {
   Code,
   ContinuableConstruct,
@@ -18,7 +15,10 @@ import type {
   State,
   Token,
   TokenizeContext
-} from '@flex-development/mark/parse'
+} from '@flex-development/docmark-util-types'
+import { tt } from '@flex-development/jack/symbol'
+import factoryIdentifier from '@flex-development/mark-factory-identifier'
+import { eos } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'
 
 /**

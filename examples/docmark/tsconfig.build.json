@@ -1,0 +1,43 @@
+{
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": false,
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "extends": "../../tsconfig.build.json",
+  "files": [
+    "typings/@flex-development/docmark-util-types/index.d.mts",
+    "typings/@flex-development/mark/parse/index.d.mts"
+  ],
+  "include": ["src/**/**.mts"],
+  "references": [
+    {
+      "path": "../../packages/mark/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/mark-parser/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/mark-util-character/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/mark-util-chunked/tsconfig.build.json"
+    },
+    {
+      "path": "../../packages/mark-util-combine-extensions/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-grammar/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-util-symbol/tsconfig.build.json"
+    },
+    {
+      "path": "../docmark-util-types/tsconfig.build.json"
+    },
+    {
+      "path": "../micromark/tsconfig.build.json"
+    }
+  ]
+}

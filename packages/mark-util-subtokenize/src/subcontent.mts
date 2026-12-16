@@ -182,21 +182,33 @@ function subcontent(
     ok(linked, 'expected `linked` token')
     ok(linked.contentType, 'expected linked token with `contentType`')
 
-    for (let j = childIndex; j >= 0; j--) {
-      ok(child.events[j], 'expected `child.events[j]`')
+    for (; childIndex >= 0; childIndex--) {
+      ok(child.events[childIndex], 'expected `child.events[childIndex]`')
+
+      /**
+       * The bucketing result.
+       *
+       * @const {number | undefined} result
+       */
+      const result: number | undefined = group(
+        child.events[childIndex]!,
+        linked,
+        bucket,
+        seen
+      )
 
       // stop grouping once the bucket is filled.
-      if (group(child.events[j]!, linked, bucket, seen) === undefined) {
-        childIndex = j
-        break
-      }
+      if (result === undefined) break
     }
 
     // insert child events into the parent stream.
     splice(events, position, 2, bucket)
   }
 
-  // child events now exist in the parent stream.
+  // ensure all child events have been processed.
+  ok(childIndex === -1, 'expected all child events to be processed')
+
+  // child events now exist in the parent stream or have been discarded.
   child.events = []
   return void child.events
 }

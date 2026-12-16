@@ -3,30 +3,18 @@
  * @module examples/jack/parse
  */
 
-import { constants } from '@flex-development/jack/symbol'
-import { createTokenizer } from '@flex-development/mark-parser'
-import { lineEnding } from '@flex-development/mark-util-character'
-import combineExtensions from '@flex-development/mark-util-combine-extensions'
-import { codes } from '@flex-development/mark-util-symbol'
+import * as docmark from '@flex-development/docmark'
+import { tags } from '@flex-development/docmark-extension-tags'
+import { codes } from '@flex-development/docmark-util-symbol'
 import type {
   Code,
-  InitialConstructs,
-  NormalizedExtension,
   ParseContext,
   TokenizeContext
-} from '@flex-development/mark/parse'
-import {
-  content,
-  document,
-  flow,
-  extension as markdown,
-  string,
-  text
-} from '@flex-development/micromark/parse'
+} from '@flex-development/docmark-util-types'
+import { constants } from '@flex-development/jack/symbol'
+import { lineEnding } from '@flex-development/mark-util-character'
 import syntax from './extensions/syntax.mts'
-import comment from './initialize/comment.mts'
 import language from './initialize/language.mts'
-import source from './initialize/source.mts'
 
 export default parse
 
@@ -44,20 +32,12 @@ export default parse
  *  The parse context
  */
 function parse(this: void): ParseContext {
-  /**
-   * The tokenization context.
-   *
-   * @const {TokenizeContext} context
-   */
-  const context: TokenizeContext = createTokenizer({
-    debug: 'jack',
+  return docmark.parse({
     eol,
-    extensions,
+    extensions: [syntax, tags],
     finalizeContext,
-    initialize
+    initializers: { language }
   })
-
-  return context.parser
 
   /**
    * Check if `code` represents a line ending.
@@ -74,18 +54,6 @@ function parse(this: void): ParseContext {
   }
 
   /**
-   * Create an extension.
-   *
-   * @this {void}
-   *
-   * @return {NormalizedExtension}
-   *  The new extension
-   */
-  function extensions(this: void): NormalizedExtension {
-    return combineExtensions(markdown, syntax)
-  }
-
-  /**
    * Finalize the tokenization context.
    *
    * @this {void}
@@ -95,57 +63,14 @@ function parse(this: void): ParseContext {
    * @return {undefined}
    */
   function finalizeContext(this: void, self: TokenizeContext): undefined {
-    if (typeof self.parser.defined === 'undefined') self.parser.defined = []
-    if (typeof self.parser.lazy === 'undefined') self.parser.lazy = {}
-    if (self.contentType) self.debug.namespace = `jack:${self.contentType}`
-
     switch (self.contentType) {
-      case constants.contentTypeDocument:
-      case constants.contentTypeFlow:
-      case constants.contentTypeContent:
-      case constants.contentTypeText:
-      case constants.contentTypeString:
-        self.code = codes.eos
-        self.previous = codes.eos
-        self.noEmptyTokens = true
-        self.noPrevious = true
-        break
-      case constants.contentTypeSource:
-      case constants.contentTypeComment:
-        self.code = codes.bos
-        self.previous = codes.bos
-        break
       case constants.contentTypeLanguage:
-        self.code = codes.bos
-        self.previous = codes.bos
-        self.moveOnBreak = true
-        self.noEmptyTokens = true
+        self.debug.namespace = `jack:${self.contentType}`
         break
       default:
         break
     }
 
     return void self
-  }
-
-  /**
-   * Create a record of initial constructs.
-   *
-   * @this {void}
-   *
-   * @return {InitialConstructs}
-   *  The record of initial constructs
-   */
-  function initialize(this: void): InitialConstructs {
-    return {
-      [constants.contentTypeSource]: source,
-      [constants.contentTypeLanguage]: language,
-      [constants.contentTypeComment]: comment,
-      [constants.contentTypeDocument]: document,
-      [constants.contentTypeFlow]: flow,
-      [constants.contentTypeContent]: content,
-      [constants.contentTypeText]: text,
-      [constants.contentTypeString]: string
-    }
   }
 }

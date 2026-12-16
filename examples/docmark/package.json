@@ -1,0 +1,80 @@
+{
+  "name": "@flex-development/docmark",
+  "description": "commonmark compliant documentation parser with positional info and concrete tokens",
+  "version": "0.0.0",
+  "keywords": [],
+  "license": "BSD-3-Clause",
+  "homepage": "https://github.com/flex-development/mark/tree/main/examples/docmark",
+  "repository": {
+    "directory": "examples/docmark",
+    "type": "git",
+    "url": "git+https://github.com/flex-development/mark.git"
+  },
+  "bugs": "https://github.com/flex-development/mark/issues",
+  "funding": [
+    {
+      "type": "GitHub Sponsors",
+      "url": "https://github.com/sponsors/flex-development"
+    }
+  ],
+  "author": {
+    "name": "Lexus Drumgold",
+    "url": "https://github.com/unicornware"
+  },
+  "publishConfig": {
+    "access": "public",
+    "diff-dst-prefix": "docmark",
+    "diff-src-prefix": "docmark",
+    "node-options": null,
+    "pack-destination": ".",
+    "parseable": true,
+    "prefer-dedupe": true,
+    "provenance": true,
+    "tag-version-prefix": "docmark@"
+  },
+  "type": "module",
+  "files": [
+    "LICENSE.md",
+    "README.md",
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "mark": "./src/index.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "imports": {
+    "#constructs/*": {
+      "mark": "./src/parse/constructs/*.mts",
+      "default": "./dist/parse/constructs/*.mjs"
+    },
+    "#fixtures/*": "./__fixtures__/*.mts",
+    "#initialize/*": {
+      "mark": "./src/parse/initialize/*.mts",
+      "default": "./dist/parse/initialize/*.mjs"
+    },
+    "#tests/*": "./__tests__/*.mts"
+  },
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "dependencies": {
+    "@flex-development/docmark-grammar": "workspace:*",
+    "@flex-development/docmark-util-symbol": "workspace:*",
+    "@flex-development/docmark-util-types": "workspace:*",
+    "@flex-development/mark": "workspace:1.0.0-alpha.17",
+    "@flex-development/mark-parser": "workspace:1.0.0-alpha.25",
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.4",
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.4",
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.5",
+    "@flex-development/micromark": "workspace:0.0.0",
+    "devlop": "1.1.0"
+  },
+  "devDependencies": {
+    "@flex-development/docmark-extension-sass": "workspace:*",
+    "@flex-development/docmark-extension-typescript": "workspace:*",
+    "@flex-development/docmark-factory-block": "workspace:*"
+  },
+  "sideEffects": false
+}

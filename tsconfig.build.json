@@ -21,7 +21,13 @@
       "path": "packages/mark-parser/tsconfig.build.json"
     },
     {
+      "path": "examples/docmark/tsconfig.build.json"
+    },
+    {
       "path": "examples/jack/tsconfig.build.json"
+    },
+    {
+      "path": "examples/micromark/tsconfig.build.json"
     },
     {
       "path": "examples/splat/tsconfig.build.json"

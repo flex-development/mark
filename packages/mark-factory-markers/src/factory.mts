@@ -3,6 +3,7 @@
  * @module mark-factory-markers/factory
  */
 
+import { normalize } from '@flex-development/mark-factory-markers/utils'
 import type {
   Code,
   CodeCheck,
@@ -12,7 +13,6 @@ import type {
   State
 } from '@flex-development/mark/parse'
 import { ok as assert } from 'devlop'
-import normalize from './internal/normalize.mts'
 import terminate from './internal/terminate.mts'
 
 /**

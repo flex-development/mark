@@ -12,6 +12,11 @@ import nullExpression from '#constructs/scalar/null.expression'
 import numberExpression from '#constructs/scalar/number.expression'
 import stringExpression from '#constructs/scalar/string.expression'
 import wc from '#constructs/wc'
+import { codes } from '@flex-development/docmark-util-symbol'
+import type {
+  ConstructPack,
+  NormalizedExtension
+} from '@flex-development/docmark-util-types'
 import { constants } from '@flex-development/jack/symbol'
 import {
   characterEscape,
@@ -19,8 +24,6 @@ import {
   nulEscape,
   unicodeEscape
 } from '@flex-development/mark-record-escapes'
-import { codes } from '@flex-development/mark-util-symbol'
-import type { NormalizedExtension } from '@flex-development/mark/parse'
 
 /**
  * The syntax extension.
@@ -66,7 +69,12 @@ const syntax: NormalizedExtension = {
     [codes.ff]: wc,
     [codes.cr]: wc,
     [codes.space]: wc,
-    [codes.backslash]: [nulEscape, hexEscape, unicodeEscape, characterEscape],
+    [codes.backslash]: [
+      nulEscape,
+      hexEscape,
+      unicodeEscape,
+      characterEscape
+    ] as ConstructPack,
     [codes.nbsp]: wc,
     [codes.ls]: wc,
     [codes.ps]: wc,

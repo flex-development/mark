@@ -282,7 +282,8 @@ describe('integration:compile', () => {
   describe('files', () => {
     it.each<Case>([
       ['01.json5'],
-      ['02.json5']
+      ['02.json5'],
+      ['03.json5']
     ])('should handle files (%j)', path => {
       void test('files/' + path)
     })

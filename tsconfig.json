@@ -32,7 +32,13 @@
       "path": "packages/mark-parser/tsconfig.json"
     },
     {
+      "path": "examples/docmark/tsconfig.json"
+    },
+    {
       "path": "examples/jack/tsconfig.json"
+    },
+    {
+      "path": "examples/micromark/tsconfig.json"
     },
     {
       "path": "examples/splat/tsconfig.json"

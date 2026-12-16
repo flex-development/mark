@@ -4,6 +4,7 @@ attw
 cefc
 chunker
 cntrl
+codepointat
 commitlintrc
 dchar
 dedupe

@@ -25,7 +25,8 @@ export default group
  * @param {WeakSet<Token>} seen
  *  The list of child tokens that have already been seen
  * @return {number | undefined}
- *  The current `bucket` length or `undefined` if `bucket` is filled
+ *  The current `bucket` length if the event was added,`-1` if the event should
+ *  be discarded, or `undefined` if `bucket` is filled
  */
 function group(
   this: void,
@@ -36,13 +37,27 @@ function group(
 ): number | undefined {
   const [event, token] = child
 
+  // child token lies entirely within a gap between linked tokens.
+  if (
+    linked.previous &&
+    linked.previous.end.offset < linked.start.offset &&
+    token.start.offset >= linked.previous.end.offset &&
+    token.start.offset < linked.start.offset &&
+    token.end.offset <= linked.start.offset &&
+    token.end.offset > token.start.offset
+  ) {
+    ok(!seen.has(token), 'expected not to have added `token` to `bucket`')
+    return -1
+  }
+
   // entering or exiting a token that starts and ends on the same line.
   if (token.start.line === token.end.line) {
     // child token belongs to a different bucket.
-    // the token starts and ends after the current linked token.
+    // the token starts at or after the end of the current linked token
+    // and ends after the current linked token.
     if (
       token.start.offset >= linked.end.offset &&
-      token.end.offset >= linked.end.offset
+      token.end.offset > linked.end.offset
     ) {
       ok(!seen.has(token), 'expected not to have added `token` to `bucket`')
       return -1
@@ -126,6 +141,7 @@ function oor(this: void, token: Token, linked: Token): boolean {
     // ...where the linked token starts...
     (
       token.end.offset === linked.start.offset &&
+      token.start.offset !== token.end.offset && // empty token.
       (
         !linked.previous ||
         linked.previous.end.offset >= linked.start.offset

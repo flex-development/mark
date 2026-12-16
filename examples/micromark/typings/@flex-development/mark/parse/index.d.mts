@@ -276,6 +276,17 @@ declare module '@flex-development/mark/parse' {
     whitespace: 'whitespace'
   }
 
+  interface TokenizeContext {
+    /**
+     * Whether concrete markdown was detected.
+     *
+     * Concrete constructs cannot be interrupted by other constructs.
+     *
+     * @internal
+     */
+    concrete?: boolean | null | undefined
+  }
+
   interface Token {
     /**
      * The string value of the token.

@@ -4,9 +4,6 @@
  */
 
 import wc from '#constructs/wc'
-import { tt } from '@flex-development/jack/symbol'
-import { eos, streamBreak } from '@flex-development/mark-util-character'
-import { splice } from '@flex-development/mark-util-chunked'
 import type {
   Code,
   Construct,
@@ -17,7 +14,10 @@ import type {
   State,
   Token,
   TokenizeContext
-} from '@flex-development/mark/parse'
+} from '@flex-development/docmark-util-types'
+import { tt } from '@flex-development/jack/symbol'
+import { eos, streamBreak } from '@flex-development/mark-util-character'
+import { splice } from '@flex-development/mark-util-chunked'
 import { ok as assert } from 'devlop'
 
 /**

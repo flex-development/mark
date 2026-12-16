@@ -72,7 +72,13 @@
   "types": "./dist/index.d.mts",
   "dependencies": {
     "@flex-development/docast": "1.0.0-beta.6",
-    "@flex-development/docmark-util-types": "1.0.0-alpha.22",
+    "@flex-development/docmark": "workspace:*",
+    "@flex-development/docmark-extension-tags": "workspace:*",
+    "@flex-development/docmark-factory-block": "workspace:*",
+    "@flex-development/docmark-factory-line": "workspace:*",
+    "@flex-development/docmark-grammar": "workspace:*",
+    "@flex-development/docmark-util-symbol": "workspace:*",
+    "@flex-development/docmark-util-types": "workspace:*",
     "@flex-development/mark": "workspace:1.0.0-alpha.17",
     "@flex-development/mark-compiler": "workspace:1.0.0-alpha.15",
     "@flex-development/mark-factory-identifier": "workspace:1.0.0-alpha.2",
@@ -82,23 +88,17 @@
     "@flex-development/mark-record-escapes": "workspace:1.0.0-alpha.2",
     "@flex-development/mark-util-character": "workspace:2.0.0-alpha.4",
     "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.4",
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.5",
     "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.4",
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16",
     "@flex-development/mdast-util-from-markdown": "2.0.0",
-    "@flex-development/micromark": "workspace:0.0.0",
     "@flex-development/unist-util-builder": "2.0.0",
     "@flex-development/unist-util-types": "1.6.1",
     "@types/mdast": "4.0.4",
     "@types/unist": "3.0.3",
     "devlop": "1.1.0",
-    "mdast-util-to-string": "4.0.0",
-    "micromark-core-commonmark": "2.0.4"
+    "mdast-util-to-string": "4.0.0"
   },
   "devDependencies": {
     "@flex-development/unist-util-inspect": "1.1.0",
-    "micromark-util-symbol": "2.0.1",
-    "micromark-util-types": "2.0.3",
     "unist-util-size": "4.0.0"
   },
   "sideEffects": false

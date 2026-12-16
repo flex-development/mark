@@ -3,8 +3,12 @@
  * @module examples/splat/parse/postprocess
  */
 
+import { splice } from '@flex-development/mark-util-chunked'
 import { subtokenize } from '@flex-development/mark-util-subtokenize'
+import { ev } from '@flex-development/mark-util-symbol'
 import type { Event } from '@flex-development/mark/parse'
+import { tt } from '@flex-development/splat/symbol'
+import { ok as assert } from 'devlop'
 
 /**
  * Postprocess events.
@@ -23,6 +27,28 @@ import type { Event } from '@flex-development/mark/parse'
  */
 function postprocess(this: void, events: Event[]): Event[] {
   while (!subtokenize(events)); // tokenize subtokens.
+
+  /**
+   * The index of the current event.
+   *
+   * @var {number} index
+   */
+  let index: number = -1
+
+  while (++index < events.length) {
+    assert(events[index], 'expected `events[index]`')
+    const [event, token] = events[index]!
+
+    // remove the `eoc` event pack if it isn't the last pack.
+    if (
+      event === ev.enter &&
+      token.type === tt.eoc &&
+      events[index + 2] !== undefined
+    ) {
+      splice(events, index--, 2) // drop `enter` and `exit` event.
+    }
+  }
+
   return events
 }
 

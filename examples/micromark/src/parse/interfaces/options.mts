@@ -12,7 +12,7 @@ interface Options {
   /**
    * The list of syntax extensions to apply.
    *
-   * @see {@linkcode AnyExtension}
+   * @see {@linkcode Extension}
    */
   extensions?: Extension[] | null | undefined
 
