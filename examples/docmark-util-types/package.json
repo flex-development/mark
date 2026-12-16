@@ -43,7 +43,7 @@
   },
   "types": "./dist/index.d.mts",
   "dependencies": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.17",
+    "@flex-development/mark": "workspace:1.0.0-alpha.18",
     "@types/debug": "4.1.13",
     "micromark-util-types": "2.0.3"
   },
