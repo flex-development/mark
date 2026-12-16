@@ -73,9 +73,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@arethetypeswrong/cli@npm:0.18.5":
-  version: 0.18.5
-  resolution: "@arethetypeswrong/cli@npm:0.18.5"
+"@arethetypeswrong/cli@npm:0.18.6":
+  version: 0.18.6
+  resolution: "@arethetypeswrong/cli@npm:0.18.6"
   dependencies:
     "@arethetypeswrong/core": "npm:0.18.5"
     chalk: "npm:^4.1.2"
@@ -86,7 +86,7 @@ __metadata:
     semver: "npm:^7.5.4"
   bin:
     attw: ./dist/index.js
-  checksum: 10/70d2d75f678f751061760e686a67a9f0b85187f0371c33a241e6f6aef7ffc7410de0809e1b858321fdd5792fd3f3a6ad882cdef83f8cf679a8beea1b275c238c
+  checksum: 10/30301c0ef9d3305002d432fb4aa0c197b803608ba77b89d1c9f12727743636e77f868b938844045844d1472ffef7f6e9b7e3f5ed185b01580d9aff24f53a3485
   languageName: node
   linkType: hard
 
@@ -8264,7 +8264,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "mark@workspace:."
   dependencies:
-    "@arethetypeswrong/cli": "npm:0.18.5"
+    "@arethetypeswrong/cli": "npm:0.18.6"
     "@codecov/rollup-plugin": "npm:2.0.1"
     "@commitlint/cli": "npm:21.3.0"
     "@commitlint/types": "npm:21.3.0"
