@@ -3985,7 +3985,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/tsconfig-utils@npm:8.75.0, @typescript-eslint/tsconfig-utils@npm:^8.75.0":
+"@typescript-eslint/tsconfig-utils@npm:8.75.0":
   version: 8.75.0
   resolution: "@typescript-eslint/tsconfig-utils@npm:8.75.0"
   peerDependencies:
@@ -3994,7 +3994,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/tsconfig-utils@npm:8.76.0, @typescript-eslint/tsconfig-utils@npm:^8.76.0":
+"@typescript-eslint/tsconfig-utils@npm:8.76.0, @typescript-eslint/tsconfig-utils@npm:^8.75.0, @typescript-eslint/tsconfig-utils@npm:^8.76.0":
   version: 8.76.0
   resolution: "@typescript-eslint/tsconfig-utils@npm:8.76.0"
   peerDependencies:
@@ -4026,14 +4026,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.75.0, @typescript-eslint/types@npm:^8.75.0":
+"@typescript-eslint/types@npm:8.75.0":
   version: 8.75.0
   resolution: "@typescript-eslint/types@npm:8.75.0"
   checksum: 10/1a993ab6891785cec260c3ee7ece8a7d4fa9a8702e3b761bb62416d55eb2066497c5e0921cc8e93165dc4ceffc74a5eb40a4275f0d5ba3a4ff2d897c988d60da
   languageName: node
   linkType: hard
 
-"@typescript-eslint/types@npm:8.76.0, @typescript-eslint/types@npm:^8.76.0":
+"@typescript-eslint/types@npm:8.76.0, @typescript-eslint/types@npm:^8.75.0, @typescript-eslint/types@npm:^8.76.0":
   version: 8.76.0
   resolution: "@typescript-eslint/types@npm:8.76.0"
   checksum: 10/eed6de8a930b68547874423a706c80b1b35f42ce68e2ea32f93a18899b645c6c88c4f772b8ebd139065ed8c3755bf7dc7a8033ebdf450056e16ac31266af3eb6
