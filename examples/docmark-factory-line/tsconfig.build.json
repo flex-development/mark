@@ -10,7 +10,7 @@
   "include": ["src/**/**.mts"],
   "references": [
     {
-      "path": "../../packages/mark/tsconfig.json"
+      "path": "../../packages/mark/tsconfig.build.json"
     },
     {
       "path": "../../packages/mark-factory-markers/tsconfig.build.json"
