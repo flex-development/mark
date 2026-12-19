@@ -8,6 +8,11 @@
  *
  * @enum {number}
  */
-const constants = { tabSize: 2, v8MaxSafeChunkSize: 10_000 } as const
+const constants = {
+  numericBaseDecimal: 10,
+  numericBaseHexadecimal: 0x10,
+  tabSize: 2,
+  v8MaxSafeChunkSize: 10_000
+} as const
 
 export default constants
