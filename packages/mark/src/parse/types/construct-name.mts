@@ -9,7 +9,7 @@ import type { ConstructNameMap } from '@flex-development/mark/parse'
 /**
  * Union of registered construct names.
  *
- * To register custom contexts, augment {@linkcode ConstructNameMap}.\
+ * To register custom construct names, augment {@linkcode ConstructNameMap}.\
  * They will be added to this union automatically.
  */
 type ConstructName = IfNever<

@@ -13,7 +13,6 @@ import type {
   Node,
   Resume,
   StackedToken,
-  Transform,
   Tree
 } from '@flex-development/mark/ast'
 import type * as compile from '@flex-development/mark/compile'
@@ -25,21 +24,26 @@ import type { Event, Token } from '@flex-development/mark/parse'
  * Event compilation consumes the {@linkcode Event}s of a parser to produce a
  * syntax {@linkcode Tree}.
  *
- * During compilation, event handlers orchestrate {@linkcode Node}
- * creation, {@linkcode enter} nodes onto the {@linkcode stack}, and
- * {@linkcode exit} them later.
+ * During compilation, event handlers orchestrate {@linkcode Node} creation,
+ * {@linkcode enter} nodes onto the {@linkcode stack}, and {@linkcode exit}
+ * them later.
  *
  * The compilation {@linkcode config} defines how {@linkcode Token} types map to
- * compilation behavior.
- * After the initial compilation, {@linkcode Transform}s can be applied to
- * manipulate the final compilation result.
+ * compilation behavior. It also defines hooks for preprocessing events,
+ * postprocessing the syntax tree, and applying transforms.
  *
- * This compile context API is optimized for producing syntax trees.\
- * Compilation results are syntax trees and intermediate values are nodes.\
+ * This compile context API specializes in producing syntax trees.\
+ * Compilation results are syntax trees and intermediate values are nodes.
+ *
  * {@linkcode NodeMap} can be augmented to support custom libraries.
  *
- * > 👉 **Note**: Import `@flex-development/mark/ast/compile` to register nodes
- * > and trees with the base compilation protocol.
+ * > 👉 **Note**: Include a type-only import of
+ * > `@flex-development/mark/ast/compile` to register the AST compilation
+ * > context, nodes, and trees with the base compilation protocol:
+ * >
+ * > ```ts
+ * > import type {} from '@flex-development/mark/ast/compile'
+ * > ```
  *
  * @see {@linkcode compile.CompileContext}
  *
@@ -49,7 +53,7 @@ interface CompileContext extends compile.CompileContext {
   /**
    * Start capturing output into a temporary node.
    *
-   * Captured nodes can be later serialized with {@linkcode resume}.
+   * Captured nodes can later be serialized with {@linkcode resume}.
    *
    * @see {@linkcode Buffer}
    *
@@ -76,7 +80,7 @@ interface CompileContext extends compile.CompileContext {
   config: Config
 
   /**
-   * The registry of tracked data.
+   * The registry of tracked data during compilation.
    *
    * @see {@linkcode CompileData}
    *
@@ -103,7 +107,7 @@ interface CompileContext extends compile.CompileContext {
   exit: Exit
 
   /**
-   * Stop {@linkcode buffer}ing and serialize the captured value.
+   * Stop {@linkcode buffer}ing and serialize the captured node.
    *
    * @see {@linkcode Resume}
    *
@@ -121,7 +125,7 @@ interface CompileContext extends compile.CompileContext {
   stack: Node[]
 
   /**
-   * The stack of tokens.
+   * The stack of open tokens and their associated error handlers.
    *
    * @see {@linkcode StackedToken}
    *

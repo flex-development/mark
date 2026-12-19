@@ -4,6 +4,7 @@
  */
 
 import type {
+  CompileResult,
   Extension,
   Handle,
   Handles,
@@ -11,15 +12,20 @@ import type {
   Preprocess,
   Transform
 } from '@flex-development/mark/compile'
+import type { Event, TokenType } from '@flex-development/mark/parse'
 
 /**
- * The event compilation configuration.
+ * The normalized event compilation configuration.
  *
  * This interface can be augmented to register custom fields.
  *
  * @example
  *  declare module '@flex-development/mark/compile' {
  *    interface Extension {
+ *      canContainEols?: string[] | null | undefined
+ *    }
+ *
+ *    interface Config {
  *      canContainEols: string[]
  *    }
  *  }
@@ -64,8 +70,8 @@ interface Config extends Extension {
   beforeExit: Handle[]
 
   /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when entering a token.
+   * Record, where each key is a {@linkcode TokenType}
+   * and each value is the {@linkcode Handle} to call when entering a token.
    *
    * @see {@linkcode Handles}
    *
@@ -74,8 +80,8 @@ interface Config extends Extension {
   enter: Handles
 
   /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when exiting a token.
+   * Record, where each key is a {@linkcode TokenType}
+   * and each value is the {@linkcode Handle} to call when exiting a token.
    *
    * @see {@linkcode Handles}
    *
@@ -84,23 +90,26 @@ interface Config extends Extension {
   exit: Handles
 
   /**
-   * Handle the compilation result before {@linkcode transform}s are applied.
+   * The list of hooks to call after handling {@linkcode Event}s,
+   * but before {@linkcode transforms} are applied.
    *
    * @see {@linkcode Postprocess}
+   *
+   * @override
    */
   postprocess: Postprocess[]
 
   /**
-   * Prepare events and the initial result before compilation begins.
+   * The list of hooks to call before handling {@linkcode Event}s.
    *
    * @see {@linkcode Preprocess}
+   *
+   * @override
    */
   preprocess: Preprocess[]
 
   /**
-   * The list of transforms to apply.
-   *
-   * Transforms are applied to the final compilation result.
+   * The list of transforms to apply to the {@linkcode CompileResult}.
    *
    * @see {@linkcode Transform}
    *

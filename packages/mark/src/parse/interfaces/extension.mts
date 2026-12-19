@@ -12,9 +12,11 @@ import type {
 /**
  * A syntax extension.
  *
- * Syntax extensions are objects whose fields are typically the names of hooks,
- * referring to where constructs "hook" into. The fields at such objects are
- * character codes, mapping to constructs as values.
+ * Syntax extensions define constructs to try when tokenizing content.\
+ * Constructs are typically organized by content type and initial character
+ * code.
+ *
+ * Syntax extensions can also define settings and additional hooks.
  *
  * This interface can be augmented to register custom fields.
  *

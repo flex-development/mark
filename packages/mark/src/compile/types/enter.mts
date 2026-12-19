@@ -25,7 +25,7 @@ import type { Token } from '@flex-development/mark/parse'
  * @param {Token} token
  *  The token associated with `value`
  * @param {OnEnterError | null | undefined} [onError]
- *  Handle the case where another token is open, but closed by something else
+ *  Handle the case where `token` is not properly closed
  * @return {undefined}
  */
 type Enter = (

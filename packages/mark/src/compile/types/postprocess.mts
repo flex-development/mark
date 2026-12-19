@@ -3,11 +3,19 @@
  * @module mark/compile/types/Postprocess
  */
 
-import type { CompileResult, Context } from '@flex-development/mark/compile'
+import type {
+  CompileResult,
+  Context,
+  Transform
+} from '@flex-development/mark/compile'
 import type { Event } from '@flex-development/mark/parse'
 
 /**
- * Handle the final compilation `result` before transforms are applied.
+ * Handle the compilation `result` after handling events,
+ * but before {@linkcode Transform}s are applied.
+ *
+ * This hook can inspect or manipulate `result` and `events`, as well as access
+ * data tracked during compilation.
  *
  * @see {@linkcode Context}
  * @see {@linkcode CompileResult}

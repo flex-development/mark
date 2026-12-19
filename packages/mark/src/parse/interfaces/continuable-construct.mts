@@ -1,6 +1,6 @@
 /**
  * @file Interfaces - ContinuableConstruct
- * @module mark/parse/ContinuableConstruct
+ * @module mark/parse/interfaces/ContinuableConstruct
  */
 
 import type { Construct, Exiter } from '@flex-development/mark/parse'

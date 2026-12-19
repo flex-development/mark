@@ -7,7 +7,7 @@ import type { Handle } from '@flex-development/mark/compile'
 import type { TokenType } from '@flex-development/mark/parse'
 
 /**
- * Create an `exit` event handler.
+ * Create an `exit` event handler that exits a compilation value.
  *
  * @see {@linkcode Handle}
  * @see {@linkcode TokenType}

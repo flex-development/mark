@@ -7,7 +7,7 @@ import type { Context, Tree } from '@flex-development/mark/ast'
 import type { Event } from '@flex-development/mark/parse'
 
 /**
- * Prepare `events` and the initial `tree` before compilation begins.
+ * Prepare `events` and the initial `tree` before handling events.
  *
  * This hook can inspect or mutate `events`, initialize compiler data,
  * or manipulate the initial `tree` before event handlers run.

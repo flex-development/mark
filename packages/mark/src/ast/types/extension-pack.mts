@@ -10,8 +10,8 @@ import type {
 import type { List } from '@flex-development/mark/core'
 
 /**
- * An extension, a factory function, or a list containing either.\
- * The list may also contain another list of extensions.
+ * An extension, a factory function, or a collection containing either.\
+ * The collection may also contain another extension collection.
  *
  * @see {@linkcode CreateExtensions}
  * @see {@linkcode Extension}

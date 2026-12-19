@@ -6,14 +6,15 @@
 import type {
   Context,
   Effectors,
+  State,
   Tokenizer
 } from '@flex-development/mark/parse'
 
 /**
  * The final hook to run when a container must be closed.
  *
- * > 👉 **Note**: Like a {@linkcode Tokenizer}, but without `ok` and `nok`,
- * > and returns `undefined`.
+ * > 👉 **Note**: Like a {@linkcode Tokenizer},
+ * > but does not accept `ok` or `nok` or return a {@linkcode State}.
  *
  * @see {@linkcode Context}
  * @see {@linkcode Effectors}

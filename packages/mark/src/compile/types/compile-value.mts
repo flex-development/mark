@@ -6,10 +6,11 @@
 import type { CompileValueMap } from '@flex-development/mark/compile'
 
 /**
- * Union of registered event compilation values.
+ * Union of registered event compilation values, excluding `undefined`,
+ * or `never` if no values are registered.
  *
- * Compilation values are intermediate values
- * entered and exited during compilation.
+ * Event compilation values are intermediate values entered and exited during
+ * compilation.
  *
  * To register custom values, augment {@linkcode CompileValueMap}.\
  * They will be added to this union automatically.

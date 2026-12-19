@@ -6,7 +6,7 @@
 import type { Code } from '@flex-development/mark/parse'
 
 /**
- * Move `place` a bit forward.
+ * Apply a registered skip point to the current place, if applicable.
  *
  * @see {@linkcode Code}
  *

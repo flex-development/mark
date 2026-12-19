@@ -10,9 +10,10 @@ import type {
 } from '@flex-development/mark/parse'
 
 /**
- * Map, where each key is a content type and each value is an initial construct.
+ * Map, where each key is a registered {@linkcode ContentType}
+ * and each value is an {@linkcode InitialConstruct}.
  *
- * To register custom content types, augment {@linkcode ContentTypeMap}.
+ * To register custom content types, augment {@linkcode ContentTypeMap}.\
  * They will be added to this map automatically.
  */
 type InitialContent = { [K in ContentType]: InitialConstruct }

@@ -4,24 +4,16 @@
  */
 
 import type {
-  CreateExtensions,
-  Extension,
   ExtensionPack,
   ExtensionPackList
 } from '@flex-development/mark/compile'
 
 /**
- * An extension object, an extension pack list, or a factory function.
+ * An extension pack or a collection of extension packs.
  *
- * @see {@linkcode CreateExtensions}
  * @see {@linkcode ExtensionPackList}
  * @see {@linkcode ExtensionPack}
- * @see {@linkcode Extension}
  */
-type Extensions =
-  | CreateExtensions
-  | Extension
-  | ExtensionPack
-  | ExtensionPackList
+type Extensions = ExtensionPack | ExtensionPackList
 
 export type { Extensions as default }

@@ -24,7 +24,7 @@ import type {
  * @param {Context} context
  *  The tokenization context
  * @return {Event[]}
- *  The list of changed events
+ *  The list of resolved events
  */
 type Resolver = (this: void, events: Event[], context: Context) => Event[]
 

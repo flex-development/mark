@@ -1,6 +1,6 @@
 /**
- * @file Type Aliases - Event
- * @module mark/parse/types/Event
+ * @file Type Aliases - EventType
+ * @module mark/parse/types/EventType
  */
 
 /**

@@ -8,11 +8,12 @@ import type { Node, NodeMap, Root } from '@flex-development/mark/ast'
 /**
  * A syntax tree.
  *
- * Resolves to `never` unless a {@linkcode Root}-shaped node is registered.
+ * This is a union of registered nodes assignable to {@linkcode Root},
+ * or `never` if no such nodes are registered.
+ *
  * To register a custom root, augment {@linkcode NodeMap}.
  *
  * @see {@linkcode Node}
- * @see {@linkcode Root}
  */
 type Tree = Extract<Node, Root>
 

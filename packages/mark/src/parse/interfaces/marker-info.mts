@@ -16,7 +16,7 @@ import type {
 interface MarkerInfo {
   /**
    * The character code to consume, the character code matcher,
-   * or `true` to allow any code.
+   * or `true` to match any code.
    *
    * @see {@linkcode CodeCheck}
    * @see {@linkcode Marker}
@@ -38,10 +38,11 @@ interface MarkerInfo {
   optional?: boolean | null | undefined
 
   /**
-   * The token type to emit when {@linkcode code}, or the character code matched
-   * by `code`, is consumed.
+   * The token type to emit when a character code matching {@linkcode code}
+   * is consumed.
    *
-   * If omitted, `code` is consumed without emitting a token.
+   * If no token type is specified, the matching code is consumed without
+   * emitting a token.
    *
    * @see {@linkcode TokenType}
    */

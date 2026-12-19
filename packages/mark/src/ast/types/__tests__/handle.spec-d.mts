@@ -20,8 +20,10 @@ describe('unit-d:ast/types/Handle', () => {
   })
 
   describe('returns', () => {
-    it('should return undefined | void', () => {
-      expectTypeOf<TestSubject>().returns.toEqualTypeOf<undefined | void>()
+    it('should return null | undefined | void', () => {
+      expectTypeOf<TestSubject>()
+        .returns
+        .toEqualTypeOf<null | undefined | void>()
     })
   })
 })

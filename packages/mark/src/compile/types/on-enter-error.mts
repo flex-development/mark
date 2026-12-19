@@ -22,7 +22,7 @@ import type { Token, TokenType } from '@flex-development/mark/parse'
  * @this {Context}
  *
  * @param {Token<L> | undefined} left
- *  The exiting token
+ *  The exiting token, or `undefined` if the end of content was reached
  * @param {Token<R>} right
  *  The open token
  * @return {undefined}
@@ -30,10 +30,6 @@ import type { Token, TokenType } from '@flex-development/mark/parse'
 type OnEnterError<
   L extends TokenType = TokenType,
   R extends TokenType = TokenType
-> = (
-  this: Context,
-  left: Token<L> | undefined,
-  right: Token<R>
-) => undefined
+> = (this: Context, left: Token<L> | undefined, right: Token<R>) => undefined
 
 export type { OnEnterError as default }

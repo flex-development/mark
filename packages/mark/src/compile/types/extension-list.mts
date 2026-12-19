@@ -7,7 +7,7 @@ import type { Extension } from '@flex-development/mark/compile'
 import type { List } from '@flex-development/mark/core'
 
 /**
- * A list of extensions.
+ * A collection containing extensions or extension collections.
  *
  * @see {@linkcode Extension}
  * @see {@linkcode List}

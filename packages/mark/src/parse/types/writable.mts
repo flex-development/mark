@@ -4,10 +4,13 @@
  */
 
 import type { List } from '@flex-development/mark/core'
-import type { Chunk, Code } from '@flex-development/mark/parse'
+import type { Chunk, Code, Grapheme } from '@flex-development/mark/parse'
 
 /**
- * Union of values that can occur where a slice of chunks is expected.
+ * Content that can be written to a tokenizer.
+ *
+ * A character code, string, or collection of chunks.\
+ * Individual {@linkcode Grapheme}s cannot be written.
  *
  * @see {@linkcode Chunk}
  * @see {@linkcode Code}

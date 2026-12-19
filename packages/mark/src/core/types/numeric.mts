@@ -4,7 +4,7 @@
  */
 
 /**
- * A string that can be parsed to a valid number.
+ * A string representation of a number.
  */
 type Numeric = `${number}`
 

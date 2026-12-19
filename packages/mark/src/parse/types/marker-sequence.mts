@@ -10,7 +10,7 @@ import type {
 } from '@flex-development/mark/parse'
 
 /**
- * A marker info list.
+ * A non-empty sequence of marker configurations.
  *
  * Each element specifies a marker to consume and, optionally, the token type to
  * emit for that marker.

@@ -6,7 +6,7 @@
 import type { Construct, Initializer } from '@flex-development/mark/parse'
 
 /**
- * An initial construct.
+ * A construct that initializes tokenization for a content type.
  *
  * > 👉 **Note**: Like a construct,
  * > but `tokenize` does not accept `ok` or `nok`.

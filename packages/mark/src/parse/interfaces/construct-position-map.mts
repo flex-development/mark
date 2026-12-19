@@ -3,16 +3,15 @@
  * @module mark/parse/interfaces/ConstructPositionMap
  */
 
-import type { ConstructRecord } from '@flex-development/mark/parse'
-
 /**
- * Registry of construct positions.
+ * Registry of construct insertion positions.
  *
- * Positions determine whether a construct,
- * when in a {@linkcode ConstructRecord}, takes precedence over existing
- * constructs for the same character code when merged.
+ * Positions determine where a construct is inserted relative to existing
+ * constructs for the same character code when merging construct records.
  *
- * This interface can be augmented to register custom positions.
+ * This interface can be augmented to register custom positions.\
+ * Custom positions require corresponding merge logic to provide behavior
+ * distinct from the built-in positions.
  *
  * @example
  *  declare module '@flex-development/mark/parse' {

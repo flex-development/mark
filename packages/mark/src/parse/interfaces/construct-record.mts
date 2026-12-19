@@ -10,7 +10,7 @@ import type { CodePoint, ConstructPack } from '@flex-development/mark/parse'
  */
 interface ConstructRecord {
   /**
-   * Try tokenizing constructs that start with the specified character code.
+   * The constructs to try for the specified initial character code.
    *
    * @see {@linkcode CodePoint}
    * @see {@linkcode ConstructPack}
@@ -18,7 +18,7 @@ interface ConstructRecord {
   [code: CodePoint]: ConstructPack | null | undefined
 
   /**
-   * Try tokenizing constructs that start with any character code.
+   * The constructs to try for any initial character code.
    *
    * @see {@linkcode ConstructPack}
    */

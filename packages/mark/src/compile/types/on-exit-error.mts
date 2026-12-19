@@ -30,10 +30,6 @@ import type { Token, TokenType } from '@flex-development/mark/parse'
 type OnExitError<
   L extends TokenType = TokenType,
   R extends TokenType = TokenType
-> = (
-  this: Context,
-  left: Token<L>,
-  right: Token<R>
-) => undefined
+> = (this: Context, left: Token<L>, right: Token<R>) => undefined
 
 export type { OnExitError as default }

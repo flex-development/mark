@@ -11,7 +11,7 @@ import type {
 import type { TokenType } from '@flex-development/mark/parse'
 
 /**
- * Create an `enter` event handler.
+ * Create an `enter` event handler that creates and enters a compilation value.
  *
  * @see {@linkcode CompileValue}
  * @see {@linkcode CreateValue}
@@ -19,7 +19,7 @@ import type { TokenType } from '@flex-development/mark/parse'
  * @see {@linkcode TokenType}
  *
  * @template {CompileValue} V
- *  The value to create and enter via handler
+ *  The type of value to create and enter
  * @template {TokenType} T
  *  The event token type
  *

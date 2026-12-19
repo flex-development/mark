@@ -11,7 +11,7 @@ import type { Fragment } from '@flex-development/mark/ast'
  * This interface can be augmented to register custom child nodes.
  *
  * @example
- *  declare module '@flex-development/mark/parse' {
+ *  declare module '@flex-development/mark/ast' {
  *    interface FragmentChildMap {
  *      mdast: mdast.PhrasingContent
  *    }

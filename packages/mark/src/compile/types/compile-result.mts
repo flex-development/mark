@@ -6,7 +6,8 @@
 import type { Compile, CompileResultMap } from '@flex-development/mark/compile'
 
 /**
- * Union of registered event compilation results.
+ * Union of registered event compilation results,
+ * or `never` if none are registered.
  *
  * Compilation results are the values returned from {@linkcode Compile}.
  *

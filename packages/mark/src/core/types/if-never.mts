@@ -6,7 +6,7 @@
 import type { IsNever } from '@flex-development/mark/core'
 
 /**
- * Get type `T` if `U` is never, or type `F` is `U` is not never.
+ * Get type `T` if `U` is never, or type `F` if `U` is not `never`.
  *
  * @see {@linkcode IsNever}
  *

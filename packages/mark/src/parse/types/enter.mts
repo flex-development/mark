@@ -12,9 +12,9 @@ import type {
 /**
  * Start a new token.
  *
- * @see {@linkcode Token}
  * @see {@linkcode TokenFields}
  * @see {@linkcode TokenType}
+ * @see {@linkcode Token}
  *
  * @this {void}
  *

@@ -8,6 +8,8 @@ import type { Fragment } from '@flex-development/mark/ast'
 /**
  * Registry of nodes that can be created during event compilation.
  *
+ * The {@linkcode Fragment} node is registered by default.
+ *
  * This interface can be augmented to register custom nodes.
  *
  * @example

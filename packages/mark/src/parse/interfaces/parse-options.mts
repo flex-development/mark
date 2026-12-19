@@ -3,7 +3,7 @@
  * @module mark/parse/interfaces/ParseOptions
  */
 
-import type { Extensions } from '@flex-development/mark/parse'
+import type { Extensions, Point } from '@flex-development/mark/parse'
 
 /**
  * Configuration object defining how to parse.
@@ -13,7 +13,7 @@ import type { Extensions } from '@flex-development/mark/parse'
  * @example
  *  declare module '@flex-development/mark/parse' {
  *    interface ParseOptions {
- *      from?: Point | null | undefined
+ *      noglobstar?: boolean | null | undefined
  *    }
  *  }
  */
@@ -24,6 +24,13 @@ interface ParseOptions {
    * @see {@linkcode Extensions}
    */
   extensions?: Extensions | null | undefined
+
+  /**
+   * The point before the first character in the content.
+   *
+   * @see {@linkcode Point}
+   */
+  from?: Point | null | undefined
 }
 
 export type { ParseOptions as default }

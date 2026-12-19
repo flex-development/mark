@@ -10,9 +10,12 @@ import type {
 } from '@flex-development/mark/parse'
 
 /**
- * Map, where each key is a content type and each value is a construct record.
+ * Map, where each key is a registered {@linkcode ContentType}
+ * and each value is a {@linkcode ConstructRecord}.
  *
- * To register custom content types, augment {@linkcode ContentTypeMap}.
+ * Entries can be omitted, as well as contain `null` or `undefined`.
+ *
+ * To register custom content types, augment {@linkcode ContentTypeMap}.\
  * They will be added to this map automatically.
  */
 type ContentExtensions = {

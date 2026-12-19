@@ -8,16 +8,19 @@
  */
 interface SerializeOptions {
   /**
-   * A string representing a serialized stream break, a boolean indicating
-   * whether the stream break code should be serialized to a space (` `) rather
-   * than an empty string, or `null` to error on serialization attempt.
+   * How to serialize stream break codes.
+   *
+   * - `false`: serialize to an empty string
+   * - `true`: serialize to a space (` `)
+   * - `null`: error on serialization attempt
+   * - `string`: serialize to the specified string
    *
    * @default null
    */
   breaks?: boolean | string | null | undefined
 
   /**
-   * Whether to expand tabs.
+   * Whether to expand tabs into spaces.
    */
   expandTabs?: boolean | null | undefined
 }

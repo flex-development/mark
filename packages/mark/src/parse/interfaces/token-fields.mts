@@ -12,6 +12,8 @@ import type {
 /**
  * Registry of token fields.
  *
+ * Fields can be attached to tokens when they are created or entered.
+ *
  * This interface can be augmented to register custom token fields.
  *
  * @example
@@ -24,6 +26,8 @@ import type {
 interface TokenFields {
   /**
    * The connected tokenizer used when dealing with linked tokens.
+   *
+   * Linked tokens can share the same tokenizer.
    *
    * @see {@linkcode Context}
    */

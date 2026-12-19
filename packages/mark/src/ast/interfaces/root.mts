@@ -12,7 +12,7 @@ import type unist from 'unist'
  * @see {@linkcode unist.Parent}
  *
  * @template {unist.Node} [Child]
- *  The union of child nodes
+ *  The permitted child nodes
  *
  * @extends {unist.Parent}
  */

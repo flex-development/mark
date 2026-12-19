@@ -6,7 +6,7 @@
 import type { Position, SerializeOptions } from '@flex-development/mark/parse'
 
 /**
- * Get the text that spans a token (or location).
+ * Serialize the chunks spanning the specified `range`.
  *
  * @see {@linkcode Position}
  * @see {@linkcode SerializeOptions}

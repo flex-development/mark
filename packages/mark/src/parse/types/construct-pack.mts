@@ -6,7 +6,7 @@
 import type { Construct } from '@flex-development/mark/parse'
 
 /**
- * A single construct or a list of constructs.
+ * A single construct or a writable array of constructs.
  *
  * @see {@linkcode Construct}
  */

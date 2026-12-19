@@ -10,7 +10,7 @@ import type {
 } from '@flex-development/mark/parse'
 
 /**
- * A marker info object, code, or sequence.
+ * A marker code, info object, or sequence.
  *
  * @see {@linkcode MarkerInfo}
  * @see {@linkcode MarkerSequence}

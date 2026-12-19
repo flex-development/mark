@@ -6,7 +6,6 @@
 import type {
   ConstructName,
   ConstructPosition,
-  ConstructRecord,
   Exiter,
   Previous,
   Resolver,
@@ -18,9 +17,8 @@ import type {
  */
 interface Construct {
   /**
-   * Whether the construct, when in a {@linkcode ConstructRecord}, takes
-   * precedence over existing constructs for the same character code when
-   * merged.
+   * The insertion position of the construct relative to existing constructs
+   * for the same character code when merging construct records.
    *
    * @see {@linkcode ConstructPosition}
    */
@@ -83,7 +81,8 @@ interface Construct {
   /**
    * Whether the construct is partial.
    *
-   * A partial construct can never be a `currentConstruct`.
+   * A partial construct does not replace the current construct in the
+   * tokenization context.
    */
   partial?: boolean | null | undefined
 

@@ -13,7 +13,7 @@ import type { Extensions } from '@flex-development/mark/parse'
  * @this {void}
  *
  * @return {Extensions}
- *  The syntax extension, or the list of extensions
+ *  The syntax extension, or the collection of extensions
  */
 type CreateExtensions = (this: void) => Extensions
 

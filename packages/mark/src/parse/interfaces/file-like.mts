@@ -1,6 +1,6 @@
 /**
- * @file Type Aliases - FileLike
- * @module mark/parse/types/FileLike
+ * @file Interfaces - FileLike
+ * @module mark/parse/interfaces/FileLike
  */
 
 import type { Value } from '@flex-development/mark/parse'
@@ -8,7 +8,7 @@ import type { Value } from '@flex-development/mark/parse'
 /**
  * A file-like structure.
  */
-type FileLike = {
+interface FileLike {
   /**
    * The contents of the file.
    *

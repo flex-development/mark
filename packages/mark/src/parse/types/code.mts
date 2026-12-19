@@ -8,9 +8,10 @@ import type { CodePoint } from '@flex-development/mark/parse'
 /**
  * A character code, with `null` denoting end of stream (eos).
  *
- * This often the same as what [`String#codePointAt`][codepointat] yields,
- * but meaning is added to other values as well.
- * Negative integers can be used to represent line endings and tabs.
+ * Nonnegative character codes typically represent Unicode code points,
+ * such as those returned by [`String#codePointAt`][codepointat].
+ * Negative integers can represent special stream codes, such as line endings
+ * and tabs.
  *
  * [codepointat]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String/codePointAt
  *

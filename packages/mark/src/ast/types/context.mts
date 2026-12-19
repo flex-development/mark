@@ -7,7 +7,8 @@ import type { CompileContext, ContextMap } from '@flex-development/mark/ast'
 import type { IfNever } from '@flex-development/mark/core'
 
 /**
- * Union of registered compilation contexts.
+ * Union of registered compilation contexts,
+ * or {@linkcode CompileContext} if none are registered.
  *
  * To register custom contexts, augment {@linkcode ContextMap}.\
  * They will be added to this union automatically.

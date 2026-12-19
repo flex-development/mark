@@ -7,7 +7,9 @@ import type { FragmentChild } from '@flex-development/mark/ast'
 import type unist from 'unist'
 
 /**
- * A temporary node.
+ * A temporary parent node for grouping nodes during compilation.
+ *
+ * Fragments can be used to capture output when buffering.
  *
  * @see {@linkcode unist.Parent}
  *
@@ -25,6 +27,8 @@ interface Fragment extends unist.Parent {
 
   /**
    * The node type.
+   *
+   * @override
    */
   type: 'fragment'
 }

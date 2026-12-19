@@ -18,7 +18,7 @@ import type { Token } from '@flex-development/mark/parse'
  * @param {Token} token
  *  The token associated with the compilation value
  * @param {OnExitError | null | undefined} [onError]
- *  Handle the case where another token is open
+ *  Handle the case where another token is still open when exiting `token`
  * @return {undefined}
  */
 type Exit = (

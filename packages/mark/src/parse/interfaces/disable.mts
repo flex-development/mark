@@ -1,6 +1,6 @@
 /**
- * @file Type Aliases - Disable
- * @module mark/parse/types/Disable
+ * @file Interfaces - Disable
+ * @module mark/parse/interfaces/Disable
  */
 
 import type { ConstructName } from '@flex-development/mark/parse'
@@ -8,7 +8,7 @@ import type { ConstructName } from '@flex-development/mark/parse'
 /**
  * Disabled construct settings.
  */
-type Disable = {
+interface Disable {
   /**
    * The list of disabled construct names.
    *

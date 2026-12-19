@@ -4,6 +4,7 @@
  */
 
 import type {
+  CompileResult,
   Handle,
   Handles,
   Postprocess,
@@ -11,9 +12,13 @@ import type {
   Transform
 } from '@flex-development/mark/compile'
 import type { List } from '@flex-development/mark/core'
+import type { Event, TokenType } from '@flex-development/mark/parse'
 
 /**
  * An event compilation extension.
+ *
+ * Compilation extensions define event handlers, listeners, processing hooks,
+ * and transforms that customize compilation behavior.
  *
  * This interface can be augmented to register custom fields.
  *
@@ -58,23 +63,24 @@ interface Extension {
   beforeExit?: Handle | List<Handle> | null | undefined
 
   /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when entering a token.
+   * Record, where each key is a {@linkcode TokenType}
+   * and each value is the {@linkcode Handle} to call when entering a token.
    *
    * @see {@linkcode Handles}
    */
   enter?: Handles | null | undefined
 
   /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when exiting a token.
+   * Record, where each key is a {@linkcode TokenType}
+   * and each value is the {@linkcode Handle} to call when exiting a token.
    *
    * @see {@linkcode Handles}
    */
   exit?: Handles | null | undefined
 
   /**
-   * Handle the compilation result before {@linkcode transform}s are applied.
+   * The hook, or hooks, to call after handling {@linkcode Event}s,
+   * but before {@linkcode transforms} are applied.
    *
    * @see {@linkcode List}
    * @see {@linkcode Postprocess}
@@ -82,7 +88,7 @@ interface Extension {
   postprocess?: Postprocess | List<Postprocess> | null | undefined
 
   /**
-   * Prepare events and the initial result before compilation begins.
+   * The hook, or hooks, to call before handling {@linkcode Event}s.
    *
    * @see {@linkcode List}
    * @see {@linkcode Preprocess}
@@ -90,9 +96,7 @@ interface Extension {
   preprocess?: Preprocess | List<Preprocess> | null | undefined
 
   /**
-   * The list of transforms to apply.
-   *
-   * Transforms are applied to the final compilation result.
+   * The transform, or transforms, to apply to the {@linkcode CompileResult}.
    *
    * @see {@linkcode List}
    * @see {@linkcode Transform}

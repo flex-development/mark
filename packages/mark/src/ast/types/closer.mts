@@ -7,7 +7,7 @@ import type { Handle } from '@flex-development/mark/ast'
 import type { TokenType } from '@flex-development/mark/parse'
 
 /**
- * Create an `exit` event handler.
+ * Create an `exit` event handler that exits a node.
  *
  * @see {@linkcode Handle}
  * @see {@linkcode TokenType}

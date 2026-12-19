@@ -35,13 +35,13 @@ import type {
  * {@linkcode exit} them later.
  *
  * The compilation {@linkcode config} defines how {@linkcode Token} types map to
- * compilation behavior.
- * After the initial compilation, {@linkcode Transform}s can be applied to
- * manipulate the final compilation result.
+ * compilation behavior. It also defines hooks for preprocessing events,
+ * postprocessing the compilation result, and applying transforms.
  *
- * The compile context itself is both result and value agnostic.
+ * The compile context itself is both result and value agnostic.\
  * Results and intermediate values may be syntax trees, strings, regular
  * expressions, or any other value.
+ *
  * Both {@linkcode CompileResultMap} and {@linkcode CompileValueMap} can be
  * augmented to support libraries that produce custom values and results.
  */
@@ -49,7 +49,7 @@ interface CompileContext {
   /**
    * Start capturing output into a temporary compilation value.
    *
-   * Captured values can be later serialized with {@linkcode resume}.
+   * Captured values can later be serialized with {@linkcode resume}.
    *
    * @see {@linkcode Buffer}
    */
@@ -70,21 +70,21 @@ interface CompileContext {
   config: Config
 
   /**
-   * The registry of tracked data.
+   * The registry of data tracked during compilation.
    *
    * @see {@linkcode CompileData}
    */
   data: CompileData
 
   /**
-   * Enter a value.
+   * Enter a compilation value.
    *
    * @see {@linkcode Enter}
    */
   enter: Enter
 
   /**
-   * Exit a value.
+   * Exit a compilation value.
    *
    * @see {@linkcode Exit}
    */
@@ -105,9 +105,9 @@ interface CompileContext {
   resume: Resume
 
   /**
-   * Get the string value of a token.
+   * Serialize the chunks spanning the specified range.
    *
-   * > 👉 **Note**: Returns an empty string by default.
+   * > 👉 **Note**: Returns an empty string by default.\
    * > If a custom serializer has not been defined prior to event compilation,
    * > a tokenizer's serializer will be assigned to this field.
    *
@@ -116,18 +116,19 @@ interface CompileContext {
   sliceSerialize: SliceSerialize
 
   /**
-   * The stack of values.
+   * The stack of compilation values.
    *
-   * When a value is entered it is pushed onto the stack. When a value is exited
-   * it is removed from the stack. Most compilers use the stack to track
-   * parent-child relationships between values.
+   * When a value is entered it is pushed onto the stack.\
+   * When a value is exited t is removed from the stack.\
+   * Most compilers use the stack to track parent-child relationships between
+   * compilation values.
    *
    * @see {@linkcode CompileValue}
    */
   stack: CompileValue[]
 
   /**
-   * The stack of tokens.
+   * The stack of open tokens and their associated error handlers.
    *
    * @see {@linkcode StackedToken}
    */

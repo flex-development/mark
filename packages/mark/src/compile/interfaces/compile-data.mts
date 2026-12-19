@@ -4,7 +4,7 @@
  */
 
 /**
- * Registry of tracked data.
+ * Registry of data tracked during compilation.
  *
  * This interface can be augmented to register custom data.
  *

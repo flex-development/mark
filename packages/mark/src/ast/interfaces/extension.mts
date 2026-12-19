@@ -8,19 +8,24 @@ import type {
   Handles,
   Postprocess,
   Preprocess,
-  Transform
+  Transform,
+  Tree
 } from '@flex-development/mark/ast'
 import type { List } from '@flex-development/mark/core'
+import type { Event, TokenType } from '@flex-development/mark/parse'
 
 /**
  * An event compilation extension.
+ *
+ * Compilation extensions define event handlers, listeners, processing hooks,
+ * and transforms that customize compilation behavior.
  *
  * This interface can be augmented to register custom fields.
  *
  * @example
  *  declare module '@flex-development/mark/ast' {
  *    interface Extension {
- *      canContainEols?: string[] | null | undefined
+ *      canContainEols?: Node['type'][] | null | undefined
  *    }
  *  }
  */
@@ -58,27 +63,24 @@ interface Extension {
   beforeExit?: Handle | List<Handle> | null | undefined
 
   /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when entering a token.
+   * Record, where each key is a {@linkcode TokenType}
+   * and each value is the {@linkcode Handle} to call when entering a token.
    *
    * @see {@linkcode Handles}
-   *
-   * @override
    */
   enter?: Handles | null | undefined
 
   /**
-   * Record, where each key is a token type
-   * and each value is the handler to call when exiting a token.
+   * Record, where each key is a {@linkcode TokenType}
+   * and each value is the {@linkcode Handle} to call when exiting a token.
    *
    * @see {@linkcode Handles}
-   *
-   * @override
    */
   exit?: Handles | null | undefined
 
   /**
-   * Handle the syntax tree before {@linkcode transform}s are applied.
+   * The hook, or hooks, to call after handling {@linkcode Event}s,
+   * but before {@linkcode transforms} are applied.
    *
    * @see {@linkcode List}
    * @see {@linkcode Postprocess}
@@ -86,7 +88,7 @@ interface Extension {
   postprocess?: Postprocess | List<Postprocess> | null | undefined
 
   /**
-   * Prepare events and the initial syntax tree before event compilation begins.
+   * The hook, or hooks, to call before handling {@linkcode Event}s.
    *
    * @see {@linkcode List}
    * @see {@linkcode Preprocess}
@@ -94,9 +96,7 @@ interface Extension {
   preprocess?: Preprocess | List<Preprocess> | null | undefined
 
   /**
-   * The list of transforms to apply.
-   *
-   * Transforms are applied to the final compilation result.
+   * The transform, or transforms, to apply to the syntax {@linkcode Tree}.
    *
    * @see {@linkcode List}
    * @see {@linkcode Transform}

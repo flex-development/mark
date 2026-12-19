@@ -3,10 +3,12 @@
  * @module mark/ast/types/Buffer
  */
 
-import type { Context } from '@flex-development/mark/ast'
+import type { Context, Resume } from '@flex-development/mark/ast'
 
 /**
- * Capture some of the output data.
+ * Start capturing output into a temporary node.
+ *
+ * Captured nodes can later be serialized with {@linkcode Resume}.
  *
  * @see {@linkcode Context}
  *

@@ -4,8 +4,6 @@
  */
 
 import type {
-  CreateExtensions,
-  Extension,
   ExtensionPack,
   ExtensionPackList
 } from '@flex-development/mark/ast'
@@ -13,14 +11,6 @@ import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../extensions.mts'
 
 describe('unit-d:ast/types/Extensions', () => {
-  it('should allow CreateExtensions', () => {
-    expectTypeOf<TestSubject>().extract<CreateExtensions>().not.toBeNever()
-  })
-
-  it('should allow Extension', () => {
-    expectTypeOf<TestSubject>().extract<Extension>().not.toBeNever()
-  })
-
   it('should allow ExtensionPack', () => {
     expectTypeOf<TestSubject>().extract<ExtensionPack>().not.toBeNever()
   })

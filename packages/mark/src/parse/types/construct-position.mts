@@ -6,9 +6,9 @@
 import type { ConstructPositionMap } from '@flex-development/mark/parse'
 
 /**
- * Union of construct positions.
+ * Union of registered construct insertion positions.
  *
- * To register custom positions, augment {@linkcode ConstructPositionMap}.
+ * To register custom positions, augment {@linkcode ConstructPositionMap}.\
  * They will be added to this union automatically.
  */
 type ConstructPosition = ConstructPositionMap[keyof ConstructPositionMap]

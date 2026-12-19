@@ -31,7 +31,7 @@ describe('unit-d:parse/interfaces/Preprocessor', () => {
       expectTypeOf<TestSubject>().parameters.extract<Expect>().not.toBeNever()
     })
 
-    it('should be callable with [Code | FileLike | Grapheme | Value | undefined, (Encoding | null | undefined)?, (boolean | null | undefined)?]', () => {
+    it('should be callable with [Code | FileLike | Grapheme | Value | undefined, (Encoding | null | undefined)?, ((null extends T ? boolean : false) | null | undefined)?]', () => {
       // Arrange
       type Expect = [
         value: Code | FileLike | Grapheme | Value | undefined,

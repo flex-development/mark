@@ -12,7 +12,7 @@ import type {
 } from '@flex-development/mark/ast'
 
 /**
- * Create an extension or an extension list.
+ * Create a compilation extension or a collection of compilation extensions.
  *
  * @see {@linkcode Buffer}
  * @see {@linkcode Closer}
@@ -27,9 +27,9 @@ import type {
  * @param {Closer} closer
  *  Create an `exit` event handler
  * @param {Buffer} buffer
- *  Start capturing output into a temporary compilation value
+ *  Start capturing output into a `fragment`
  * @return {Extension | ExtensionList}
- *  The extension, or the list of extensions
+ *  The extension, or the collection of extensions
  */
 type CreateExtensions = (
   this: void,

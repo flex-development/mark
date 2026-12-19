@@ -7,7 +7,7 @@ import type { CreateNode, Handle, Node } from '@flex-development/mark/ast'
 import type { TokenType } from '@flex-development/mark/parse'
 
 /**
- * Create an `enter` event handler.
+ * Create an `enter` event handler that creates and enters a node.
  *
  * @see {@linkcode CreateNode}
  * @see {@linkcode Handle}
@@ -15,7 +15,7 @@ import type { TokenType } from '@flex-development/mark/parse'
  * @see {@linkcode TokenType}
  *
  * @template {Node} N
- *  The node to create and enter via handler
+ *  The node to create and enter
  * @template {TokenType} T
  *  The event token type
  *

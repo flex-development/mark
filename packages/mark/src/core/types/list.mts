@@ -4,7 +4,7 @@
  */
 
 /**
- * A list.
+ * A readonly array or set.
  *
  * @template {any} [T=unknown]
  *  The list item type

@@ -6,7 +6,7 @@
 import type { Event, Writable } from '@flex-development/mark/parse'
 
 /**
- * Write a slice of chunks.
+ * Write content to the tokenizer.
  *
  * The eos code (`null`) can be used to signal end of stream.
  *
@@ -16,7 +16,7 @@ import type { Event, Writable } from '@flex-development/mark/parse'
  * @this {void}
  *
  * @param {Writable} slice
- *  The chunk or list of chunks to write
+ *  The content to write
  * @return {Event[]}
  *  The list of events if at the end of stream, otherwise an empty array
  */

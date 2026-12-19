@@ -7,7 +7,8 @@ import type { IfNever } from '@flex-development/mark/core'
 import type { ContextMap, TokenizeContext } from '@flex-development/mark/parse'
 
 /**
- * Union of registered tokenization contexts.
+ * Union of registered tokenization contexts,
+ * or {@linkcode TokenizeContext} if none are registered.
  *
  * To register custom contexts, augment {@linkcode ContextMap}.\
  * They will be added to this union automatically.

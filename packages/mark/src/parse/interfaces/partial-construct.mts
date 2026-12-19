@@ -6,7 +6,8 @@
 import type { Construct } from '@flex-development/mark/parse'
 
 /**
- * A partial construct.
+ * A construct that does not replace the current construct in a tokenization
+ * context.
  *
  * @see {@linkcode Construct}
  *

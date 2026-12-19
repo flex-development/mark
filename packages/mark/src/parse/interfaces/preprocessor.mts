@@ -22,7 +22,7 @@ import type {
  * @see {@linkcode Value}
  *
  * @template {Chunk} [T]
- *  The preprocessor output
+ *  The output chunk type
  */
 interface Preprocessor<T extends Chunk = Chunk> {
   /**
@@ -66,7 +66,7 @@ interface Preprocessor<T extends Chunk = Chunk> {
    *
    * @param {Code | FileLike | Grapheme | Value | undefined} value
    *  The code, file, grapheme, or value to preprocess
-   * @param {Encoding | null | undefined} encoding
+   * @param {Encoding | null | undefined} [encoding]
    *  The character encoding to use when `value`
    *  or its contents is an {@linkcode Uint8Array}
    * @param {false | null | undefined} [end]
@@ -84,6 +84,9 @@ interface Preprocessor<T extends Chunk = Chunk> {
   /**
    * Turn `value` into chunks.
    *
+   * > 👉 **Note**: When the end-of-stream state is unknown, {@linkcode T} must
+   * > include `null` to account for the end-of-stream code.
+   *
    * @see {@linkcode Code}
    * @see {@linkcode Encoding}
    * @see {@linkcode FileLike}
@@ -97,7 +100,7 @@ interface Preprocessor<T extends Chunk = Chunk> {
    * @param {Encoding | null | undefined} [encoding]
    *  The character encoding to use when `value`
    *  or its contents is an {@linkcode Uint8Array}
-   * @param {boolean | null | undefined} [end]
+   * @param {(null extends T ? boolean : false) | null | undefined} [end]
    *  Whether the end of stream has been reached
    * @return {T[]}
    *  The list of chunks
@@ -106,7 +109,7 @@ interface Preprocessor<T extends Chunk = Chunk> {
     this: void,
     value: Code | FileLike | Grapheme | Value | undefined,
     encoding?: Encoding | null | undefined,
-    end?: boolean | null | undefined
+    end?: (null extends T ? boolean : false) | null | undefined
   ): T[]
 }
 

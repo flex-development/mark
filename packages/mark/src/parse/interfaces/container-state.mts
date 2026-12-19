@@ -4,7 +4,7 @@
  */
 
 /**
- * Registry of data tracked when parsing containers.
+ * State shared between the phases of container tokenization.
  *
  * This interface can be augmented to register custom fields.
  *
