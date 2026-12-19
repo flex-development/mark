@@ -11,6 +11,7 @@
 const tt = {
   characterEscape: 'characterEscape',
   characterEscapeValue: 'characterEscapeValue',
+  eoc: 'eoc',
   escapeMarker: 'escapeMarker',
   hexEscape: 'hexEscape',
   hexEscapeValue: 'hexEscapeValue',

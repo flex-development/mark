@@ -4,6 +4,7 @@ exports[`unit:tt > should be token type dictionary 1`] = `
 {
   "characterEscape": "characterEscape",
   "characterEscapeValue": "characterEscapeValue",
+  "eoc": "eoc",
   "escapeMarker": "escapeMarker",
   "hexEscape": "hexEscape",
   "hexEscapeValue": "hexEscapeValue",
