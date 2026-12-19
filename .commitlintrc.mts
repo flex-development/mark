@@ -19,20 +19,24 @@ const config: UserConfig = {
   extends: ['@flex-development'],
   rules: {
     'scope-enum': [Severity.Error, 'always', scopes([
-      'character',
       'chore',
-      'chunked',
-      'combine-extensions',
       'compiler',
-      'decode',
+      'ecosystem',
       'examples',
+      'factory-identifier',
       'factory-markers',
       'factory-space',
+      'mark',
       'parser',
-      'resolve-all',
-      'serialize',
-      'subtokenize',
-      'symbol'
+      'record-escapes',
+      'util-character',
+      'util-chunked',
+      'util-combine-extensions',
+      'util-decode',
+      'util-resolve-all',
+      'util-serialize',
+      'util-subtokenize',
+      'util-symbol'
     ])],
     'scope-max-length': [Severity.Error, 'always', Number.POSITIVE_INFINITY]
   }
