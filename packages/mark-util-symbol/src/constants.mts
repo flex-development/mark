@@ -6,9 +6,11 @@
 /**
  * The constant value dictionary.
  *
- * @enum {number}
+ * @enum {number | string}
  */
 const constants = {
+  extensionFieldDisable: 'disable',
+  extensionFieldSettings: 'settings',
   numericBaseDecimal: 10,
   numericBaseHexadecimal: 0x10,
   tabSize: 2,
