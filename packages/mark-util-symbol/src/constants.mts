@@ -4,7 +4,10 @@
  */
 
 /**
- * The constant value dictionary.
+ * The shared constant value dictionary.
+ *
+ * Includes protocol constants, configuration defaults, numeric bases,
+ * and implementation limits.
  *
  * @enum {number | string}
  */

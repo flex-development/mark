@@ -7,12 +7,12 @@
  * The character code dictionary.
  *
  * `mark` works based on character codes.\
- * This module contains constants for the ASCII block and selected Unicode
- * characters.
+ * This module contains constants for ASCII and selected Unicode characters,
+ * as well as special codes used during tokenization.
  *
- * A few codes are also handled in a special way, such as line endings (CR, LF,
- * and CR+LF, commonly known as end-of-line: EOLs), as well as tab (horizontal
- * tab) and its expansion based on what column it’s at (virtual space).
+ * Negative codes represent stream sentinels, normalized line endings,
+ * horizontal tabs, and virtual spaces.\
+ * The `null` code represents the end of a stream.
  *
  * @see https://codepoints.net
  * @see https://compart.com/en/unicode/category

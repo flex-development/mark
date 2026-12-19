@@ -4,7 +4,7 @@
  */
 
 /**
- * The token type dictionary.
+ * The shared token type dictionary.
  *
  * @enum {string}
  */

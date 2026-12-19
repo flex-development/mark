@@ -5,7 +5,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/@flex-development/mark-util-symbol.svg)](https://www.npmcharts.com/compare/@flex-development/mark-util-symbol?interval=30)
 [![minified bundle size](https://badgen.net/bundlephobia/min/@flex-development/mark-util-symbol?cache)](https://bundlephobia.com/package/@flex-development/mark-util-symbol)
 [![install size](https://packagephobia.now.sh/badge?p=@flex-development/mark-util-symbol)](https://packagephobia.now.sh/result?p=@flex-development/mark-util-symbol)
-[![tree shaking suppport](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-symbol)](https://bundlephobia.com/package/@flex-development/mark-util-symbol)
+[![tree shaking support](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-symbol)](https://bundlephobia.com/package/@flex-development/mark-util-symbol)
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
@@ -26,11 +26,13 @@
 
 ## What is this?
 
-This package exposes constants used throughout the [mark][] ecosystem.
+This package exposes character strings, character codes, and other constants used throughout the [mark][] ecosystem.
 
 ## When should I use this?
 
-This package is useful when creating your own your own [mark][] extensions and utilities.
+This package is useful when creating your own [mark][] parsers, compilers, extensions, and utilities.
+
+Use the shared symbols instead of defining your own constants for values used by the parsing and compilation protocols.
 
 ## Install
 
@@ -70,8 +72,14 @@ import { chars, codes, constants, ev, tt } from '@flex-development/mark-util-sym
 
 console.log(chars.at) // '@'
 console.log(codes.at) // 64
+console.log(codes.lf) // 10
+console.log(codes.lineFeed) // -4
 console.log(constants.tabSize) // 2
 console.log(ev.enter) // 'enter'
+console.log(tt.characterEscape) // 'characterEscape'
+console.log(tt.hexEscape) // 'hexEscape'
+console.log(tt.nulEscape) // 'nulEscape'
+console.log(tt.unicodeEscape) // 'unicodeEscape'
 console.log(tt.eoc) // 'eoc'
 ```
 
@@ -80,12 +88,21 @@ console.log(tt.eoc) // 'eoc'
 This package exports the identifiers `chars`, `codes`, `constants`, `ev`, and `tt`.\
 There is no default export.
 
-Each identifier is an object mapping strings to values.\
+Each identifier is an object mapping strings to values.
+
+The `chars` and `codes` dictionaries have corresponding keys.\
+However, not every code is a Unicode code point.
+
+For example, `codes.lf` is the Unicode line feed code point,
+whereas `codes.lineFeed` is the normalized line ending code used by `mark`.
+Stream sentinels and normalized whitespace codes may also share the same string representation.
+
 See the [code](./src/) for the exposed data.
 
 ## Types
 
 This package is fully typed with [TypeScript][].\
+The exported dictionaries have readonly properties with literal value types.\
 It exports no additional types.
 
 ## Project
