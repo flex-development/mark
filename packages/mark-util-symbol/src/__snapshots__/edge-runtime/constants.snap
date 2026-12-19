@@ -2,6 +2,8 @@
 
 exports[`unit:constants > should be constants dictionary 1`] = `
 {
+  "addConstructAfter": "after",
+  "addConstructBefore": "before",
   "extensionFieldDisable": "disable",
   "extensionFieldSettings": "settings",
   "numericBaseDecimal": 10,

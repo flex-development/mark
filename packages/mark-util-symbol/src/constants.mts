@@ -9,6 +9,8 @@
  * @enum {number | string}
  */
 const constants = {
+  addConstructAfter: 'after',
+  addConstructBefore: 'before',
   extensionFieldDisable: 'disable',
   extensionFieldSettings: 'settings',
   numericBaseDecimal: 10,
