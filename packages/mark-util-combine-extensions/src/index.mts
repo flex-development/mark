@@ -20,17 +20,25 @@ export { combineExtensions, combineExtensions as default }
 /**
  * Combine multiple extensions into one.
  *
+ * Construct records and other list-valued hooks are combined by key.\
+ * Settings are merged recursively when both values are plain objects.
+ *
+ * Nullish arguments are ignored.
+ *
  * @see {@linkcode CreateExtensions}
  * @see {@linkcode Extensions}
  * @see {@linkcode NormalizedExtension}
  *
  * @template {NormalizedExtension} T
- *  The combined extension
+ *  The combined extension type
  *
  * @param {CreateExtensions | Extensions | null | undefined} extensions
- *  The extension to copy or the list of extensions to combine
+ *  The extension, collection of extensions, or extension factory
  * @return {T}
- *  The combined extension
+ *  The combined extension.\
+ *  If no extensions are provided, an empty object is returned.\
+ *  The type parameter does not validate that the result
+ *  contains any specific fields
  */
 function combineExtensions<T extends NormalizedExtension>(
   extensions: CreateExtensions | Extensions | null | undefined
@@ -39,17 +47,25 @@ function combineExtensions<T extends NormalizedExtension>(
 /**
  * Combine multiple extensions into one.
  *
+ * Construct records and other list-valued hooks are combined by key.\
+ * Settings are merged recursively when both values are plain objects.
+ *
+ * Nullish arguments are ignored.
+ *
  * @see {@linkcode CreateExtensions}
  * @see {@linkcode Extensions}
  * @see {@linkcode NormalizedExtension}
  *
  * @template {NormalizedExtension} T
- *  The combined extension
+ *  The combined extension type
  *
  * @param {(CreateExtensions | Extensions | null | undefined)[]} extensions
  *  The extensions to combine
  * @return {T}
- *  The combined extension
+ *  The combined extension.\
+ *  If no extensions are provided, an empty object is returned.\
+ *  The type parameter does not validate that the result
+ *  contains any specific fields
  */
 function combineExtensions<T extends NormalizedExtension>(
   ...extensions: (CreateExtensions | Extensions | null | undefined)[]
@@ -58,24 +74,27 @@ function combineExtensions<T extends NormalizedExtension>(
 /**
  * Combine multiple extensions into one.
  *
+ * Construct records and other list-valued hooks are combined by key.\
+ * Settings are merged recursively when both values are plain objects.
+ *
+ * Nullish arguments are ignored.
+ *
  * @see {@linkcode CreateExtensions}
  * @see {@linkcode Extensions}
  * @see {@linkcode NormalizedExtension}
  *
- * @template {NormalizedExtension} T
- *  The combined extension
- *
  * @param {CreateExtensions | Extensions | null | undefined} extensions
- *  The extension or list of extensions
+ *  The extension or collection of extensions
  * @param {(CreateExtensions | Extensions | null | undefined)[]} sources
  *  The extensions to combine
- * @return {T}
- *  The combined extension
+ * @return {NormalizedExtension}
+ *  The combined extension.\
+ *  If no extensions are provided, an empty object is returned
  */
-function combineExtensions<T extends NormalizedExtension>(
+function combineExtensions(
   extensions: CreateExtensions | Extensions | null | undefined,
   ...sources: (CreateExtensions | Extensions | null | undefined)[]
-): T {
+): NormalizedExtension {
   /**
    * The combined extension.
    *
@@ -159,7 +178,7 @@ function combineExtensions<T extends NormalizedExtension>(
     }
   }
 
-  return all as T
+  return all
 }
 
 /**

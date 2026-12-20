@@ -5,11 +5,11 @@
 [![npm downloads](https://img.shields.io/npm/dm/@flex-development/mark-util-combine-extensions.svg)](https://www.npmcharts.com/compare/@flex-development/mark-util-combine-extensions?interval=30)
 [![minified bundle size](https://badgen.net/bundlephobia/min/@flex-development/mark-util-combine-extensions?cache)](https://bundlephobia.com/package/@flex-development/mark-util-combine-extensions)
 [![install size](https://packagephobia.now.sh/badge?p=@flex-development/mark-util-combine-extensions)](https://packagephobia.now.sh/result?p=@flex-development/mark-util-combine-extensions)
-[![tree shaking suppport](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-combine-extensions)](https://bundlephobia.com/package/@flex-development/mark-util-combine-extensions)
+[![tree shaking support](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-combine-extensions)](https://bundlephobia.com/package/@flex-development/mark-util-combine-extensions)
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
-[mark][] utility to combine extensions.
+[`mark`][mark] utility to combine extensions
 
 ## Contents
 
@@ -24,11 +24,14 @@
 
 ## What is this?
 
-This package exposes a utility to merge multiple syntax extensions into one.
+This package exposes a utility to merge multiple syntax extensions into single normalized extension.
 
 ## When should I use this?
 
-This package is useful when building mark extensions.
+This package is useful when building [mark][] parsers and syntax extensions.
+
+Use it to compose extensions that define constructs for the same content types and character codes,
+or combine parser defaults with user-provided extensions.
 
 ## Install
 
@@ -63,7 +66,40 @@ In browsers with [`esm.sh`][esmsh]:
 
 ## Use
 
-**TODO**: use
+```ts
+import type { Extension } from '@flex-development/mark/parse'
+import { combineExtensions } from '@flex-development/mark-util-combine-extensions'
+
+declare module '@flex-development/mark/parse' {
+  interface Settings {
+    options?: {
+      maxDepth?: number | null | undefined
+      strict?: boolean | null | undefined
+    } | null | undefined
+  }
+}
+
+const defaults: Extension = {
+  disable: { null: ['legacySyntax'] },
+  settings: { options: { maxDepth: 32, strict: false } }
+}
+
+const extension = combineExtensions(defaults, () => new Set<Extension>([
+  { settings: { options: { strict: true } } },
+  { disable: { null: ['experimentalSyntax'] } }
+]))
+
+console.log(extension)
+```
+
+...yields
+
+```sh
+{
+  disable: { null: [ 'experimentalSyntax', 'legacySyntax' ] },
+  settings: { options: { maxDepth: 32, strict: true } }
+}
+```
 
 ## API
 
@@ -74,35 +110,42 @@ The default export is `combineExtensions`.
 
 Combine multiple extensions into one.
 
+Construct records and other list-valued hooks are combined by key.\
+Settings are merged recursively when both values are plain objects.
+
+Nullish arguments are ignored.
+
 #### Overloads
 
 ```ts
 function combineExtensions<T extends NormalizedExtension>(
-  extensions: Extension | Extension[] | null | undefined
+  extensions: CreateExtensions | Extensions | null | undefined
 ): T
 ```
 
 ```ts
 function combineExtensions<T extends NormalizedExtension>(
-  ...extensions: (Extension | Extension[] | null | undefined)[]
+  ...extensions: (CreateExtensions | Extensions | null | undefined)[]
 ): T
 ```
 
 #### Type Parameters
 
 - `T` ([`NormalizedExtension`][normalized-extension])
-  — the combined extension
+  — the combined extension type
 
 #### Parameters
 
-- `extensions` ([`Extension`][extension] | [`Extension[]`][extension] | `null` | `undefined`)
-  — the extension to copy or the list of extensions to combine
-- `...extensions` ([`(Extension | Extension[] | null | undefined)[]`][extension])
+- `extensions` ([`CreateExtensions`][create-extensions] | [`Extensions`][extensions] | `null` | `undefined`)
+  — the extension, collection of extensions, or extension factory
+- `...extensions` (([`CreateExtensions`][create-extensions] | [`Extensions`][extensions] | `null` | `undefined`)\[])
   — the extensions to combine
 
 #### Returns
 
-(`T`) The combined extension
+(`T`) The combined extension.\
+If no extensions are provided, an empty object is returned.\
+The type parameter does not validate that the result contains any specific fields
 
 ## Types
 
@@ -122,11 +165,13 @@ By interacting with this repository, organization, or community you agree to abi
 
 [contributing]: ../../CONTRIBUTING.md
 
+[create-extensions]: ../mark/src/parse/types/create-extensions.mts
+
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
 [esmsh]: https://esm.sh
 
-[extension]: ../mark/src/parse/interfaces/extension.mts
+[extensions]: ../mark/src/parse/types/extensions.mts
 
 [mark]: ../../README.md
 
