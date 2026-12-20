@@ -16,7 +16,7 @@ import type { Chunk, SerializeOptions } from '@flex-development/mark/parse'
  * @param {Chunk[]} chunks
  *  The chunks to serialize
  * @param {SerializeOptions | boolean | null | undefined} [options]
- *  Options for serializing or whether to expand tabs
+ *  The serialization options or whether to expand tabs
  * @return {string}
  *  The serialized chunks
  */

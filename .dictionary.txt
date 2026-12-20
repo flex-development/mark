@@ -2,6 +2,7 @@ aeiou
 alnum
 atext
 attw
+béc
 cefc
 chunker
 cntrl

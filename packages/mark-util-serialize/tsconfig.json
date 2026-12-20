@@ -13,6 +13,9 @@
       "path": "../mark/tsconfig.json"
     },
     {
+      "path": "../mark-util-character/tsconfig.json"
+    },
+    {
       "path": "../mark-util-symbol/tsconfig.json"
     }
   ]

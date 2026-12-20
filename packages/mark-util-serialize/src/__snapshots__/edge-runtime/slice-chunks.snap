@@ -1,24 +1,38 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`range\` (0) 1`] = `
+exports[`unit:utils/sliceChunks > codes > should return slice of chunks spanning \`range\` (0) 1`] = `
+[
+  49,
+  -4,
+  51,
+]
+`;
+
+exports[`unit:utils/sliceChunks > codes > should return slice of chunks spanning \`range\` (1) 1`] = `
+[
+  null,
+]
+`;
+
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (0) 1`] = `
 [
   "",
 ]
 `;
 
-exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`range\` (1) 1`] = `
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (1) 1`] = `
 [
   128077,
 ]
 `;
 
-exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`range\` (2) 1`] = `
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (2) 1`] = `
 [
   "",
 ]
 `;
 
-exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`range\` (3) 1`] = `
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (3) 1`] = `
 [
   127998,
   "🚀",
@@ -26,7 +40,7 @@ exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`
 ]
 `;
 
-exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`range\` (4) 1`] = `
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (4) 1`] = `
 [
   [
     128077,
@@ -35,8 +49,58 @@ exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`
 ]
 `;
 
-exports[`unit:utils/sliceChunks > graphemes > should slice of chunks spanning \`range\` (5) 1`] = `
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (5) 1`] = `
 [
   8205,
+]
+`;
+
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (6) 1`] = `
+[
+  "",
+]
+`;
+
+exports[`unit:utils/sliceChunks > graphemes > should return slice of chunks spanning \`range\` (7) 1`] = `
+[
+  "",
+]
+`;
+
+exports[`unit:utils/sliceChunks > mixed > should return slice of chunks spanning \`range\` (0) 1`] = `
+[
+  128077,
+]
+`;
+
+exports[`unit:utils/sliceChunks > mixed > should return slice of chunks spanning \`range\` (1) 1`] = `
+[
+  "a",
+]
+`;
+
+exports[`unit:utils/sliceChunks > mixed > should return slice of chunks spanning \`range\` (2) 1`] = `
+[
+  "b",
+  -4,
+  "c",
+]
+`;
+
+exports[`unit:utils/sliceChunks > strings > should return slice of chunks spanning \`range\` (0) 1`] = `
+[
+  "",
+]
+`;
+
+exports[`unit:utils/sliceChunks > strings > should return slice of chunks spanning \`range\` (1) 1`] = `
+[
+  "",
+]
+`;
+
+exports[`unit:utils/sliceChunks > strings > should return slice of chunks spanning \`range\` (2) 1`] = `
+[
+  "😀",
 ]
 `;

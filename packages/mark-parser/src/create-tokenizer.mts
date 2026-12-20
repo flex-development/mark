@@ -980,10 +980,13 @@ function createTokenizer(
    *  Whether `token` is empty
    */
   function isEmptyToken(this: void, token: Token): boolean {
+    const { end, start } = token
+
+    // normalize uninitialized chunk-relative indices when comparing positions.
     return (
-      token.start._index === token.end._index &&
-      token.start._bufferIndex === token.end._bufferIndex &&
-      token.start._graphIndex === token.end._graphIndex
+      start._index === end._index &&
+      Math.max(0, start._bufferIndex) === Math.max(0, end._bufferIndex) &&
+      Math.max(0, start._graphIndex) === Math.max(0, end._graphIndex)
     )
   }
 
@@ -1127,7 +1130,14 @@ function createTokenizer(
     range: Position,
     options?: SerializeOptions | boolean | null | undefined
   ): string {
-    return context.serializeChunks(context.sliceStream(range), options)
+    if (typeof options === 'boolean' || !options) {
+      options = { expandTabs: options }
+    }
+
+    return context.serializeChunks(context.sliceStream(range), {
+      ...options,
+      break: options.break ?? context.break
+    })
   }
 
   /**

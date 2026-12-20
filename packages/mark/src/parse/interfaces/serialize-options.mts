@@ -3,19 +3,31 @@
  * @module mark/parse/interfaces/SerializeOptions
  */
 
+import type { CodeCheck } from '@flex-development/mark/parse'
+
 /**
  * Options for serializing chunks.
  */
 interface SerializeOptions {
   /**
+   * Check if a character code represents a stream break.
+   *
+   * @see {@linkcode CodeCheck}
+   *
+   * @default
+   *  import('@flex-development/mark-util-character').streamBreak
+   */
+  break?: CodeCheck | null | undefined
+
+  /**
    * How to serialize stream break codes.
    *
    * - `false`: serialize to an empty string
    * - `true`: serialize to a space (` `)
-   * - `null`: error on serialization attempt
    * - `string`: serialize to the specified string
+   * - `null`: fall back to normal chunk serialization
    *
-   * @default null
+   * @default false
    */
   breaks?: boolean | string | null | undefined
 

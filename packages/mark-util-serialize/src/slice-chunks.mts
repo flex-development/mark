@@ -17,9 +17,28 @@ export default sliceChunks
 /**
  * Get the chunks spanning a token (or location).
  *
+ * The start of the range is inclusive, and the end is exclusive.\
+ * Both places must refer to the supplied chunk stream.
+ *
  * Numeric chunks are addressed by `_index` only.\
  * String chunks are addressed by `_index` and `_bufferIndex`.\
  * Grapheme chunks are addressed by `_index` and `_graphIndex`.
+ *
+ * The `_index` field of each place addresses a chunk.\
+ * Within a string chunk, `_bufferIndex` is a UTF-16 code unit index.\
+ * Within a grapheme chunk, `_graphIndex` is a code point index.\
+ * At the start of a grapheme or string chunk, both internal indices may be `-1`
+ * before the applicable index is initialized.\
+ * An uninitialized chunk-relative index and an index of `0` address the same
+ * location at that boundary.
+ *
+ * A string chunk is sliced when the range starts or ends within it.\
+ * A sliced grapheme containing only one code point is returned as a numeric
+ * chunk rather than a grapheme chunk.
+ *
+ * An empty array is returned when `chunks` is empty.\
+ * An array containing an empty string is returned when `range` is empty,
+ * but `chunks` is not.
  *
  * @this {void}
  *
@@ -52,20 +71,38 @@ function sliceChunks(this: void, chunks: Chunk[], range: Position): Chunk[] {
   if (!chunks.length) {
     // no chunks, no view.
   } else if (startIndex === endIndex) { // within the same chunk.
+    // at the start of a chunk, an uninitialized chunk-relative index and an
+    // index of zero represent the same location.
     if (
-      startBufferIndex === endBufferIndex &&
-      startGraphIndex === endGraphIndex
+      Math.max(0, startBufferIndex) === Math.max(0, endBufferIndex) &&
+      Math.max(0, startGraphIndex) === Math.max(0, endGraphIndex)
     ) {
       view = [chars.empty]
-    } else if (startGraphIndex > -1) { // slice grapheme chunk.
+    } else if (startGraphIndex > -1 || endGraphIndex > -1) {
+      // slice grapheme chunk.
       ok(endGraphIndex > -1, 'expected non-negative end graph index')
       ok(Array.isArray(chunks[startIndex]), 'expected grapheme chunk')
-      view = sliceGrapheme(chunks[startIndex], startGraphIndex, endGraphIndex)
+
+      /**
+       * The starting code point index in the grapheme chunk.
+       *
+       * @const {number} start
+       */
+      const start: number = Math.max(0, startGraphIndex)
+
+      view = sliceGrapheme(chunks[startIndex], start, endGraphIndex)
     } else { // slice string chunk.
       ok(endBufferIndex > -1, 'expected non-negative end buffer index')
-      ok(startBufferIndex > -1, 'expected non-negative start buffer index')
       ok(typeof chunks[startIndex] === 'string', 'expected string chunk')
-      view = [chunks[startIndex].slice(startBufferIndex, endBufferIndex)]
+
+      /**
+       * The starting UTF-16 code unit index in the string chunk.
+       *
+       * @const {number} start
+       */
+      const start: number = Math.max(0, startBufferIndex)
+
+      view = [chunks[startIndex].slice(start, endBufferIndex)]
     }
   } else { // spanning multiple chunks.
     view = chunks.slice(startIndex, endIndex)
