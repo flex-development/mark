@@ -8,9 +8,14 @@ import type { List, Numeric } from '@flex-development/mark/core'
 
 /**
  * Like {@linkcode Array.splice}, but smarter.
+ * Large insertions are split into batches to avoid exceeding the engine's
+ * function argument limit.
  *
  * Remove items from `list` and, if necessary, insert new `items` in their
- * place, returning the deleted elements.
+ * place, returning the removed items.
+ *
+ * Numeric strings are converted to numbers.\
+ * Indices and removal counts follow native splice semantics.
  *
  * > 👉 **Note**: {@linkcode Array.splice} takes all items to be inserted as
  * > individual arguments.\
@@ -32,7 +37,7 @@ import type { List, Numeric } from '@flex-development/mark/core'
  * @param {Numeric | number} remove
  *  The number of items to remove
  * @param {List<T> | null | undefined} [items]
- *  The items to inject into `list`
+ *  The items to insert into `list`
  * @return {T[]}
  *  The list of removed items
  */

@@ -5,11 +5,11 @@
 [![npm downloads](https://img.shields.io/npm/dm/@flex-development/mark-util-chunked.svg)](https://www.npmcharts.com/compare/@flex-development/mark-util-chunked?interval=30)
 [![minified bundle size](https://badgen.net/bundlephobia/min/@flex-development/mark-util-chunked?cache)](https://bundlephobia.com/package/@flex-development/mark-util-chunked)
 [![install size](https://packagephobia.now.sh/badge?p=@flex-development/mark-util-chunked)](https://packagephobia.now.sh/result?p=@flex-development/mark-util-chunked)
-[![tree shaking suppport](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-chunked)](https://bundlephobia.com/package/@flex-development/mark-util-chunked)
+[![tree shaking support](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-chunked)](https://bundlephobia.com/package/@flex-development/mark-util-chunked)
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
-[`mark`][mark] utility to splice and push into giant arrays.
+[`mark`][mark] utility to splice and push into giant arrays
 
 ## Contents
 
@@ -32,7 +32,10 @@ This package exposes algorithms for splicing and pushing into giant arrays.
 
 ## When should I use this?
 
-This package is useful when creating your own your own [mark][] extensions and utilities.
+This package is useful when working with potentially large arrays, such as event and chunk streams in [mark][].
+
+Use these utilities when inserting or removing many items at once.\
+Large insertions are split into batches to avoid exceeding engine argument limits.
 
 ## Install
 
@@ -69,22 +72,33 @@ In browsers with [`esm.sh`][esmsh]:
 
 ```ts
 import { push, splice } from '@flex-development/mark-util-chunked'
-import { ev } from '@flex-development/mark-util-symbol'
-import type { Token } from '@flex-development/mark'
 
-// ...
+const items = [1, 2]
+let list: number[] = []
 
-const token: Token = events[open][1]
+list = push(list, items)
+console.log(list === items) // true
 
-// ...
+const removed = splice(list, 1, 1, new Set([3, 4]))
 
-next = push(next, [[ev.enter, token, context], [ev.exit, token, context]])
+console.log(list) // [1, 3, 4]
+console.log(removed) // [2]
+```
 
-// ...
+```ts
+import { splice } from '@flex-development/mark-util-chunked'
 
-splice(events, open - 1, index - open + 3, next)
+const items = Array.from({ length: 250_000 }, (_, index) => index)
+const list = []
 
-// ...
+splice(list, 0, 0, items)
+
+console.log(list.length) // 250000
+
+const removed = splice(list, 0, list.length)
+
+console.log(removed.length) // 250000
+console.log(list.length) // 0
 ```
 
 ## API
@@ -96,8 +110,10 @@ There is no default export.
 
 Append items to the end of `list`.
 
-Items are added in batches to prevent V8 from hanging.\
-When `list` is empty, `items` is returned to prevent a potentially expensive operation.
+Items are appended in batches when necessary to avoid exceeding engine argument limits,
+i.e. to prevent V8 from hanging.\
+When `list` is empty, `items` is returned to prevent a potentially expensive operation.\
+Otherwise, `list` is mutated and returned.
 
 #### Type Parameters
 
@@ -109,7 +125,7 @@ When `list` is empty, `items` is returned to prevent a potentially expensive ope
 - `list` (`T[]`)
   — the list to operate on
 - `items` (`T[]`)
-  — the items to inject into `list`
+  — the items to append to `list`
 
 #### Returns
 
@@ -117,12 +133,16 @@ When `list` is empty, `items` is returned to prevent a potentially expensive ope
 
 ### `splice<T>(list, start, remove[, items])`
 
-Like [`Array#splice`][array-splice], but smarter.
+Like [`Array#splice`][array-splice], but smarter.\
+Large insertions are split into batches to avoid exceeding the engine's function argument limit.
 
-Remove items from `list` and, if necessary, insert new `items` in their place, returning the deleted elements.
+Remove items from `list` and, if necessary, insert new `items` in their place, returning the removed items.
 
-> 👉 **Note**: `Array#splice` takes all items to be inserted as individual arguments which causes a stack overflow in V8
-> when trying to insert a large number of items (i.e. 100k).
+Numeric strings are converted to numbers.\
+Indices and removal counts follow native splice semantics.
+
+> 👉 **Note**: `Array#splice` takes all items to be inserted as individual arguments.\
+> This causes a stack overflow in V8 when trying to insert a large number of items (i.e. 100k).
 
 #### Type Parameters
 
@@ -138,7 +158,7 @@ Remove items from `list` and, if necessary, insert new `items` in their place, r
 - `remove` ([`Numeric`][numeric] | `number`)
   — the number of items to remove
 - `items` ([`List<T>`][list] | `null` | `undefined`, optional)
-  — the items to inject into `list`
+  — the items to insert into `list`
 
 #### Returns
 

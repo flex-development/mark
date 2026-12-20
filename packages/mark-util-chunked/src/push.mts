@@ -8,9 +8,11 @@ import splice from './splice.mts'
 /**
  * Append items to the end of `list`.
  *
- * Items are added in batches to prevent V8 from hanging.\
+ * Items are appended in batches when necessary to avoid exceeding engine
+ * argument limits, i.e. to prevent V8 from hanging.\
  * When `list` is empty, `items` is returned to prevent a potentially
- * expensive operation.
+ * expensive operation.\
+ * Otherwise, `list` is mutated and returned.
  *
  * @template {any} T
  *  The list item type
@@ -20,7 +22,7 @@ import splice from './splice.mts'
  * @param {T[]} list
  *  The list to operate on
  * @param {T[]} items
- *  The items to inject into `list`
+ *  The items to append to `list`
  * @return {T[]}
  *  `items` when `list` is empty, `list` with appended items otherwise
  */

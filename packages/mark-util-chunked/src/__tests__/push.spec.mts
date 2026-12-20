@@ -23,7 +23,7 @@ describe('unit:push', () => {
     expect(list).to.be.empty
   })
 
-  it('should return `list` with new items inserted at the end', () => {
+  it('should return `list` with new items appended', () => {
     // Arrange
     const items: unknown[] = [chars.digit2]
     const list: unknown[] = [chars.digit0, chars.digit1]
