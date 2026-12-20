@@ -3,6 +3,7 @@
  * @module mark-util-character/lib/htab
  */
 
+import type { HorizontalTab } from '@flex-development/mark-util-character'
 import { codes } from '@flex-development/mark-util-symbol'
 
 /**
