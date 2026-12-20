@@ -37,9 +37,9 @@ function resolveAll(
   /**
    * The list of called resolvers.
    *
-   * @const {Resolver[]} called
+   * @const {WeakSet<Resolver>} called
    */
-  const called: Resolver[] = []
+  const called: WeakSet<Resolver> = new WeakSet<Resolver>()
 
   /**
    * The index of the current construct.
@@ -56,9 +56,9 @@ function resolveAll(
      */
     const resolver: Resolver | null | undefined = constructs[i]!.resolveAll
 
-    if (resolver && !called.includes(resolver)) {
+    if (resolver && !called.has(resolver)) {
       events = resolver(events, context)
-      called.push(resolver)
+      called.add(resolver)
     }
   }
 
