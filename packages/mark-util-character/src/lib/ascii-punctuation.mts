@@ -7,7 +7,7 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code represents ASCII punctuation.
+ * Check whether a character code is ASCII punctuation.
  *
  * An ***ASCII punctuation*** is a character in the following inclusive ranges:
  *

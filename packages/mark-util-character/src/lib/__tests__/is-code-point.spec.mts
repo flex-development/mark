@@ -17,8 +17,9 @@ describe('unit:lib/isCodePoint', () => {
 
   it.each<Parameters<typeof testSubject>>([
     [[]],
+    [3.13],
     [codes.eos]
-  ])('should return `false` if `value` is not a number (%j)', value => {
+  ])('should return `false` if `value` is not an integer (%j)', value => {
     expect(testSubject(value)).to.be.false
   })
 

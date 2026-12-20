@@ -8,7 +8,10 @@ import { codes } from '@flex-development/mark-util-symbol'
 import space from './space.mts'
 
 /**
- * Check if `code` represents whitespace.
+ * Check if `code` is whitespace.
+ *
+ * Matches {@linkcode space}, horizontal tabs (raw and normalized), vertical
+ * tabs, form feeds, and no-break spaces.
  *
  * @see {@linkcode Whitespace}
  *

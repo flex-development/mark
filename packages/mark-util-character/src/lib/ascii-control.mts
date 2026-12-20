@@ -15,6 +15,10 @@ import isCode from './is-code.mts'
  * inclusive range `U+0000` NULL (`NUL`) to `U+001F` (`US`),
  * or `U+007F` (`DEL`).
  *
+ * This check also accepts the normalized stream codes from
+ * {@linkcode codes.carriageReturn} through {@linkcode codes.virtualSpace},
+ * inclusive.
+ *
  * @see {@linkcode CodeCheck}
  *
  * @this {void}

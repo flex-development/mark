@@ -6,7 +6,7 @@
 import { codes } from '@flex-development/mark-util-symbol'
 
 /**
- * Check if `code` represents a vertical tab.
+ * Check if `code` is a vertical tab.
  *
  * @this {void}
  *

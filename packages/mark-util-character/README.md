@@ -5,11 +5,11 @@
 [![npm downloads](https://img.shields.io/npm/dm/@flex-development/mark-util-character.svg)](https://www.npmcharts.com/compare/@flex-development/mark-util-character?interval=30)
 [![minified bundle size](https://badgen.net/bundlephobia/min/@flex-development/mark-util-character?cache)](https://bundlephobia.com/package/@flex-development/mark-util-character)
 [![install size](https://packagephobia.now.sh/badge?p=@flex-development/mark-util-character)](https://packagephobia.now.sh/result?p=@flex-development/mark-util-character)
-[![tree shaking suppport](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-character)](https://bundlephobia.com/package/@flex-development/mark-util-character)
+[![tree shaking support](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-character)](https://bundlephobia.com/package/@flex-development/mark-util-character)
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
-[`mark`][mark] utility to handle character codes.
+[`mark`][mark] utility to handle character codes
 
 ## Contents
 
@@ -23,23 +23,38 @@
   - [`asciiAtext(code)`][api-ascii-atext]
   - [`asciiControl(code)`][api-ascii-control]
   - [`asciiDigit(code)`][api-ascii-digit]
-  - [`asciiHexDigit(code)`][api-hex-digit]
+  - [`asciiHexDigit(code)`][api-ascii-hex-digit]
+  - [`asciiLowerAlpha(code)`][api-ascii-lower-alpha]
   - [`asciiPunctuation(code)`][api-ascii-punctuation]
-  - [`checker(test)`][api-checker]
+  - [`asciiUpperAlpha(code)`][api-ascii-upper-alpha]
+  - [`bom(code)`][api-bom]
+  - [`bos(code)`][api-bos]
+  - [`byteOrderMark(code)`][api-byte-order-mark]
+  - [`checker(test[, serialize])`][api-checker]
+  - [`eol(code)`][api-eol]
   - [`eos(code)`][api-eos]
   - [`htab(code)`][api-htab]
   - [`idContinue(code)`][api-id-continue]
   - [`idStart(code)`][api-id-start]
   - [`isCode(value)`][api-is-code]
-  - [`lineEndingOrWhitespace(code)`][api-line-ending-or-whitespace]
+  - [`isCodePoint(value)`][api-is-code-point]
+  - [`isGrapheme(value)`][api-is-grapheme]
   - [`lineEnding(code)`][api-line-ending]
+  - [`lineEndingOrWhitespace(code)`][api-line-ending-or-whitespace]
   - [`space(code)`][api-space]
   - [`streamBreak(code)`][api-stream-break]
+  - [`unicodeLetter(code)`][api-unicode-letter]
+  - [`unicodeLineEnding(code)`][api-unicode-line-ending]
+  - [`unicodeMark(code)`][api-unicode-mark]
+  - [`unicodeNumber(code)`][api-unicode-number]
   - [`unicodePunctuation(code)`][api-unicode-punctuation]
+  - [`unicodeSeparator(code)`][api-unicode-separator]
+  - [`unicodeSymbol(code)`][api-unicode-symbol]
   - [`unicodeWhitespace(code)`][api-unicode-whitespace]
   - [`vtab(code)`][api-vtab]
   - [`whitespace(code)`][api-whitespace]
 - [Types](#types)
+  - [`HorizontalTab`][types-horizontal-tab]
   - [`LineEnding`][types-line-ending]
   - [`Serialize`][types-serialize]
   - [`Space`][types-space]
@@ -55,7 +70,9 @@ This package exposes algorithms for checking whether character codes match certa
 
 ## When should I use this?
 
-This package is useful when creating your own your own [mark][] extensions and utilities.
+This package is useful when creating your own [mark][] parsers, syntax extensions, and utilities.\
+Use the provided checks to classify ASCII and Unicode characters, recognize special stream codes, or create your own
+regular expression-based checks.
 
 ## Install
 
@@ -91,12 +108,29 @@ In browsers with [`esm.sh`][esmsh]:
 ## Use
 
 ```js
-import { chars, codes, constants, ev } from '@flex-development/mark-util-character'
+import {
+  asciiAlpha,
+  checker,
+  eos,
+  isCodePoint,
+  lineEnding,
+  unicodeLetter,
+  unicodeLineEnding
+} from '@flex-development/mark-util-character'
 
-console.log(chars.at) // '@'
-console.log(codes.at) // 64
-console.log(constants.tabSize) // 2
-console.log(ev.enter) // 'enter'
+console.log(asciiAlpha(0x41)) // true
+console.log(unicodeLetter(0x03b1)) // true
+console.log(isCodePoint(65.5)) // false
+console.log(eos(null)) // true
+
+// normalized lf (codes.lineFeed)
+console.log(lineEnding(-4)) // true
+console.log(unicodeLineEnding(-4)) // false
+
+const vowel = checker(/[aeiou]/i)
+
+console.log(vowel(0x45)) // true
+console.log(vowel(0x5a)) // false
 ```
 
 ## API
@@ -108,30 +142,47 @@ This package exports the following identifiers:
 - [`asciiAtext`][api-ascii-atext]
 - [`asciiControl`][api-ascii-control]
 - [`asciiDigit`][api-ascii-digit]
-- [`asciiHexDigit`][api-hex-digit]
+- [`asciiHexDigit`][api-ascii-hex-digit]
+- [`asciiLowerAlpha`][api-ascii-lower-alpha]
 - [`asciiPunctuation`][api-ascii-punctuation]
+- [`asciiUpperAlpha`][api-ascii-upper-alpha]
+- [`bom`][api-bom]
+- [`bos`][api-bos]
+- [`byteOrderMark`][api-byte-order-mark]
 - [`checker`][api-checker]
+- [`eol`][api-eol]
 - [`eos`][api-eos]
 - [`htab`][api-htab]
 - [`idContinue`][api-id-continue]
 - [`idStart`][api-id-start]
+- [`isCodePoint`][api-is-code-point]
 - [`isCode`][api-is-code]
+- [`isGrapheme`][api-is-grapheme]
 - [`lineEndingOrWhitespace`][api-line-ending-or-whitespace]
 - [`lineEnding`][api-line-ending]
 - [`space`][api-space]
 - [`streamBreak`][api-stream-break]
+- [`unicodeLetter`][api-unicode-letter]
+- [`unicodeLineEnding`][api-unicode-line-ending]
+- [`unicodeMark`][api-unicode-mark]
+- [`unicodeNumber`][api-unicode-number]
 - [`unicodePunctuation`][api-unicode-punctuation]
+- [`unicodeSeparator`][api-unicode-separator]
+- [`unicodeSymbol`][api-unicode-symbol]
 - [`unicodeWhitespace`][api-unicode-whitespace]
 - [`vtab`][api-vtab]
 - [`whitespace`][api-whitespace]
 
 There is no default export.
 
-**TODO**: update api documentation
+Checks accept `unknown` so values can be classified without first narrowing them to [`Code`][code].\
+The Unicode checks and default regex-based checks operate on Unicode code points.\
+Checks such as [`lineEnding`][api-line-ending] and [`whitespace`][api-whitespace] also recognize selected normalized
+stream codes.
 
 ### `asciiAlpha(code)`
 
-Check whether a character code represents an ASCII alpha (`a` through `z`, case insensitive).
+Check whether a character code is an ASCII alpha.
 
 An ***ASCII alpha*** is an ASCII upper alpha or ASCII lower alpha.\
 An ***ASCII upper alpha*** is a character in the inclusive range `U+0041` (`A`) to `U+005A` (`Z`).\
@@ -139,7 +190,7 @@ An ***ASCII lower alpha*** is a character in the inclusive range `U+0061` (`a`) 
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -148,14 +199,14 @@ An ***ASCII lower alpha*** is a character in the inclusive range `U+0061` (`a`) 
 
 ### `asciiAlphanumeric(code)`
 
-Check whether a character code represents an ASCII alphanumeric (`a` through `z`, case insensitive, or `0` through `9`).
+Check whether a character code is an ASCII alphanumeric (`a` through `z`, case insensitive, or `0` through `9`).
 
 An ***ASCII alphanumeric*** is an ASCII digit (see [`asciiDigit`][api-ascii-digit])
 or ASCII alpha (see [`asciiAlpha`][api-ascii-alpha]).
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -164,26 +215,27 @@ or ASCII alpha (see [`asciiAlpha`][api-ascii-alpha]).
 
 ### `asciiAtext(code)`
 
-Check whether a character code represents an ASCII atext.
+Check whether a character code is ASCII atext.
 
-atext is an ASCII alphanumeric (see [`asciiAlphanumeric`][api-ascii-alphanumeric]),
+***atext*** is an ASCII alphanumeric (see [`asciiAlphanumeric`][api-ascii-alphanumeric]),
 or a character in the following inclusive ranges:
 
+- `U+0021` EXCLAMATION MARK (`!`)
 - `U+0023` NUMBER SIGN (`#`) to `U+0027` APOSTROPHE (`'`)
 - `U+002A` ASTERISK (`*`)
 - `U+002B` PLUS SIGN (`+`)
-- `U+002D` DASH (`-`)
+- `U+002D` HYPHEN MINUS (`-`)
 - `U+002F` SLASH (`/`)
-- `U+003D` EQUALS TO (`=`)
+- `U+003D` EQUALS (`=`)
 - `U+003F` QUESTION MARK (`?`)
 - `U+005E` CARET (`^`) to `U+0060` GRAVE ACCENT (`` ` ``)
-- `U+007B` LEFT CURLY BRACE (`{`) to `U+007E` TILDE (`~`)
+- `U+007B` LEFT CURLY BRACKET (`{`) to `U+007E` TILDE (`~`)
 
 See <https://tools.ietf.org/html/rfc5322> for more info.
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -197,9 +249,11 @@ Check whether a character code is an ASCII control character.
 An ***ASCII control*** is a character in the inclusive range `U+0000` NULL (`NUL`) to `U+001F` (`US`),
 or `U+007F` (`DEL`).
 
+This check also accepts the normalized stream codes from `codes.carriageReturn` through `codes.virtualSpace`, inclusive.
+
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -208,13 +262,13 @@ or `U+007F` (`DEL`).
 
 ### `asciiDigit(code)`
 
-Check whether a character code represents an ASCII digit (`0` through `9`).
+Check whether a character code is an ASCII digit (`0` through `9`).
 
 An ***ASCII digit*** is a character in the inclusive range `U+0030` (`0`) to `U+0039` (`9`).
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -223,7 +277,7 @@ An ***ASCII digit*** is a character in the inclusive range `U+0030` (`0`) to `U+
 
 ### `asciiHexDigit(code)`
 
-Check whether a character code represents an ASCII hex digit  (`a` through `f`, case insensitive, or `0` through `9`).
+Check whether a character code is an ASCII hex digit (`a` through `f`, case insensitive, or `0` through `9`).
 
 An ***ASCII hex digit*** is an ASCII digit (see [`asciiDigit`][api-ascii-digit]),
 ASCII upper hex digit, or an ASCII lower hex digit.\
@@ -232,7 +286,22 @@ An ***ASCII lower hex digit*** is a character in the inclusive range `U+0061` (`
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`boolean`) Whether the character code matches
+
+### `asciiLowerAlpha(code)`
+
+Check whether a character code is an ASCII lower alpha.
+
+An ***ASCII lower alpha*** is a character in the inclusive range `U+0061` (`a`) to `U+007A` (`z`).
+
+#### Parameters
+
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -241,29 +310,90 @@ An ***ASCII lower hex digit*** is a character in the inclusive range `U+0061` (`
 
 ### `asciiPunctuation(code)`
 
-Check whether a character code represents ASCII punctuation.
+Check whether a character code is ASCII punctuation.
 
 An ***ASCII punctuation*** is a character in the following inclusive ranges:
 
 - `U+0021` EXCLAMATION MARK (`!`) to `U+002F` SLASH (`/`)
 - `U+003A` COLON (`:`) to `U+0040` AT SIGN (`@`)
 - `U+005B` LEFT SQUARE BRACKET (`[`) to `U+0060` GRAVE ACCENT (`` ` ``)
-- `U+007B` LEFT CURLY BRACE (`{`) to `U+007E` TILDE (`~`)
+- `U+007B` LEFT CURLY BRACKET (`{`) to `U+007E` TILDE (`~`)
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
 
 (`boolean`) Whether the character code matches
 
+### `asciiUpperAlpha(code)`
+
+Check whether a character code is an ASCII upper alpha.
+
+An ***ASCII upper alpha*** is a character
+in the inclusive range `U+0041` (`A`) to `U+005A` (`Z`).
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`boolean`) Whether the character code matches
+
+### `bom(code)`
+
+Check if `code` is the byte order mark (BOM) code.
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`code is typeof codes.bom`) Whether `code` is [`codes.bom`][codes]
+
+### `bos(code)`
+
+Check if `code` is the beginning-of-stream code.
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`code is typeof codes.bos`) Whether `code` is [`codes.bos`][codes]
+
+### `byteOrderMark(code)`
+
+Alias for [`bom`][api-bom].
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`code is typeof codes.bom`) Whether `code` is [`codes.bom`][codes]
+
 ### `checker(test[, serialize])`
 
-Create a code check, i.e. guard, from a regular expression.
+Create a code check from a regular expression.
 
-After serializing a character code, the guard will check if the character matches the bound regex.
+By default, the check converts a Unicode code point to a string before testing it.\
+Other values return `false`.
+
+A custom serializer can be supplied to handle special stream codes
+and other values accepted by [`isCode`][api-is-code].
+
+The regular expression's `lastIndex` is reset before each test.
 
 #### Parameters
 
@@ -276,6 +406,19 @@ After serializing a character code, the guard will check if the character matche
 
 ([`CodeCheck`][code-check]) The code check
 
+### `eol(code)`
+
+Alias for [`lineEnding`][api-line-ending].
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+([`code is LineEnding`][types-line-ending]) Whether `code` is a line ending code
+
 ### `eos(code)`
 
 Check if `code` is the end-of-stream code.
@@ -287,11 +430,11 @@ Check if `code` is the end-of-stream code.
 
 #### Returns
 
-(`code is typeof codes.eos`) `true` if `code` is [`codes.eos`][codes], `false` otherwise
+(`code is typeof codes.eos`) Whether `code` is [`codes.eos`][codes]
 
 ### `htab(code)`
 
-Check if `code` represents a horizontal tab.
+Check if `code` is a horizontal tab.
 
 #### Parameters
 
@@ -300,16 +443,17 @@ Check if `code` represents a horizontal tab.
 
 #### Returns
 
-(`code is typeof codes.ht | typeof codes.vht`)
-`true` if `code` is [`codes.horizontalTab`][codes] (aka `codes.vht`) or [`codes.ht`][codes], `false` otherwise
+([`code is HorizontalTab`][types-horizontal-tab]) Whether `code` is a horizontal tab code
 
 ### `idContinue(code)`
 
 Check whether a character code can continue an identifier.
 
+Matches `$` and characters with the Unicode `ID_Continue` property.
+
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -320,9 +464,11 @@ Check whether a character code can continue an identifier.
 
 Check whether a character code can start an identifier.
 
+Matches `$`, `_`, and characters with the Unicode `ID_Start` property.
+
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -333,6 +479,9 @@ Check whether a character code can start an identifier.
 
 Check if `value` looks like a character code.
 
+> 👉 **Note**: Does **not** check the validity of code points.\
+> To check for valid code points, use [`isCodePoint`][api-is-code-point].
+
 #### Parameters
 
 - `value` (`unknown`)
@@ -340,11 +489,61 @@ Check if `value` looks like a character code.
 
 #### Returns
 
-([`value is Code`][code]) `true` if `value` is a number or `null`, `false` otherwise
+([`value is Code`][code]) Whether `value` is a number or `null`
+
+### `isCodePoint(value)`
+
+Check if `value` is a valid Unicode code point.
+
+Code points are integers in the inclusive range `U+0000` to `U+10FFFF`.
+
+> 👉 **Note**: Includes surrogate code points and excludes special stream codes.\
+> It does not check whether a Unicode character is assigned.
+
+#### Parameters
+
+- `value` (`unknown`)
+  — the thing to check
+
+#### Returns
+
+([`value is CodePoint`][code-point]) Whether `value` is a valid code point
+
+### `isGrapheme(value)`
+
+Check if `value` looks like a grapheme.
+
+> 👉 **Note**: Does **not** check if the grapheme is readonly, and only validates the representation of a grapheme,
+> **not** whether the code points form a single grapheme cluster.
+
+#### Parameters
+
+- `value` (`unknown`)
+  — the thing to check
+
+#### Returns
+
+([`value is Grapheme`][grapheme]) Whether `value` is a grapheme representation
+
+### `lineEnding(code)`
+
+Check if `code` is a line ending.
+
+Matches the raw carriage return and line feed code points,
+as well as their normalized forms and the normalized CRLF sequence.
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+([`code is LineEnding`][types-line-ending]) Whether `code` is a line ending code
 
 ### `lineEndingOrWhitespace(code)`
 
-Check if `code` represents a line ending or whitespace.
+Check if `code` is a line ending or whitespace.
 
 #### Parameters
 
@@ -354,25 +553,14 @@ Check if `code` represents a line ending or whitespace.
 #### Returns
 
 (`code is LineEnding | Whitespace`)
-`true` if `code` is [line ending][types-line-ending] or [whitespace][types-whitespace] code, `false` otherwise
-
-### `lineEnding(code)`
-
-Check if `code` represents a line ending.
-
-#### Parameters
-
-- `code` (`unknown`)
-  — the character code to check
-
-#### Returns
-
-([`code is LineEnding`][types-line-ending]) `true` if `code` is line ending code, `false` otherwise
+Whether `code` is a [line ending][types-line-ending] or [whitespace][types-whitespace] code
 
 ### `space(code)`
 
 Check if `code` represents space.
 
+Matches the ASCII space code point and the virtual space code.
+
 #### Parameters
 
 - `code` (`unknown`)
@@ -380,7 +568,7 @@ Check if `code` represents space.
 
 #### Returns
 
-([`code is Space`][types-space]) `true` if `code` is space code, `false` otherwise
+([`code is Space`][types-space]) Whether `code` is a space code
 
 ### `streamBreak(code)`
 
@@ -395,13 +583,98 @@ The stream break code can be written between chunks to signal separation, or a "
 
 #### Returns
 
-(`code is typeof codes.break`) `true` if `code` is [`codes.break`][codes], `false` otherwise
+(`code is typeof codes.break`) Whether `code` is the stream break code
+
+### `unicodeLetter(code)`
+
+Check whether a character code is a Unicode letter.
+
+A ***Unicode letter*** is a character in one of the following categories:
+
+- `Ll` (Letter, Lowercase)
+- `Lm` (Letter, Modifier)
+- `Lo` (Letter, Other)
+- `Lt` (Letter, Titlecase)
+- `Lu` (Letter, Uppercase)
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`boolean`) Whether the character code matches
+
+### `unicodeLineEnding(code)`
+
+Check whether a character code is a Unicode line ending.
+
+A ***Unicode line ending*** is one of the following characters:
+
+- `U+000A` LINE FEED (`LF`)
+- `U+000B` LINE TABULATION (`VT`)
+- `U+000C` FORM FEED (`FF`)
+- `U+000D` CARRIAGE RETURN (`CR`)
+- `U+0085` NEXT LINE (`NEL`)
+- `U+2028` LINE SEPARATOR
+- `U+2029` PARAGRAPH SEPARATOR
+
+> 👉 **Note**: This check operates on raw Unicode code points, **not** normalized stream codes.
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`boolean`) Whether the character code matches
+
+### `unicodeMark(code)`
+
+Check whether a character code is a Unicode mark.
+
+A ***Unicode mark*** is a character in one of the following categories:
+
+- `Mc` (Mark, Spacing Combining)
+- `Me` (Mark, Enclosing)
+- `Mn` (Mark, Nonspacing)
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`boolean`) Whether the character code matches
+
+### `unicodeNumber(code)`
+
+Check whether a character code is a Unicode number.
+
+A ***Unicode number*** is a character in one of the following categories:
+
+- `Nd` (Number, Decimal)
+- `Nl` (Number, Letter)
+- `No` (Number, Other)
+
+#### Parameters
+
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`boolean`) Whether the character code matches
 
 ### `unicodePunctuation(code)`
 
-Check whether a character code represents Unicode punctuation.
+Check whether a character code is Unicode punctuation.
 
-A ***Unicode punctuation*** is a character in the following Unicode categories:
+A ***Unicode punctuation*** mark is a character in one of the following
+categories:
 
 - `Pc` (Punctuation, Connector)
 - `Pd` (Punctuation, Dash)
@@ -411,21 +684,48 @@ A ***Unicode punctuation*** is a character in the following Unicode categories:
 - `Po` (Punctuation, Other)
 - `Ps` (Punctuation, Open)
 
-or an ASCII punctuation (see [`asciiPunctuation`][api-ascii-punctuation]).
+#### Parameters
 
-See also:
+- `code` (`unknown`)
+  — the character code to check
 
-- <https://www.compart.com/en/unicode/category/Pc>
-- <https://www.compart.com/en/unicode/category/Pd>
-- <https://www.compart.com/en/unicode/category/Pe>
-- <https://www.compart.com/en/unicode/category/Pf>
-- <https://www.compart.com/en/unicode/category/Pi>
-- <https://www.compart.com/en/unicode/category/Po>
-- <https://www.compart.com/en/unicode/category/Ps>
+#### Returns
+
+(`boolean`) Whether the character code matches
+
+### `unicodeSeparator(code)`
+
+Check whether a character code is a Unicode separator.
+
+A ***Unicode separator*** is a character in one of the following categories:
+
+- `Zl` (Separator, Line)
+- `Zp` (Separator, Paragraph)
+- `Zs` (Separator, Space)
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
+  — the character code to check
+
+#### Returns
+
+(`boolean`) Whether the character code matches
+
+### `unicodeSymbol(code)`
+
+Check whether a character code is a Unicode symbol.
+
+A ***Unicode symbol*** is a character in one of the following categories:
+
+- `Sc` (Symbol, Currency)
+- `Sk` (Symbol, Modifier)
+- `Sm` (Symbol, Math)
+- `So` (Symbol, Other)
+
+#### Parameters
+
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -434,22 +734,15 @@ See also:
 
 ### `unicodeWhitespace(code)`
 
-Check whether a character code represents Unicode whitespace.
+Check whether a character code is Unicode whitespace.
 
-A ***Unicode whitespace*** is a character in the Unicode `Zs` (Separator, Space) category or one of the following:
+Matches characters with the Unicode `White_Space` property.
 
-- `U+0009` CHARACTER TABULATION (`HT`)
-- `U+000A` LINE FEED (`LF`),
-- `U+000C` FORM FEED (`FF`)
-- `U+000D` CARRIAGE RETURN (`CR`)
-
-See also:
-
-- <https://www.compart.com/en/unicode/category/Zs>
+> 👉 **Note**: This check operates on raw Unicode code points, **not** normalized stream codes.
 
 #### Parameters
 
-- `code` ([`Code`][code])
+- `code` (`unknown`)
   — the character code to check
 
 #### Returns
@@ -458,7 +751,7 @@ See also:
 
 ### `vtab(code)`
 
-Check if `code` represents a vertical tab.
+Check if `code` is a vertical tab.
 
 #### Parameters
 
@@ -467,11 +760,13 @@ Check if `code` represents a vertical tab.
 
 #### Returns
 
-(`boolean`) `true` if `code` is [`codes.vt`][codes], `false` otherwise
+(`code is typeof codes.vt`) Whether `code` is [`codes.vt`][codes]
 
 ### `whitespace(code)`
 
-Check if `code` represents whitespace.
+Check if `code` is whitespace.
+
+Matches [`space`][api-space], horizontal tabs (raw and normalized), vertical tabs, form feeds, and no-break spaces.
 
 #### Parameters
 
@@ -480,11 +775,19 @@ Check if `code` represents whitespace.
 
 #### Returns
 
-([`code is Whitespace`][types-whitespace]) `true` if `code` is whitespace code, `false` otherwise
+([`code is Whitespace`][types-whitespace]) Whether `code` is a whitespace code
 
 ## Types
 
 This package is fully typed with [TypeScript][].
+
+### `HorizontalTab`
+
+Union of [codes][] representing a horizontal tab.
+
+```ts
+type HorizontalTab = typeof codes.horizontalTab | typeof codes.ht
+```
 
 ### `LineEnding`
 
@@ -495,13 +798,8 @@ type LineEnding =
   | typeof codes.carriageReturn
   | typeof codes.carriageReturnLineFeed
   | typeof codes.cr
-  | typeof codes.crlf
   | typeof codes.lf
   | typeof codes.lineFeed
-  | typeof codes.ls
-  | typeof codes.ps
-  | typeof codes.vcr
-  | typeof codes.vlf
 ```
 
 ### `Serialize`
@@ -515,14 +813,14 @@ Serialize a character code.
 
 #### Returns
 
-(`string`) The character produced from `code`
+(`string`) The serialized character code
 
 ### `Space`
 
 Union of [codes][] representing space.
 
 ```ts
-type Space = typeof codes.space | typeof codes.virtualSpace | typeof codes.vs
+type Space = typeof codes.space | typeof codes.virtualSpace
 ```
 
 ### `Whitespace`
@@ -534,7 +832,9 @@ type Whitespace =
   | Space
   | typeof codes.horizontalTab
   | typeof codes.ht
-  | typeof codes.vht
+  | typeof codes.vt
+  | typeof codes.ff
+  | typeof codes.nbsp
 ```
 
 ## Project
@@ -565,13 +865,25 @@ Support long-term stability by sponsoring Flex Development.
 
 [api-ascii-digit]: #asciidigitcode
 
+[api-ascii-hex-digit]: #asciihexdigitcode
+
+[api-ascii-lower-alpha]: #asciiloweralphacode
+
 [api-ascii-punctuation]: #asciipunctuationcode
+
+[api-ascii-upper-alpha]: #asciiupperalphacode
+
+[api-bom]: #bomcode
+
+[api-bos]: #boscode
+
+[api-byte-order-mark]: #byteordermarkcode
 
 [api-checker]: #checkertest-serialize
 
-[api-eos]: #eoscode
+[api-eol]: #eolcode
 
-[api-hex-digit]: #asciihexdigitcode
+[api-eos]: #eoscode
 
 [api-htab]: #htabcode
 
@@ -581,15 +893,31 @@ Support long-term stability by sponsoring Flex Development.
 
 [api-is-code]: #iscodevalue
 
-[api-line-ending-or-whitespace]: #lineendingorwhitespacecode
+[api-is-code-point]: #iscodepointvalue
+
+[api-is-grapheme]: #isgraphemevalue
 
 [api-line-ending]: #lineendingcode
+
+[api-line-ending-or-whitespace]: #lineendingorwhitespacecode
 
 [api-space]: #spacecode
 
 [api-stream-break]: #streambreakcode
 
+[api-unicode-letter]: #unicodelettercode
+
+[api-unicode-line-ending]: #unicodelineendingcode
+
+[api-unicode-mark]: #unicodemarkcode
+
+[api-unicode-number]: #unicodenumbercode
+
 [api-unicode-punctuation]: #unicodepunctuationcode
+
+[api-unicode-separator]: #unicodeseparatorcode
+
+[api-unicode-symbol]: #unicodesymbolcode
 
 [api-unicode-whitespace]: #unicodewhitespacecode
 
@@ -603,6 +931,8 @@ Support long-term stability by sponsoring Flex Development.
 
 [code]: ../mark/src/parse/types/code.mts
 
+[code-point]: ../mark/src/parse/types/code-point.mts
+
 [codes]: ../mark-util-symbol/src/codes.mts
 
 [contributing]: ../../CONTRIBUTING.md
@@ -611,9 +941,13 @@ Support long-term stability by sponsoring Flex Development.
 
 [esmsh]: https://esm.sh
 
+[grapheme]: ../mark/src/parse/types/grapheme.mts
+
 [mark]: ../mark/README.md
 
 [semver]: https://semver.org
+
+[types-horizontal-tab]: #horizontaltab
 
 [types-line-ending]: #lineending
 

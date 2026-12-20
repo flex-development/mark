@@ -6,7 +6,7 @@
 import upper from '#fixtures/upper'
 import { codes } from '@flex-development/mark-util-symbol'
 import { describe, expect, it } from 'vitest'
-import testSubject from '../ascii-alpha-upper.mts'
+import testSubject from '../ascii-upper-alpha.mts'
 
 describe('unit:lib/asciiUpperAlpha', () => {
   it('should return `false` without ascii upper alpha', () => {

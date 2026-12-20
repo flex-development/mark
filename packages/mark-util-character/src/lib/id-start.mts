@@ -9,6 +9,8 @@ import checker from './checker.mts'
 /**
  * Check whether a character code can start an identifier.
  *
+ * Matches `$`, `_`, and characters with the Unicode `ID_Start` property.
+ *
  * @see {@linkcode CodeCheck}
  *
  * @this {void}

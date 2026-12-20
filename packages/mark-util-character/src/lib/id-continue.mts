@@ -9,6 +9,8 @@ import checker from './checker.mts'
 /**
  * Check whether a character code can continue an identifier.
  *
+ * Matches `$` and characters with the Unicode `ID_Continue` property.
+ *
  * @see {@linkcode CodeCheck}
  *
  * @this {void}

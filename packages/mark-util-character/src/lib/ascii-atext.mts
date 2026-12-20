@@ -7,7 +7,7 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code represents an ASCII atext.
+ * Check whether a character code is ASCII atext.
  *
  * ***atext*** is an ASCII alphanumeric (see {@linkcode asciiAlphanumeric}),
  * or a character in the following inclusive ranges:
@@ -34,6 +34,6 @@ import checker from './checker.mts'
  * @return {boolean}
  *  Whether the character code matches
  */
-const asciiAtext: CodeCheck = checker(/[!#-'*+\--9=?A-Z^-~]/)
+const asciiAtext: CodeCheck = checker(/[\d!#-'*+/=?A-Z^-~-]/)
 
 export default asciiAtext

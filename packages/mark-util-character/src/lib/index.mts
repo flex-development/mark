@@ -3,15 +3,15 @@
  * @module mark-util-character/lib
  */
 
-export { default as asciiLowerAlpha } from './ascii-alpha-lower.mts'
-export { default as asciiUpperAlpha } from './ascii-alpha-upper.mts'
 export { default as asciiAlpha } from './ascii-alpha.mts'
 export { default as asciiAlphanumeric } from './ascii-alphanumeric.mts'
 export { default as asciiAtext } from './ascii-atext.mts'
 export { default as asciiControl } from './ascii-control.mts'
 export { default as asciiDigit } from './ascii-digit.mts'
 export { default as asciiHexDigit } from './ascii-hex-digit.mts'
+export { default as asciiLowerAlpha } from './ascii-lower-alpha.mts'
 export { default as asciiPunctuation } from './ascii-punctuation.mts'
+export { default as asciiUpperAlpha } from './ascii-upper-alpha.mts'
 export { default as bom, default as byteOrderMark } from './bom.mts'
 export { default as bos } from './bos.mts'
 export { default as checker } from './checker.mts'

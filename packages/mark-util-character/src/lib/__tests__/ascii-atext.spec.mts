@@ -11,8 +11,11 @@ import { describe, expect, it } from 'vitest'
 import testSubject from '../ascii-atext.mts'
 
 describe('unit:lib/asciiAtext', () => {
-  it('should return `false` without ascii atext', () => {
-    expect(testSubject(codes.lf)).to.be.false
+  it.each<[keyof typeof codes]>([
+    ['dot'],
+    ['lf']
+  ])('should return `false` without ascii atext (codes.%s)', key => {
+    expect(testSubject(codes[key])).to.be.false
   })
 
   it('should return `true` given `codes.exclamationMark`', () => {

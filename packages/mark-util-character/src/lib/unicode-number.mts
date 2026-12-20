@@ -7,7 +7,7 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code represents a Unicode number.
+ * Check whether a character code is a Unicode number.
  *
  * A ***Unicode number*** is a character in one of the following categories:
  *

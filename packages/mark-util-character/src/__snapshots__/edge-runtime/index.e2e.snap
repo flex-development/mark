@@ -2,15 +2,15 @@
 
 exports[`e2e:mark-util-character > should expose public api 1`] = `
 [
-  "asciiLowerAlpha",
-  "asciiUpperAlpha",
   "asciiAlpha",
   "asciiAlphanumeric",
   "asciiAtext",
   "asciiControl",
   "asciiDigit",
   "asciiHexDigit",
+  "asciiLowerAlpha",
   "asciiPunctuation",
+  "asciiUpperAlpha",
   "bom",
   "byteOrderMark",
   "bos",

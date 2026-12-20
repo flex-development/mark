@@ -7,7 +7,7 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code represents an ASCII alpha.
+ * Check whether a character code is an ASCII alpha.
  *
  * An ***ASCII alpha*** is an ASCII upper or lower alpha.\
  * An ***ASCII upper alpha*** is a character

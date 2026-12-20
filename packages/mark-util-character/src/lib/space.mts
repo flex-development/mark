@@ -9,6 +9,8 @@ import { codes } from '@flex-development/mark-util-symbol'
 /**
  * Check if `code` represents space.
  *
+ * Matches the ASCII space code point and the virtual space code.
+ *
  * @see {@linkcode Space}
  *
  * @this {void}

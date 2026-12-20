@@ -7,7 +7,7 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code represents a Unicode separator.
+ * Check whether a character code is a Unicode separator.
  *
  * A ***Unicode separator*** is a character in one of the following categories:
  *

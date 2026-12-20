@@ -9,7 +9,9 @@ import isCodePoint from './is-code-point.mts'
 /**
  * Check if `value` looks like a grapheme.
  *
- * > 👉 **Note**: Does **not** check if the grapheme is readonly.
+ * > 👉 **Note**: Does **not** check if the grapheme is readonly,
+ * > and only validates the representation of a grapheme, **not** whether the
+ * > code points form a single grapheme cluster.
  *
  * @see {@linkcode Grapheme}
  *
@@ -18,7 +20,7 @@ import isCodePoint from './is-code-point.mts'
  * @param {unknown} value
  *  The thing to check
  * @return {value is Grapheme}
- *  Whether `value` is a valid code point
+ *  Whether `value` is an array containing at least two (`2`) valid code points
  */
 function isGrapheme(this: void, value: unknown): value is Grapheme {
   // cannot be a grapheme.

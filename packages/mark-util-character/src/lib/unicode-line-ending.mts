@@ -7,7 +7,7 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code a Unicode line ending.
+ * Check whether a character code is a Unicode line ending.
  *
  * A ***Unicode line ending*** is one of the following characters:
  *
@@ -18,6 +18,9 @@ import checker from './checker.mts'
  * - `U+0085` NEXT LINE (`NEL`)
  * - `U+2028` LINE SEPARATOR
  * - `U+2029` PARAGRAPH SEPARATOR
+ *
+ * > 👉 **Note**: This check operates on raw Unicode code points,
+ * > **not** normalized stream codes.
  *
  * @see {@linkcode CodeCheck}
  * @see https://www.compart.com/en/unicode/U+000A

@@ -6,7 +6,7 @@
 import lower from '#fixtures/lower'
 import { codes } from '@flex-development/mark-util-symbol'
 import { describe, expect, it } from 'vitest'
-import testSubject from '../ascii-alpha-lower.mts'
+import testSubject from '../ascii-lower-alpha.mts'
 
 describe('unit:lib/asciiLowerAlpha', () => {
   it('should return `false` without ascii lower alpha', () => {

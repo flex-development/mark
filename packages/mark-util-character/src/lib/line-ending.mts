@@ -7,7 +7,10 @@ import type { LineEnding } from '@flex-development/mark-util-character'
 import { codes } from '@flex-development/mark-util-symbol'
 
 /**
- * Check if `code` represents a line ending.
+ * Check if `code` is a line ending.
+ *
+ * Matches the raw carriage return and line feed code points, as well as their
+ * normalized forms and the normalized CRLF sequence.
  *
  * @see {@linkcode LineEnding}
  *

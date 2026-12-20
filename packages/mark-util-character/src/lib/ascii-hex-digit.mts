@@ -7,8 +7,8 @@ import type { CodeCheck } from '@flex-development/mark/parse'
 import checker from './checker.mts'
 
 /**
- * Check whether a character code represents an ASCII hex digit (`a` through
- * `f`, case insensitive, or `0` through `9`).
+ * Check whether a character code is an ASCII hex digit (`a` through `f`,
+ * case insensitive, or `0` through `9`).
  *
  * An ***ASCII hex digit*** is an ASCII digit (see {@linkcode asciiDigit}),
  * ASCII upper hex digit, or an ASCII lower hex digit.\

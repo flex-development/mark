@@ -5,11 +5,15 @@
 
 import { codes } from '@flex-development/mark-util-symbol'
 import type { CodePoint } from '@flex-development/mark/parse'
-import eos from './eos.mts'
-import isCode from './is-code.mts'
 
 /**
- * Check if `value` is a valid code point.
+ * Check if `value` is a valid Unicode code point.
+ *
+ * Code points are integers in the inclusive range `U+0000` to `U+10FFFF`.
+ *
+ * > 👉 **Note**: Includes surrogate code points and excludes special stream
+ * > codes.\
+ * > It does not check whether a Unicode character is assigned.
  *
  * @see {@linkcode CodePoint}
  *
@@ -21,11 +25,11 @@ import isCode from './is-code.mts'
  *  Whether `value` is a valid code point
  */
 function isCodePoint(this: void, value: unknown): value is CodePoint {
-  // not a valid code point.
-  if (!isCode(value) || eos(value)) return false
-
-  // valid code point is a number in the range `[codes.nul,codes.noncharacter]`.
-  return value >= codes.nul && value <= codes.maxCodePoint
+  return (
+    Number.isInteger(value) &&
+    value >= codes.nul &&
+    value <= codes.maxCodePoint
+  )
 }
 
 export default isCodePoint

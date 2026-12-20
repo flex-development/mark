@@ -11,7 +11,7 @@ import lineEnding from './line-ending.mts'
 import whitespace from './whitespace.mts'
 
 /**
- * Check if `code` represents a line ending or whitespace.
+ * Check if `code` is a line ending or whitespace.
  *
  * @see {@linkcode LineEnding}
  * @see {@linkcode Whitespace}

@@ -5,9 +5,13 @@
 
 import type { Code } from '@flex-development/mark/parse'
 import eos from './eos.mts'
+import type isCodePoint from './is-code-point.mts'
 
 /**
  * Check if `value` looks like a character code.
+ *
+ * > 👉 **Note**: Does **not** check the validity of code points.\
+ * > To check for valid code points, use {@linkcode isCodePoint}.
  *
  * @see {@linkcode Code}
  *

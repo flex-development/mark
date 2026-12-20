@@ -11,10 +11,16 @@ import isCode from './is-code.mts'
 export default checker
 
 /**
- * Create a code check, i.e. guard, from a regular expression.
+ * Create a code check from a regular expression.
  *
- * After serializing a character code, the guard will check if the character
- * matches the bound regex.
+ * By default, the check converts a Unicode code point to a string before
+ * testing it.\
+ * Other values return `false`.
+ *
+ * A custom serializer can be supplied to handle special stream codes and other
+ * values accepted by {@linkcode isCode}.
+ *
+ * The regular expression's `lastIndex` is reset before each test.
  *
  * @see {@linkcode CodeCheck}
  *
@@ -35,7 +41,7 @@ function checker(
   return check.bind(typeof test === 'string' ? new RegExp(test) : test)
 
   /**
-   * Check whether `codes` matches the bound regex.
+   * Check whether `code` matches the bound regex.
    *
    * @this {RegExp}
    *  The regular expression to match against
