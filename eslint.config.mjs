@@ -107,6 +107,12 @@ const config = [
     }
   },
   {
+    files: ['packages/mark-util-chunked/src/__tests__/push.spec.mts'],
+    rules: {
+      'unicorn/prefer-spread': 0
+    }
+  },
+  {
     files: ['packages/mark-util-chunked/src/splice.mts'],
     rules: {
       '@typescript-eslint/no-unsafe-argument': 0

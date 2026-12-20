@@ -8,6 +8,6 @@ import { constants } from '@flex-development/mark-util-symbol'
 /**
  * A very large list.
  *
- * @type {unknown[]}
+ * @type {number[]}
  */
-export default Array.from({ length: constants.v8MaxSafeChunkSize })
+export default Array.from({ length: constants.v8MaxSafeChunkSize }, (_, i) => i)

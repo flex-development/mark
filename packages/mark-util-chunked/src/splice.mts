@@ -13,9 +13,11 @@ import type { List, Numeric } from '@flex-development/mark/core'
  * place, returning the deleted elements.
  *
  * > 👉 **Note**: {@linkcode Array.splice} takes all items to be inserted as
- * > individual arguments which causes a stack overflow in V8 when trying to
- * > insert a large number of items (i.e. 100k).
+ * > individual arguments.\
+ * > This causes a stack overflow in V8 when trying to insert a large number of
+ * > items (i.e. 100k).
  *
+ * @see {@linkcode Numeric}
  * @see {@linkcode List}
  *
  * @template {any} T
@@ -41,48 +43,46 @@ function splice<T>(
   remove: Numeric | number,
   items?: List<T> | null | undefined
 ): T[] {
-  if (!Array.isArray(items)) items = [...items ?? []]
-  if (typeof start !== 'number') start = +start
+  // normalize insertion items and snapshot aliased arrays.
+  if (!Array.isArray(items) || items === list) {
+    items = [...items ?? []]
+  }
+
+  // normalize start index.
+  start = Math.trunc(+start) || 0
+
+  // resolve negative indices and clamp `start` to the bounds of `list`.
+  start = start < 0
+    ? Math.max(list.length + start, 0)
+    : Math.min(start, list.length)
+
+  // normalize removal count.
+  remove = Math.max(+remove, 0)
+
+  // insert items without batching when possible.
+  if (items.length < constants.v8MaxSafeChunkSize) {
+    return list.splice(start, remove, ...items)
+  }
 
   /**
    * The list of removed items.
    *
    * @const {T[]} removed
    */
-  const removed: T[] = []
+  const removed: T[] = list.splice(start, remove)
 
-  // clamp `start` in the range [0, list.length].
-  if (start < 0) {
-    start = -start > list.length ? 0 : list.length + start
-  } else {
-    start = Math.min(start, list.length)
-  }
+  /**
+   * The index of the first item in the current batch.
+   *
+   * @var {number} k
+   */
+  let k: number = 0
 
-  // clamp `remove` in the range [0, Number.POSITIVE_INFINITY].
-  remove = Math.max(+remove, 0)
-
-  // no need to chunk if there are less than `v8MaxSafeChunkSize` items.
-  if (items.length < constants.v8MaxSafeChunkSize) {
-    removed.push(...list.splice(start, remove, ...items))
-  } else {
-    // chunk if there are at least `v8MaxSafeChunkSize` items.
-
-    /**
-     * The index to slice {@linkcode items} at.
-     *
-     * @var {number} k
-     */
-    let k: number = 0
-
-    // delete `remove` number of items from `start`.
-    removed.push(...list.splice(start, remove))
-
-    // insert items in chunks to not cause stack overflows.
-    while (k < items.length) {
-      list.splice(start, 0, ...items.slice(k, k + constants.v8MaxSafeChunkSize))
-      k += constants.v8MaxSafeChunkSize
-      start += constants.v8MaxSafeChunkSize
-    }
+  // insert items in batches.
+  while (k < items.length) {
+    list.splice(start, 0, ...items.slice(k, k + constants.v8MaxSafeChunkSize))
+    k += constants.v8MaxSafeChunkSize
+    start += constants.v8MaxSafeChunkSize
   }
 
   return removed
