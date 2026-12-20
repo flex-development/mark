@@ -4,6 +4,7 @@
  */
 
 import { splice } from '@flex-development/mark-util-chunked'
+import { constants } from '@flex-development/mark-util-symbol'
 import type {
   CreateExtensions,
   Extension,
@@ -115,7 +116,7 @@ function combineExtensions<T extends NormalizedExtension>(
 
     for (hook in extension) {
       // merge `settings` fields as objects.
-      if (hook === 'settings') {
+      if (hook === constants.extensionFieldSettings) {
         all[hook] = merge(all[hook], extension[hook])
         continue
       }
@@ -196,8 +197,21 @@ function lists(
    */
   let index: number = -1
 
-  while (++index < list.length) { // @ts-expect-error might be a construct.
-    ;(list[index]!.add === 'after' ? existing : before).push(list[index])
+  while (++index < list.length) {
+    /**
+     * The list to push into.
+     *
+     * @const {unknown[]} target
+     */
+    let target: unknown[]
+
+    // @ts-expect-error might be a construct.
+    target = list[index]!.add === constants.addConstructAfter
+      ? existing
+      : before
+
+    // add to the target list.
+    target.push(list[index])
   }
 
   return void splice(existing, 0, 0, before)
