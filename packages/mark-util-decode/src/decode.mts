@@ -17,7 +17,7 @@ import type {
 export default decode
 
 /**
- * Decode an empty chunk.
+ * Normalize an empty chunk to {@linkcode codes.empty}.
  *
  * @see {@linkcode codes.empty}
  *
@@ -31,7 +31,7 @@ export default decode
 function decode(this: void, chunk: '' | typeof codes.empty): typeof codes.empty
 
 /**
- * Decode a code chunk.
+ * Decode a character code chunk.
  *
  * @see {@linkcode Code}
  *
@@ -62,7 +62,8 @@ function decode<T extends Code>(this: void, chunk: T): T
  * @param {FileLike | Value} chunk
  *  The file or value to decode
  * @param {Encoding | null | undefined} [encoding]
- *  The character encoding to use when decoding a {@linkcode Uint8Array}
+ *  The character encoding to use when decoding a {@linkcode Uint8Array}.\
+ *  Defaults to `utf8`
  * @return {T}
  *  The decoded chunk
  */
@@ -88,7 +89,8 @@ function decode<T extends string | typeof codes.empty>(
  * @param {Chunk | FileLike | Value} chunk
  *  The chunk, file, or value to decode
  * @param {Encoding | null | undefined} [encoding]
- *  The character encoding to use when decoding a {@linkcode Uint8Array}
+ *  The character encoding to use when decoding a {@linkcode Uint8Array}.\
+ *  Defaults to `utf8`
  * @return {T}
  *  The decoded chunk
  */
@@ -99,7 +101,10 @@ function decode<T extends Chunk>(
 ): T
 
 /**
- * Decode a list of codes.
+ * Decode a collection of character codes.
+ *
+ * > 👉 **Note**: Unfrozen input arrays are mutated and returned.\
+ * > Sets and frozen arrays are decoded into new arrays.
  *
  * @see {@linkcode Code}
  * @see {@linkcode List}
@@ -110,14 +115,17 @@ function decode<T extends Chunk>(
  * @this {void}
  *
  * @param {List<T>} chunks
- *  The list to decode
+ *  The collection to decode
  * @return {T[]}
  *  The list of decoded chunks
  */
 function decode<T extends Code>(this: void, chunks: List<T>): T[]
 
 /**
- * Decode a list of files or values.
+ * Decode a collection of files or values.
+ *
+ * > 👉 **Note**: Unfrozen input arrays are mutated and returned.\
+ * > Sets and frozen arrays are decoded into new arrays.
  *
  * @see {@linkcode Encoding}
  * @see {@linkcode FileLike}
@@ -130,9 +138,10 @@ function decode<T extends Code>(this: void, chunks: List<T>): T[]
  * @this {void}
  *
  * @param {List<FileLike | Value>} chunks
- *  The list to decode
+ *  The collection to decode
  * @param {Encoding | null | undefined} [encoding]
- *  The character encoding to use when decoding a {@linkcode Uint8Array}
+ *  The character encoding to use when decoding a {@linkcode Uint8Array}.\
+ *  Defaults to `utf8`
  * @return {T[]}
  *  The list of decoded chunks
  */
@@ -143,7 +152,10 @@ function decode<T extends string | typeof codes.empty>(
 ): T[]
 
 /**
- * Decode a list of chunks, files, or values.
+ * Decode a collection of chunks, files, or values.
+ *
+ * > 👉 **Note**: Unfrozen input arrays are mutated and returned.\
+ * > Sets and frozen arrays are decoded into new arrays.
  *
  * @see {@linkcode Chunk}
  * @see {@linkcode Encoding}
@@ -157,9 +169,10 @@ function decode<T extends string | typeof codes.empty>(
  * @this {void}
  *
  * @param {List<Chunk | FileLike | Value>} chunks
- *  The list to decode
+ *  The collection to decode
  * @param {Encoding | null | undefined} [encoding]
- *  The character encoding to use when decoding a {@linkcode Uint8Array}
+ *  The character encoding to use when decoding a {@linkcode Uint8Array}.\
+ *  Defaults to `utf8`
  * @return {T[]}
  *  The list of decoded chunks
  */
@@ -172,6 +185,9 @@ function decode<T extends Chunk>(
 /**
  * Decode a chunk, file, value, or list.
  *
+ * > 👉 **Note**: Unfrozen input arrays are mutated and returned.\
+ * > Sets and frozen arrays are decoded into new arrays.
+ *
  * @see {@linkcode Chunk}
  * @see {@linkcode Encoding}
  * @see {@linkcode FileLike}
@@ -181,11 +197,12 @@ function decode<T extends Chunk>(
  * @this {void}
  *
  * @param {Chunk | FileLike | List<Chunk | FileLike | Value> | Value} value
- *  The chunk, file, value, or list to decode
+ *  The chunk, file, value, or collection to decode
  * @param {Encoding | null | undefined} [encoding]
- *  The character encoding to use when decoding a {@linkcode Uint8Array}
+ *  The character encoding to use when decoding a {@linkcode Uint8Array}.\
+ *  Defaults to `utf8`
  * @return {Chunk | Chunk[]}
- *  The chunk or list of chunks
+ *  The decoded chunk or list of chunks
  */
 function decode(
   this: void,
@@ -194,14 +211,31 @@ function decode(
 ): Chunk | Chunk[]
 
 /**
+ * Decode a chunk, file, value, or list.
+ *
+ * - Character codes, including the end-of-stream code, are returned unchanged
+ * - Grapheme clusters retain their code points
+ * - Byte arrays are decoded using [`TextDecoder`][text-decoder]
+ * - File-like objects are decoded from their `value` property
+ * - Empty strings, including empty decoded byte arrays,
+ *   are normalized to {@linkcode codes.empty}
+ * - Arrays and sets are decoded item by item.\
+ *   Each byte array is decoded independently using the specified `encoding`
+ *
+ * > 👉 **Note**: Unfrozen input arrays are mutated and returned.\
+ * > Sets and frozen arrays are decoded into new arrays.
+ *
+ * [text-decoder]: https://developer.mozilla.org/docs/Web/API/TextDecoder
+ *
  * @this {void}
  *
  * @param {Chunk | FileLike | List<Chunk | FileLike | Value> | Value} value
  *  The chunk, file, buffer, or list to decode
  * @param {Encoding | null | undefined} [encoding]
- *  The character encoding to use when decoding a {@linkcode Uint8Array}
+ *  The character encoding to use when decoding a {@linkcode Uint8Array}.\
+ *  Defaults to `utf8`
  * @return {Chunk | Chunk[]}
- *  The chunk or list of chunks
+ *  The decoded chunk or list of chunks
  */
 function decode(
   this: void,
