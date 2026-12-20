@@ -5,7 +5,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/@flex-development/mark-util-resolve-all.svg)](https://www.npmcharts.com/compare/@flex-development/mark-util-resolve-all?interval=30)
 [![minified bundle size](https://badgen.net/bundlephobia/min/@flex-development/mark-util-resolve-all?cache)](https://bundlephobia.com/package/@flex-development/mark-util-resolve-all)
 [![install size](https://packagephobia.now.sh/badge?p=@flex-development/mark-util-resolve-all)](https://packagephobia.now.sh/result?p=@flex-development/mark-util-resolve-all)
-[![tree shaking suppport](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-resolve-all)](https://bundlephobia.com/package/@flex-development/mark-util-resolve-all)
+[![tree shaking support](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-util-resolve-all)](https://bundlephobia.com/package/@flex-development/mark-util-resolve-all)
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
@@ -18,6 +18,7 @@
 - [Install](#install)
 - [Use](#use)
 - [API](#api)
+  - [`resolveAll(constructs, events, context)`][api-resolve-all]
 - [Types](#types)
 - [Project](#project)
   - [Version](#version)
@@ -26,11 +27,17 @@
 
 ## What is this?
 
-**TODO**: what is this?
+This package exposes a utility to run the `resolveAll` handlers of syntax constructs over a [mark][] event stream.\
+Each distinct handler is called once, in the order it is first encountered.
 
 ## When should I use this?
 
-**TODO**: when should i use this?
+This package is useful when implementing parser finalization or custom event resolution that needs to apply multiple
+`resolveAll` handlers to the same event stream.
+
+Use it after tokenization when constructs need to inspect or resolve events across a complete piece of content.\
+[`mark-parser`][mark-parser] already uses this utility to run the registered handlers when a tokenizer reaches the end
+of its stream.
 
 ## Install
 
@@ -65,11 +72,53 @@ In browsers with [`esm.sh`][esmsh]:
 
 ## Use
 
-**TODO**: use
+```ts
+import type { Construct, Context, Event } from '@flex-development/mark/parse'
+import { resolveAll } from '@flex-development/mark-util-resolve-all'
+
+function finalize(
+  this: void,
+  constructs: Partial<Construct>[],
+  context: Context
+): Event[] {
+  context.events = resolveAll(constructs, context.events, context)
+  return context.events
+}
+```
+
+The caller is responsible for selecting the constructs whose handlers should run.\
+For normal parser finalization, this includes constructs that were successful in the content at least once.
 
 ## API
 
-**TODO**: api
+This package exports the identifier [`resolveAll`][api-resolve-all].\
+The default export is `resolveAll`.
+
+### `resolveAll(constructs, events, context)`
+
+Call the `resolveAll` handlers.
+
+Each distinct handler is called once, in the order it is first encountered.\
+If multiple constructs share a handler, the handler is called only once per invocation.\
+Each handler receives the events returned by the previous handler and the provided tokenization `context`.
+
+> 👉 **Note**: Handlers can mutate the event array or return a new array.\
+> Use the returned array to continue processing the resolved events.\
+> This function does not reassign `context.events` or mutate it directly.
+
+#### Parameters
+
+- `constructs` ([`Partial<Construct>[]`][construct])
+  — the constructs whose handlers may be called
+- `events` ([`Event[]`][event])
+  — the current list of events
+- `context` ([`Context`][context])
+  — the tokenization context
+
+#### Returns
+
+([`Event[]`][event]) The list of resolved events.\
+If no handlers are called, `events` is returned unchanged.
 
 ## Types
 
@@ -94,7 +143,13 @@ By interacting with this repository, organization, or community you agree to abi
 Small primitives power larger systems.\
 Support long-term stability by sponsoring Flex Development.
 
+[api-resolve-all]: #resolveallconstructs-events-context
+
 [code-of-conduct]: ../../CODE_OF_CONDUCT.md
+
+[construct]: ../mark/src/parse/interfaces/construct.mts
+
+[context]: ../mark/src/parse/types/context.mts
 
 [contributing]: ../../CONTRIBUTING.md
 
@@ -102,7 +157,11 @@ Support long-term stability by sponsoring Flex Development.
 
 [esmsh]: https://esm.sh
 
+[event]: ../mark/src/parse/types/event.mts
+
 [mark]: ../mark/README.md
+
+[mark-parser]: ../mark-parser/README.md
 
 [semver]: https://semver.org
 

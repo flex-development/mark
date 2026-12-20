@@ -13,24 +13,35 @@ import type {
 /**
  * Call all `resolveAll` handlers.
  *
+ * Each distinct handler is called once, in the order it is first encountered.\
+ * If multiple constructs share a handler, the handler is called only once per
+ * invocation.\
+ * Each handler receives the events returned by the previous handler and the
+ * provided tokenization `context`.
+ *
+ * > 👉 **Note**: Handlers can mutate the event array or return a new array.\
+ * > Use the returned array to continue processing the resolved events.\
+ * > This function does not reassign `context.events` or mutate it directly.
+ *
  * @see {@linkcode Construct.resolveAll}
  * @see {@linkcode Context}
  * @see {@linkcode Event}
  *
  * @this {void}
  *
- * @param {Partial<Construct>[]} constructs
- *  The list of constructs
+ * @param {ReadonlyArray<Partial<Construct>>} constructs
+ *  The constructs whose handlers may be called
  * @param {Event[]} events
- *  The list of events
+ *  The current list of events
  * @param {Context} context
  *  The tokenization context
  * @return {Event[]}
- *  The list of changed events
+ *  The list of resolved events.\
+ *  If no handlers are called, `events` is returned unchanged
  */
 function resolveAll(
   this: void,
-  constructs: Partial<Construct>[],
+  constructs: readonly Partial<Construct>[],
   events: Event[],
   context: Context
 ): Event[] {
