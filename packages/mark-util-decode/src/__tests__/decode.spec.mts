@@ -30,7 +30,7 @@ describe('unit:decode', () => {
     [[chars.empty, codes.lf, { value: Buffer.from(':+1:') }, codes.eos]],
     [[chars.lowercaseA, chars.lowercaseB, chars.lowercaseC]],
     [[codes.lowercaseA, codes.lowercaseB, codes.lowercaseC, codes.eos]],
-    [[Buffer.from(chars.empty), codes.eos], 'utf8']
+    [[new Uint8Array([0x41, 0x00, 0x42, 0x00]), codes.eos], 'utf-16le']
   ])('should return decoded `chunks` (%#)', (chunks, encoding) => {
     // Act
     const result = testSubject(chunks, encoding)

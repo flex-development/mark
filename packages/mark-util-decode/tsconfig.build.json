@@ -16,9 +16,6 @@
       "path": "../mark-util-character/tsconfig.build.json"
     },
     {
-      "path": "../mark-util-chunked/tsconfig.build.json"
-    },
-    {
       "path": "../mark-util-symbol/tsconfig.build.json"
     }
   ]

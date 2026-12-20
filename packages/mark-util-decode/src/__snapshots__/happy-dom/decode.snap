@@ -28,7 +28,7 @@ exports[`unit:decode > should return decoded \`chunks\` (2) 1`] = `
 
 exports[`unit:decode > should return decoded \`chunks\` (3) 1`] = `
 [
-  -999,
+  "AB",
   null,
 ]
 `;

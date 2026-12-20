@@ -4,7 +4,6 @@
  */
 
 import { isCode } from '@flex-development/mark-util-character'
-import { splice } from '@flex-development/mark-util-chunked'
 import { chars, codes } from '@flex-development/mark-util-symbol'
 import type { List } from '@flex-development/mark/core'
 import type {
@@ -210,13 +209,15 @@ function decode(
   encoding?: Encoding | null | undefined
 ): Chunk | Chunk[] {
   if (Array.isArray(value) && !Object.isFrozen(value)) {
-    // @ts-expect-error(2345): `value` is a mutable array.
-    for (const [i, item] of value.entries()) splice(value, i, 1, [decode(item)])
+    for (const [i, item] of value.entries()) { // @ts-expect-error(2345)
+      value[i] = decode(item, encoding)
+    }
+
     return value as Chunk[]
   }
 
   if (Array.isArray(value) || value instanceof Set) {
-    return decode([...value as List<Chunk>])
+    return decode([...value as List<Chunk>], encoding)
   }
 
   if (isCode(value)) return value
