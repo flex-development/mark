@@ -56,7 +56,7 @@ function merge<M extends Record<PropertyKey, any>>(
         if (right === undefined) {
           right = left
         } else if (pojo(left) && pojo(right)) {
-          right = merge(left, right)
+          right = merge({}, left, right)
         }
       }
 

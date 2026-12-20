@@ -3,10 +3,42 @@
  * @module mark-util-combine-extensions/internal/tests/unit/merge
  */
 
+import type { Extension } from '@flex-development/mark/parse'
 import { describe, expect, it } from 'vitest'
 import testSubject from '../merge.mts'
 
 describe('unit:internal/merge', () => {
+  it('should not mutate nested fields when merging', () => {
+    // Arrange
+    const defaults: Extension = { settings: { indentation: { size: 2 } } }
+    const overrides: Extension = { settings: { indentation: { size: 4 } } }
+
+    // Act
+    const result: Extension = testSubject({}, defaults, overrides)
+
+    // Expect
+    expect(defaults.settings).to.eql({ indentation: { size: 2 } })
+    expect(result.settings).to.eql(overrides.settings)
+    expect(result.settings).not.to.eq(defaults.settings)
+    expect(result.settings).not.to.eq(overrides.settings)
+  })
+
+  it('should replace merged nested target objects', () => {
+    // Arrange
+    const indentation: Record<'size', number> = { size: 2 }
+    const target: Extension = { settings: { indentation } }
+    const source: Extension = { settings: { indentation: { size: 4 } } }
+
+    // Act
+    const result = testSubject<typeof target>(target, source)
+
+    // Expect
+    expect(result).to.eq(target)
+    expect(indentation).to.have.property('size', 2)
+    expect(result.settings).to.eql({ indentation: { size: 4 } })
+    expect(result.settings).to.have.property('indentation').not.eq(indentation)
+  })
+
   it.each<Parameters<typeof testSubject>>([
     [{}, null, { null: [] }],
     [
