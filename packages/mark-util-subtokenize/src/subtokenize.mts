@@ -33,12 +33,18 @@ export default subtokenize
  * back into the same positions as the original chunk tokens.\
  * This preserves surrounding events such as ones for `commentLinePrefix`.
  *
+ * Tokens with unregistered content types are skipped.
+ *
+ * > 👉 **Note**: Mutates `events`.
+ *
+ * @see {@linkcode Event}
+ *
  * @this {void}
  *
  * @param {Event[]} events
  *  The current list of events
  * @return {boolean}
- *  Whether subtokens (embedded content) were found
+ *  Whether no subtokens (embedded content) were found
  */
 function subtokenize(this: void, events: Event[]): boolean {
   /**

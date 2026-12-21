@@ -2235,7 +2235,6 @@ __metadata:
   resolution: "@flex-development/mark-util-subtokenize@workspace:packages/mark-util-subtokenize"
   dependencies:
     "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
     "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
     "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
     devlop: "npm:1.1.0"

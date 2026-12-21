@@ -17,7 +17,7 @@ import group from './internal/group.mts'
 export default subcontent
 
 /**
- * Tokenize embedded content for a single token.
+ * Tokenize embedded content for a chunk token and any tokens linked to it.
  *
  * The algorithm has three phases:
  *
@@ -25,12 +25,34 @@ export default subcontent
  * 2. Determine which child events belong to each linked token
  * 3. Replace `chunk*` events with their corresponding child events
  *
+ * Chunk tokens must occur as adjacent `enter` and `exit` event pairs.\
+ * Their `type` must match the expression `/^chunk[\dA-Z]/`.\
+ * Linked chunk tokens must occur in source order and belong to the same parent
+ * chunk stream.
+ *
+ * By default, linked chunks on the same line must be contiguous.\
+ * When excluding content within a line, a new linked chain must be started
+ * after the excluded content.\
+ * Gaps at boundaries, such as excluded line prefixes, are accounted for by
+ * defining the child tokenizer's skip points.
+ *
+ * A child tokenizer is created when needed, or reused if one has already been
+ * attached to the first chunk token.
+ * Chunks with an attached tokenizer are assumed to have already been written to
+ * the child tokenizer.
+ *
+ * > 👉 **Note**: Mutates `events`.\
+ * > The child tokenizer's event list is cleared after its events are reconciled
+ * > into the parent event stream.
+ *
+ * @see {@linkcode Event}
+ *
  * @this {void}
  *
  * @param {Event[]} events
  *  The parent event stream
  * @param {number} eventIndex
- *  The index of the corresponding `enter` event in `events`
+ *  The index of the `enter` event for the first chunk token
  * @return {undefined}
  */
 function subcontent(
@@ -43,7 +65,7 @@ function subcontent(
 
   ok(event === ev.enter, 'expected enter event')
   ok(token.contentType, 'expected `token.contentType`')
-  ok(/^chunk[A-Z][A-Za-z]+$/.test(token.type), 'expected chunk token')
+  ok(/^chunk[\dA-Z]/.test(token.type), 'expected chunk token')
 
   /**
    * The child tokenizer responsible for embedded content.
