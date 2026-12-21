@@ -14,6 +14,18 @@ import type {
 /**
  * Tokenize an identifier.
  *
+ * The first character code must satisfy the {@linkcode idStart} predicate.\
+ * Subsequent character codes must satisfy the {@linkcode idContinue} predicate.
+ *
+ * If the first character code is invalid, the `nok` state is switched to,
+ * and tokenization fails without consuming the code.\
+ * Otherwise, the character code is consumed, the `ok` state is switched to,
+ * and parsing continues until the first character code that cannot continue the
+ * identifier is reached, leaving that code unconsumed.
+ *
+ * When a token `type` is provided, a token spanning the identifier is created.\
+ * Otherwise, the identifier is consumed without creating a token.
+ *
  * @see {@linkcode Effectors}
  * @see {@linkcode State}
  * @see {@linkcode TokenType}

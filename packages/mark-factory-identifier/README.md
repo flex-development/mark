@@ -5,11 +5,11 @@
 [![npm downloads](https://img.shields.io/npm/dm/@flex-development/mark-factory-identifier.svg)](https://www.npmcharts.com/compare/@flex-development/mark-factory-identifier?interval=30)
 [![minified bundle size](https://badgen.net/bundlephobia/min/@flex-development/mark-factory-identifier?cache)](https://bundlephobia.com/package/@flex-development/mark-factory-identifier)
 [![install size](https://packagephobia.now.sh/badge?p=@flex-development/mark-factory-identifier)](https://packagephobia.now.sh/result?p=@flex-development/mark-factory-identifier)
-[![tree shaking suppport](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-factory-identifier)](https://bundlephobia.com/package/@flex-development/mark-factory-identifier)
+[![tree shaking support](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-factory-identifier)](https://bundlephobia.com/package/@flex-development/mark-factory-identifier)
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
-[mark][] factory to parse identifiers.
+[mark][] factory to parse identifiers
 
 ## Contents
 
@@ -20,15 +20,23 @@
 - [API](#api)
   - [`factoryIdentifier(effects, ok, nok[, type])`][api-factory]
 - [Types](#types)
-- [Contribute](#contribute)
+- [Project](#project)
+  - [Version](#version)
+  - [Contribute](#contribute)
+  - [Sponsor](#sponsor)
 
 ## What is this?
 
-This package exposes states to parse identifiers.
+This package exposes states to parse identifiers.\
+States use predicates provided by [`mark-util-character`][mark-util-character].
 
 ## When should I use this?
 
-This package may be useful when making your own mark extensions.
+This package is useful when implementing constructs that recognize identifiers,
+such as variable names, tag names, or parts of qualified names.
+
+Use this factory when the identifier character rules match those of your grammar.\
+Implement a custom construct when your grammar has different identifier rules.
 
 ## Install
 
@@ -63,20 +71,75 @@ In browsers with [`esm.sh`][esmsh]:
 
 ## Use
 
-**TODO**: use
+Use the factory to define an identifier construct:
+
+```ts
+import type { Construct, Event, TokenizeContext } from '@flex-development/mark/parse'
+import { factoryIdentifier } from '@flex-development/mark-factory-identifier'
+import { createTokenizer, initialize } from '@flex-development/mark-parser'
+import { codes, ev } from '@flex-development/mark-util-symbol'
+
+/**
+ * The identifier construct.
+ *
+ * @const {Construct} identifier
+ */
+const identifier: Construct = {
+  tokenize(effects, ok, nok) {
+    return factoryIdentifier(effects, ok, nok, 'identifier')
+  }
+}
+
+/**
+ * The tokenization context.
+ *
+ * @const {TokenizeContext} context
+ */
+const context: TokenizeContext = createTokenizer(initialize([identifier]))
+
+/**
+ * The list of events.
+ *
+ * @const {Event[]} events
+ */
+const events: Event[] = context.write(['$value_2=π', codes.eos])
+
+/**
+ * The identifiers.
+ *
+ * @const {string[]} identifiers
+ */
+const identifiers: string[] = events
+  .filter(([event]) => event === ev.exit)
+  .map(([, token, self]) => self.sliceSerialize(token))
+
+// identifiers: ['$value_2', 'π']
+```
 
 ## API
 
 This package exports the identifier [`factoryIdentifier`][api-factory].\
-There is no default export.
+The default export is `factoryIdentifier`.
 
 ### `factoryIdentifier(effects, ok, nok[, type])`
 
 Tokenize an identifier.
 
+The first character code must satisfy the [`idStart`][id-start] predicate.\
+Subsequent character codes must satisfy the [`idContinue`][id-continue] predicate.
+
+If the first character code is invalid, the `nok` state is switched to,
+and tokenization fails without consuming the code.\
+Otherwise, the character code is consumed, the `ok` state is switched to,
+and parsing continues until the first character code that cannot continue the identifier is reached,
+leaving that code unconsumed.
+
+When a token `type` is provided, a token spanning the identifier is created.\
+Otherwise, the identifier is consumed without creating a token.
+
 #### Parameters
 
-- `effects` ([`Effects`][effects])
+- `effects` ([`Effectors`][effectors])
   — the context object used to transition the state machine
 - `ok` ([`State`][state])
   — the successful tokenization state
@@ -118,13 +181,19 @@ Support long-term stability by sponsoring Flex Development.
 
 [contributing]: ../../CONTRIBUTING.md
 
-[mark]: ../../README.md
+[mark]: ../mark/README.md
 
-[effects]: ../mark/src/parse/interfaces/effects.mts
+[effectors]: ../mark/src/parse/types/effectors.mts
 
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
 [esmsh]: https://esm.sh
+
+[id-continue]: ../mark-util-character/README.md#idcontinuecode
+
+[id-start]: ../mark-util-character/README.md#idstartcode
+
+[mark-util-character]: ../mark-util-character/README.md
 
 [semver]: https://semver.org
 
