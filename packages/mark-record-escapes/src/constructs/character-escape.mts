@@ -7,8 +7,8 @@ import factoryMarkers from '@flex-development/mark-factory-markers'
 import { codes, tt } from '@flex-development/mark-util-symbol'
 import type {
   Code,
-  Construct,
   Effects,
+  NamedConstruct,
   State,
   TokenizeContext
 } from '@flex-development/mark/parse'
@@ -16,11 +16,22 @@ import type {
 /**
  * The character escape sequence construct.
  *
- * @see {@linkcode Construct}
+ * Matches a backslash followed by any character code other than end of stream.\
+ * The construct does not restrict which other character codes may be escaped.
  *
- * @const {Construct} characterEscape
+ * Emits a `characterEscape` token containing:
+ *
+ * - `escapeMarker`: the backslash
+ * - `characterEscapeValue`: the escaped character
+ *
+ * @see {@linkcode NamedConstruct}
+ *
+ * @const {NamedConstruct} characterEscape
  */
-const characterEscape: Construct = { tokenize: tokenizeCharacterEscape }
+const characterEscape: NamedConstruct = {
+  name: tt.characterEscape,
+  tokenize: tokenizeCharacterEscape
+}
 
 export default characterEscape
 

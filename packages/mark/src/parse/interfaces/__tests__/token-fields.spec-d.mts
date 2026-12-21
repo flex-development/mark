@@ -29,6 +29,12 @@ describe('unit-d:parse/interfaces/TokenFields', () => {
       .toEqualTypeOf<Nilable<ContentType>>()
   })
 
+  it('should match [malformed?: boolean | null | undefined]', () => {
+    expectTypeOf<TestSubject>()
+      .toHaveProperty('malformed')
+      .toEqualTypeOf<Nilable<boolean>>()
+  })
+
   it('should match [next?: Token | null | undefined]', () => {
     expectTypeOf<TestSubject>()
       .toHaveProperty('next')

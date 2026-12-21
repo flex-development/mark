@@ -9,15 +9,19 @@ exports[`unit:parse > should return parse context (0) 1`] = `
     "literal": {
       "null": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
         {
@@ -72,15 +76,19 @@ exports[`unit:parse > should return parse context (0) 1`] = `
       ],
       "92": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
       ],
@@ -135,15 +143,19 @@ exports[`unit:parse > should return parse context (1) 1`] = `
     "literal": {
       "null": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
         {
@@ -198,15 +210,19 @@ exports[`unit:parse > should return parse context (1) 1`] = `
       ],
       "92": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
       ],
@@ -262,15 +278,19 @@ exports[`unit:parse > should return parse context (2) 1`] = `
     "literal": {
       "null": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
         {
@@ -325,15 +345,19 @@ exports[`unit:parse > should return parse context (2) 1`] = `
       ],
       "92": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
       ],
@@ -384,15 +408,19 @@ exports[`unit:parse > should return parse context (3) 1`] = `
     "literal": {
       "null": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
         {
@@ -447,15 +475,19 @@ exports[`unit:parse > should return parse context (3) 1`] = `
       ],
       "92": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
       ],
@@ -506,15 +538,19 @@ exports[`unit:parse > should return parse context (4) 1`] = `
     "literal": {
       "null": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
         {
@@ -569,15 +605,19 @@ exports[`unit:parse > should return parse context (4) 1`] = `
       ],
       "92": [
         {
+          "name": "hexEscape",
           "tokenize": [Function tokenizeHexEscape],
         },
         {
+          "name": "nulEscape",
           "tokenize": [Function tokenizeNulEscape],
         },
         {
+          "name": "unicodeEscape",
           "tokenize": [Function tokenizeUnicodeEscape],
         },
         {
+          "name": "characterEscape",
           "tokenize": [Function tokenizeCharacterEscape],
         },
       ],

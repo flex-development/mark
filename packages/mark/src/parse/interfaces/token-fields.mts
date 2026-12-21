@@ -41,6 +41,11 @@ interface TokenFields {
   contentType?: ContentType | null | undefined
 
   /**
+   * Whether the token represents malformed syntax.
+   */
+  malformed?: boolean | null | undefined
+
+  /**
    * The next token in a list of linked tokens.
    *
    * @see {@linkcode Token}

@@ -7,8 +7,8 @@ import { asciiDigit } from '@flex-development/mark-util-character'
 import { codes, tt } from '@flex-development/mark-util-symbol'
 import type {
   Code,
-  Construct,
   Effects,
+  NamedConstruct,
   State,
   TokenizeContext
 } from '@flex-development/mark/parse'
@@ -16,11 +16,25 @@ import type {
 /**
  * The `nul` escape sequence construct.
  *
- * @see {@linkcode Construct}
+ * Matches `\0` when it is not immediately followed by an ASCII digit.
  *
- * @const {Construct} nulEscape
+ * When using the default escape sequence construct record,
+ * a sequence such as `\01` falls back to the general character escape sequence
+ * construct, which captures `\0` and leaves `1` unconsumed.
+ *
+ * Emits a `nulEscape` token containing:
+ *
+ * - `escapeMarker`: the backslash
+ * - `nulEscapeValue`: the zero
+ *
+ * @see {@linkcode NamedConstruct}
+ *
+ * @const {NamedConstruct} nulEscape
  */
-const nulEscape: Construct = { tokenize: tokenizeNulEscape }
+const nulEscape: NamedConstruct = {
+  name: tt.nulEscape,
+  tokenize: tokenizeNulEscape
+}
 
 export default nulEscape
 
@@ -84,20 +98,20 @@ function tokenizeNulEscape(
    *  The next state
    */
   function zero(this: void, code: Code): State | undefined {
-    // the escape value of a `nul` escape sequence must be `0`.
+    // the escape sequence value of a nul escape must be `0`.
     if (code !== codes.digit0) return nok(code)
 
-    // capture the nul escape value.
+    // capture the nul escape sequence value.
     effects.enter(tt.nulEscapeValue)
     effects.consume(code)
     effects.exit(tt.nulEscapeValue)
 
-    // ensure a digit does not follow the escape value.
+    // ensure a digit does not follow the escape sequence value.
     return afterZero
   }
 
   /**
-   * After the escape value.
+   * After the escape sequence value.
    *
    * @this {void}
    *

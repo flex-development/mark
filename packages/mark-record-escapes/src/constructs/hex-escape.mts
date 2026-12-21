@@ -8,9 +8,9 @@ import { asciiHexDigit } from '@flex-development/mark-util-character'
 import { codes, tt } from '@flex-development/mark-util-symbol'
 import type {
   Code,
-  Construct,
   Effects,
   MarkerSequence,
+  NamedConstruct,
   PartialConstruct,
   State,
   TokenizeContext
@@ -19,16 +19,34 @@ import type {
 /**
  * The hexadecimal escape sequence construct.
  *
- * @see {@linkcode Construct}
+ * Matches `\x` followed by exactly two (`2`) ASCII hexadecimal digits.
  *
- * @const {Construct} hexEscape
+ * If fewer than two hexadecimal digits follow the prefix, only the available
+ * digits are captured.\
+ * The escape token, and value token if present, are marked as `malformed`.\
+ * The first nonmatching code is not consumed.
+ *
+ * Emits a `hexEscape` token containing:
+ *
+ * - `characterEscape`: the `\x` prefix,
+ * containing the `escapeMarker` and `characterEscapeValue` tokens
+ * - `hexEscapeValue`: the hexadecimal digits, when present
+ *
+ * @see {@linkcode NamedConstruct}
+ *
+ * @const {NamedConstruct} hexEscape
  */
-const hexEscape: Construct = { tokenize: tokenizeHexEscape }
+const hexEscape: NamedConstruct = {
+  name: tt.hexEscape,
+  tokenize: tokenizeHexEscape
+}
 
 export default hexEscape
 
 /**
- * The hexadecimal escape value construct.
+ * The wellformed hexadecimal escape sequence value construct.
+ *
+ * Matches exactly two ASCII hexadecimal digits.
  *
  * @internal
  *
@@ -40,7 +58,13 @@ const hexEscapeValue: PartialConstruct = {
 }
 
 /**
- * The malformed hexadecimal escape value construct.
+ * The malformed hexadecimal escape sequence value construct.
+ *
+ * Captures the available hexadecimal digits when a wellformed escape sequence
+ * value cannot be captured.
+ *
+ * If no hexadecimal digits are encountered, tokenization succeeds without
+ * emitting a value token.
  *
  * @internal
  *
@@ -112,10 +136,10 @@ function tokenizeHexEscape(
    *  The next state
    */
   function x(this: void, code: Code): State | undefined {
-    // the character escape value of a hex escape sequence must be 'x'.
+    // the character escape sequence value of a hex escape must be 'x'.
     if (code !== codes.lowercaseX) return nok(code)
 
-    // capture the character escape value.
+    // capture the character escape sequence value.
     effects.enter(tt.characterEscapeValue)
     effects.consume(code)
     effects.exit(tt.characterEscapeValue)
@@ -123,8 +147,8 @@ function tokenizeHexEscape(
     // finish the inner character escape.
     effects.exit(tt.characterEscape)
 
-    // try capturing a wellformed escape value.
-    // if the attempt fails, try capturing a malformed escape value.
+    // try capturing a wellformed escape sequence value.
+    // if the attempt fails, try capturing a malformed escape sequence value.
     return effects.attempt(
       hexEscapeValue,
       endEscape,
@@ -133,7 +157,7 @@ function tokenizeHexEscape(
   }
 
   /**
-   * After a wellformed escape value.
+   * After a wellformed escape sequence value.
    *
    * @this {void}
    *
@@ -148,7 +172,7 @@ function tokenizeHexEscape(
   }
 
   /**
-   * After a malformed escape value.
+   * After a malformed escape sequence value.
    *
    * @this {void}
    *
@@ -164,7 +188,7 @@ function tokenizeHexEscape(
 }
 
 /**
- * Tokenize a wellformed escape value.
+ * Tokenize a wellformed hexadecimal escape sequence value.
  *
  * @internal
  *
@@ -195,7 +219,7 @@ function tokenizeHexEscapeValue(
   return startEscapeValue
 
   /**
-   * Start the escape value.
+   * Start the escape sequence value.
    *
    * @this {void}
    *
@@ -210,7 +234,7 @@ function tokenizeHexEscapeValue(
   }
 
   /**
-   * Finish the escape value.
+   * Finish the escape sequence value.
    *
    * @this {void}
    *
@@ -226,7 +250,7 @@ function tokenizeHexEscapeValue(
 }
 
 /**
- * Tokenize a malformed escape value.
+ * Tokenize a malformed hexadecimal escape sequence value.
  *
  * @internal
  *
@@ -257,7 +281,7 @@ function tokenizeMalformedHexEscapeValue(
   return startEscapeValue
 
   /**
-   * Start the escape value.
+   * Start the escape sequence value.
    *
    * @this {void}
    *
@@ -269,7 +293,7 @@ function tokenizeMalformedHexEscapeValue(
   function startEscapeValue(this: void, code: Code): State | undefined {
     if (!asciiHexDigit(code)) return ok(code)
 
-    // start the escape value.
+    // start the escape sequence value.
     effects.enter(tt.hexEscapeValue)
 
     // try capturing no more than 2 hex digits.
@@ -282,7 +306,7 @@ function tokenizeMalformedHexEscapeValue(
   }
 
   /**
-   * Finish the escape value.
+   * Finish the escape sequence value.
    *
    * @this {void}
    *

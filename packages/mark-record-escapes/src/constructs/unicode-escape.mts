@@ -8,25 +8,48 @@ import { asciiHexDigit } from '@flex-development/mark-util-character'
 import { codes, tt } from '@flex-development/mark-util-symbol'
 import type {
   Code,
-  Construct,
   Effects,
   MarkerSequence,
+  NamedConstruct,
   PartialConstruct,
   State,
   TokenizeContext
 } from '@flex-development/mark/parse'
 
 /**
- * The unicode escape sequence construct.
+ * The Unicode escape sequence construct.
  *
- * @const {Construct} unicodeEscape
+ * Matches `\u` followed by exactly four (`4`) ASCII hexadecimal digits.
+ *
+ * If fewer than four hexadecimal digits follow the prefix, only the available
+ * digits are captured.\
+ * The escape token, and value token if present, are marked as `malformed`.\
+ * The first nonmatching code is not consumed.
+ *
+ * Emits a `unicodeEscape` token containing:
+ *
+ * - `characterEscape`: the `\u` prefix,
+ * containing the `escapeMarker` and `characterEscapeValue` tokens
+ * - `unicodeEscapeValue`: the hexadecimal digits, when present
+ *
+ * > 👉 **Note**: Braced escapes (e.g. `\u{1F680}`) are not supported.\
+ * > This construct captures the `\u` prefix as a malformed escape in that case.
+ *
+ * @see {@linkcode NamedConstruct}
+ *
+ * @const {NamedConstruct} unicodeEscape
  */
-const unicodeEscape: Construct = { tokenize: tokenizeUnicodeEscape }
+const unicodeEscape: NamedConstruct = {
+  name: tt.unicodeEscape,
+  tokenize: tokenizeUnicodeEscape
+}
 
 export default unicodeEscape
 
 /**
- * The unicode escape value construct.
+ * The wellformed Unicode escape sequence value construct.
+ *
+ * Matches exactly four ASCII hexadecimal digits.
  *
  * @internal
  *
@@ -38,7 +61,13 @@ const unicodeEscapeValue: PartialConstruct = {
 }
 
 /**
- * The malformed unicode escape value construct.
+ * The malformed Unicode escape sequence value construct.
+ *
+ * Captures the available hexadecimal digits when a wellformed escape sequence
+ * value cannot be captured.
+ *
+ * If no hexadecimal digits are encountered, tokenization succeeds without
+ * emitting a value token.
  *
  * @internal
  *
@@ -50,7 +79,7 @@ const malformedUnicodeEscapeValue: PartialConstruct = {
 }
 
 /**
- * Tokenize a unicode escape sequence.
+ * Tokenize a Unicode escape sequence.
  *
  * @internal
  *
@@ -110,10 +139,10 @@ function tokenizeUnicodeEscape(
    *  The next state
    */
   function u(this: void, code: Code): State | undefined {
-    // the character escape value of a unicode escape sequence must be 'u'.
+    // the character escape sequence value of a unicode escape must be 'u'.
     if (code !== codes.lowercaseU) return nok(code)
 
-    // capture the character escape value.
+    // capture the character escape sequence value.
     effects.enter(tt.characterEscapeValue)
     effects.consume(code)
     effects.exit(tt.characterEscapeValue)
@@ -121,8 +150,8 @@ function tokenizeUnicodeEscape(
     // finish the inner character escape.
     effects.exit(tt.characterEscape)
 
-    // try capturing a wellformed escape value.
-    // if the attempt fails, try capturing a malformed escape value.
+    // try capturing a wellformed escape sequence value.
+    // if the attempt fails, try capturing a malformed escape sequence value.
     return effects.attempt(
       unicodeEscapeValue,
       endEscape,
@@ -131,7 +160,7 @@ function tokenizeUnicodeEscape(
   }
 
   /**
-   * After a wellformed escape value.
+   * After a wellformed escape sequence value.
    *
    * @this {void}
    *
@@ -146,7 +175,7 @@ function tokenizeUnicodeEscape(
   }
 
   /**
-   * After a malformed escape value.
+   * After a malformed escape sequence value.
    *
    * @this {void}
    *
@@ -162,7 +191,7 @@ function tokenizeUnicodeEscape(
 }
 
 /**
- * Tokenize a wellformed escape value.
+ * Tokenize a wellformed Unicode escape sequence value.
  *
  * @internal
  *
@@ -198,7 +227,7 @@ function tokenizeUnicodeEscapeValue(
   return startEscapeValue
 
   /**
-   * Start the escape value.
+   * Start the escape sequence value.
    *
    * @this {void}
    *
@@ -213,7 +242,7 @@ function tokenizeUnicodeEscapeValue(
   }
 
   /**
-   * Finish the escape value.
+   * Finish the escape sequence value.
    *
    * @this {void}
    *
@@ -229,7 +258,7 @@ function tokenizeUnicodeEscapeValue(
 }
 
 /**
- * Tokenize a malformed escape value.
+ * Tokenize a malformed Unicode escape sequence value.
  *
  * @internal
  *
@@ -262,7 +291,7 @@ function tokenizeMalformedUnicodeEscapeValue(
   return startEscapeValue
 
   /**
-   * Start the escape value.
+   * Start the escape sequence value.
    *
    * @this {void}
    *
@@ -274,7 +303,7 @@ function tokenizeMalformedUnicodeEscapeValue(
   function startEscapeValue(this: void, code: Code): State | undefined {
     if (!asciiHexDigit(code)) return ok(code)
 
-    // start the escape value.
+    // start the escape sequence value.
     effects.enter(tt.unicodeEscapeValue)
 
     // try capturing no more than 4 hex digits.
@@ -287,7 +316,7 @@ function tokenizeMalformedUnicodeEscapeValue(
   }
 
   /**
-   * Finish the escape value.
+   * Finish the escape sequence value.
    *
    * @this {void}
    *
