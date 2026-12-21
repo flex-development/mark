@@ -4,7 +4,7 @@
  */
 
 import type { Options } from '@flex-development/mark-factory-space'
-import { whitespace } from '@flex-development/mark-util-character'
+import { eos, whitespace } from '@flex-development/mark-util-character'
 import type {
   Code,
   CodeCheck,
@@ -19,7 +19,23 @@ import { ok as assert } from 'devlop'
 export default factorySpace
 
 /**
- * Tokenize spaces and tabs.
+ * Tokenize whitespace.
+ *
+ * By default, the factory consumes character codes matched
+ * by the {@linkcode whitespace} predicate.\
+ * A custom matcher can be supplied through `options.test`.\
+ * The {@linkcode eos} code cannot be matched.
+ *
+ * If no matching codes can be consumed, the factory switches to `options.nok`
+ * when provided, or to `ok` otherwise, without emitting a token or consuming
+ * any character codes.
+ *
+ * The limit, `options.max`, counts matching character codes, not source offsets
+ * or columns.\
+ * Normalized horizontal tabs and their virtual spaces each count as one code.\
+ * For example, a limit of `3` permits at most two (`2`) codes to be consumed;
+ * a limit of `1` permits none.\
+ * A limit of `0`, `null`, or `undefined` imposes no bound.
  *
  * @see {@linkcode Effectors}
  * @see {@linkcode Options}
@@ -44,7 +60,18 @@ function factorySpace(
 ): State
 
 /**
- * Tokenize spaces and tabs.
+ * Tokenize whitespace.
+ *
+ * The factory consumes character codes matched by the {@linkcode whitespace}
+ * predicate.\
+ * If no matching codes can be consumed, the factory switches to `ok` without
+ * emitting a token or consuming any character codes.
+ *
+ * The `max` counts matching character codes, not source offsets or columns.\
+ * Normalized horizontal tabs and their virtual spaces each count as one code.\
+ * For example, a limit of `3` permits at most two (`2`) codes to be consumed;
+ * a limit of `1` permits none.\
+ * A limit of `0`, `null`, or `undefined` imposes no bound.
  *
  * @see {@linkcode Effectors}
  * @see {@linkcode State}
@@ -60,7 +87,7 @@ function factorySpace(
  *  The token type to capture whitespace as.\
  *  If omitted, whitespace will be captured without emitting a token
  * @param {number | null | undefined} [max]
- *  The maximum number of spaces/tabs to consume (exclusive)
+ *  The maximum number of whitespace codes to consume (exclusive)
  * @return {State}
  *  The initial state
  */
@@ -73,7 +100,22 @@ function factorySpace(
 ): State
 
 /**
- * Tokenize spaces and tabs.
+ * Tokenize whitespace.
+ *
+ * By default, the factory consumes character codes matched
+ * by the {@linkcode whitespace} predicate.\
+ * A custom matcher can be supplied through `options.test`.\
+ * The {@linkcode eos} code cannot be matched.
+ *
+ * If no matching codes can be consumed, the factory switches to `options.nok`
+ * when provided, or to `ok` otherwise, without emitting a token or consuming
+ * any character codes.
+ *
+ * The limit counts matching character codes, not source offsets or columns.\
+ * Normalized horizontal tabs and their virtual spaces each count as one code.\
+ * For example, a limit of `3` permits at most two (`2`) codes to be consumed;
+ * a limit of `1` permits none.\
+ * A limit of `0`, `null`, or `undefined` imposes no bound.
  *
  * @see {@linkcode Effects}
  * @see {@linkcode Options}
@@ -90,7 +132,7 @@ function factorySpace(
  * @param {Options | TokenType | null | undefined} [options]
  *  The tokenization options or the token type to capture whitespace as
  * @param {number | null | undefined} [max]
- *  The maximum number of spaces/tabs to consume (exclusive)
+ *  The maximum number of whitespace codes to consume (exclusive)
  * @return {State}
  *  The initial state
  */
@@ -104,7 +146,7 @@ function factorySpace(
   if (typeof options === 'string') {
     options = { max, type: options }
   } else {
-    options ??= {}
+    options ??= { max }
   }
 
   /**
@@ -143,7 +185,7 @@ function factorySpace(
     assert(typeof options === 'object', 'expected `options` object')
 
     // start the whitespace sequence.
-    if (test(code)) {
+    if (!eos(code) && test(code)) {
       options.type && effects.enter(options.type, options.fields)
       return insideWhitespace(code)
     }
@@ -166,7 +208,7 @@ function factorySpace(
 
     // still inside the whitespace sequence.
     // the sequence length is less than the maximum.
-    if (test(code) && size++ < limit) {
+    if (!eos(code) && test(code) && size++ < limit) {
       effects.consume(code)
       return insideWhitespace
     }

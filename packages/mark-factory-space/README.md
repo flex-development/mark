@@ -5,11 +5,11 @@
 [![npm downloads](https://img.shields.io/npm/dm/@flex-development/mark-factory-space.svg)](https://www.npmcharts.com/compare/@flex-development/mark-factory-space?interval=30)
 [![minified bundle size](https://badgen.net/bundlephobia/min/@flex-development/mark-factory-space?cache)](https://bundlephobia.com/package/@flex-development/mark-factory-space)
 [![install size](https://packagephobia.now.sh/badge?p=@flex-development/mark-factory-space)](https://packagephobia.now.sh/result?p=@flex-development/mark-factory-space)
-[![tree shaking suppport](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-factory-space)](https://bundlephobia.com/package/@flex-development/mark-factory-space)
+[![tree shaking support](https://badgen.net/bundlephobia/tree-shaking/@flex-development/mark-factory-space)](https://bundlephobia.com/package/@flex-development/mark-factory-space)
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
-[mark][] factory to parse [whitespace][ws].
+[`mark`][mark] factory to parse whitespace
 
 ## Contents
 
@@ -21,15 +21,22 @@
   - [`factorySpace(effects, ok[, options])`][api-factory]
 - [Types](#types)
   - [`Options`][types-options]
-- [Contribute](#contribute)
+- [Project](#project)
+  - [Version](#version)
+  - [Contribute](#contribute)
+  - [Sponsor](#sponsor)
 
 ## What is this?
 
-This package exposes states to parse spaces and/or tabs.
+This package exposes states to parse whitespace.\
+The whitespace matcher can be customized.
 
 ## When should I use this?
 
-This package may be useful when making your own mark extensions.
+Use this factory when implementing constructs that consume whitespace, such as indentation, padding, or separators.
+
+Whitespace can be consumed with or without emitting a token,
+and the number of matching character codes to consume can be limited.
 
 ## Install
 
@@ -64,7 +71,55 @@ In browsers with [`esm.sh`][esmsh]:
 
 ## Use
 
-**TODO**: use
+Use the factory to define a whitespace construct:
+
+```ts
+import type { Construct, Event, TokenizeContext } from '@flex-development/mark/parse'
+import { factorySpace } from '@flex-development/mark-factory-space'
+import { createTokenizer, initialize } from '@flex-development/mark-parser'
+import { codes, ev } from '@flex-development/mark-util-symbol'
+
+/**
+ * The whitespace construct.
+ *
+ * @const {Construct} whitespace
+ */
+const whitespace: Construct = {
+  tokenize(effects, ok, nok) {
+    return factorySpace(effects, ok, { max: 3, nok, type: 'whitespace' })
+  }
+}
+
+/**
+ * The tokenization context.
+ *
+ * @const {TokenizeContext} context
+ */
+const context: TokenizeContext = createTokenizer(initialize([whitespace]))
+
+/**
+ * The list of events.
+ *
+ * @const {Event[]} events
+ */
+const events: Event[] = context.write(['   x  ', codes.eos])
+
+/**
+ * The whitespace runs.
+ *
+ * @const {string[]} runs
+ */
+const runs: string[] = events
+  .filter(([event]) => event === ev.exit)
+  .map(([, token, self]) => self.sliceSerialize(token))
+
+// runs: ['  ', ' ', '  ']
+```
+
+The initializer consumes character codes that do not match the construct without producing events for them.
+
+The limit is exclusive and applies to each invocation of the factory.\
+Here, each token spans at most two matching character codes.
 
 ## API
 
@@ -73,14 +128,26 @@ The default export is `factorySpace`.
 
 ### `factorySpace(effects, ok[, options])`
 
-Tokenize spaces and tabs.
+Tokenize whitespace.
+
+By default, the factory consumes character codes matched by the [`whitespace`][whitespace] predicate.\
+A custom matcher can be supplied through `options.test`.\
+The [`eos`][eos] code cannot be matched.
+
+If no matching codes can be consumed, the factory switches to `options.nok` when provided, or to `ok` otherwise,
+without emitting a token or consuming any character codes.
+
+The limit counts matching character codes, not source offsets or columns.\
+Normalized horizontal tabs and their virtual spaces each count as one code.\
+For example, a limit of `3` permits at most two (`2`) codes to be consumed; a limit of `1` permits none.\
+A limit of `0`, `null`, or `undefined` imposes no bound.
 
 #### Overloads
 
 ```ts
 function factorySpace(
   this: void,
-  effects: Effects,
+  effects: Effectors,
   ok: State,
   options?: Options | null | undefined
 ): State
@@ -89,7 +156,7 @@ function factorySpace(
 ```ts
 function factorySpace(
   this: void,
-  effects: Effects,
+  effects: Effectors,
   ok: State,
   type?: TokenType | null | undefined,
   max?: number | null | undefined
@@ -98,7 +165,7 @@ function factorySpace(
 
 #### Parameters
 
-- `effects` ([`Effects`][effects])
+- `effects` ([`Effectors`][effectors])
   — the context object used to transition the state machine
 - `ok` ([`State`][state])
   — the successful tokenization state
@@ -108,7 +175,7 @@ function factorySpace(
   — the token type to capture whitespace as.\
   if omitted, whitespace will be captured without emitting a token
 - `max` (`number` | `null` | `undefined`, optional)
-  — the maximum number of spaces/tabs to consume (exclusive)
+  — the maximum number of whitespace codes to consume (exclusive)
 
 #### Returns
 
@@ -126,13 +193,17 @@ Options for tokenizing whitespace (`interface`).
 ### Properties
 
 - `fields` ([`TokenFields`][token-fields] | `null` | `undefined`, optional)
-  — the token fields to apply if whitespace is encountered
+  — the fields to apply to the emitted token
 - `max` (`number` | `null` | `undefined`, optional)
-  — the maximum number of spaces/tabs to consume (exclusive)
-  - **default**: `max ? max - 1 : Number.POSITIVE_INFINITY`
+  — the maximum number of whitespace codes to consume (exclusive).\
+  a value of `0`, `null`, or `undefined` imposes no limit
 - `nok` ([`State`][state] | `null` | `undefined`, optional)
   — the failed tokenization state.\
-  this state is switched to when no whitespace can be captured
+  this state is switched to when no whitespace can be captured.\
+  if omitted, the successful tokenization state is used instead
+- `test` ([`CodeCheck`][code-check] | `null` | `undefined`, optional)
+  — the whitespace matcher
+  - **default**: [`whitespace`][whitespace]
 - `type` ([`TokenType`][token-type] | `null` | `undefined`, optional)
   — the token type to capture whitespace as.\
   if omitted, whitespace will be captured without emitting a token
@@ -157,17 +228,21 @@ Support long-term stability by sponsoring Flex Development.
 
 [api-factory]: #factoryspaceeffects-ok-options
 
+[code-check]: ../mark/src/parse/types/code-check.mts
+
 [code-of-conduct]: ../../CODE_OF_CONDUCT.md
 
 [contributing]: ../../CONTRIBUTING.md
 
-[mark]: ../../README.md
+[effectors]: ../mark/src/parse/types/effectors.mts
 
-[effects]: ../mark/src/parse/interfaces/effects.mts
+[eos]: ../mark-util-character/README.md#eoscode
 
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
 [esmsh]: https://esm.sh
+
+[mark]: ../mark/README.md
 
 [semver]: https://semver.org
 
@@ -181,6 +256,6 @@ Support long-term stability by sponsoring Flex Development.
 
 [typescript]: https://www.typescriptlang.org
 
-[ws]: https://github.com/micromark/micromark/tree/main/packages/micromark-util-character#markdownlineendingorspacecode
+[whitespace]: ../mark-util-character/README.md#whitespacecode
 
 [yarn]: https://yarnpkg.com
