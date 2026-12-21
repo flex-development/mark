@@ -47,19 +47,17 @@
       "mark": "./src/index.mts",
       "default": "./dist/index.mjs"
     },
-    "./package.json": "./package.json",
-    "./utils": {
-      "mark": "./src/utils/index.mts",
-      "default": "./dist/utils/index.mjs"
-    }
+    "./package.json": "./package.json"
   },
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "dependencies": {
     "@flex-development/mark": "workspace:1.0.0-alpha.18",
     "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5",
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16",
     "devlop": "1.1.0"
+  },
+  "devDependencies": {
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
   },
   "sideEffects": false
 }

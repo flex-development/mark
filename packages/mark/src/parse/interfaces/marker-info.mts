@@ -16,7 +16,7 @@ import type {
 interface MarkerInfo {
   /**
    * The character code to consume, the character code matcher,
-   * or `true` to match any code.
+   * or `true` to match any character code except end of stream.
    *
    * @see {@linkcode CodeCheck}
    * @see {@linkcode Marker}

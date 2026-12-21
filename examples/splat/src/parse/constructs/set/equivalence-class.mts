@@ -4,7 +4,6 @@
  */
 
 import factoryMarkers from '@flex-development/mark-factory-markers'
-import { eos } from '@flex-development/mark-util-character'
 import { codes } from '@flex-development/mark-util-symbol'
 import type {
   Code,
@@ -96,19 +95,7 @@ function tokenizeEquivalenceClass(
       codes.leftSquareBracket,
       codes.equals,
       {
-        /**
-         * Check if `code` can represent a class value.
-         *
-         * @this {void}
-         *
-         * @param {unknown} code
-         *  The character code to check
-         * @return {boolean}
-         *  Whether `code` can represent a class value
-         */
-        code(this: void, code: unknown): boolean {
-          return !eos(code)
-        },
+        code: true,
         type: tt.equivalenceClassValue
       },
       codes.equals,

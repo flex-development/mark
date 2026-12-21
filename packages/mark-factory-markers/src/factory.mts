@@ -3,7 +3,7 @@
  * @module mark-factory-markers/factory
  */
 
-import { normalize } from '@flex-development/mark-factory-markers/utils'
+import { eos } from '@flex-development/mark-util-character'
 import type {
   Code,
   CodeCheck,
@@ -14,15 +14,20 @@ import type {
 } from '@flex-development/mark/parse'
 import { ok as assert } from 'devlop'
 import terminate from './internal/terminate.mts'
+import normalize from './normalize.mts'
 
 /**
  * Create a state that tokenizes a sequence of markers.
  *
  * The returned state consumes each marker in `markers` in order.\
- * Each marker produces a token using the specified token type.
+ * Each marker with a specified token type produces a token.
  *
- * If the input does not match the expected sequence,
- * tokenization fails without consuming the mismatching character.
+ * If the input fails to match on a required marker, tokenization fails without
+ * consuming the mismatching character code.\
+ * If failure occurs at an optional marker, tokenization terminates successfully
+ * without consuming that character code.
+ *
+ * The {@linkcode eos} code cannot be consumed as a marker.
  *
  * @see {@linkcode CodeCheck}
  * @see {@linkcode Effectors}
@@ -38,7 +43,7 @@ import terminate from './internal/terminate.mts'
  * @param {State} nok
  *  The failed tokenization state
  * @param {CodeCheck | Markers} markers
- *  The marker matcher, info object, code, or sequence
+ *  The marker matcher, code, info object, or sequence
  * @return {State}
  *  The initial state
  */
@@ -91,9 +96,11 @@ function factoryMarkers(
      *
      * @const {boolean} matches
      */
-    const matches: boolean = typeof info.code === 'function'
-      ? info.code(code)
-      : info.code === true || info.code === code
+    const matches: boolean = !eos(code) && (
+      typeof info.code === 'function'
+        ? info.code(code)
+        : info.code === true || info.code === code
+    )
 
     // unexpected code.
     if (!matches) return terminate(info.optional, ok, nok)(code)

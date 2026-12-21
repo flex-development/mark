@@ -24,8 +24,10 @@ import type {
   Token,
   TokenizeContext
 } from '@flex-development/docmark-util-types'
-import { factoryMarkers } from '@flex-development/mark-factory-markers'
-import { normalize } from '@flex-development/mark-factory-markers/utils'
+import {
+  factoryMarkers,
+  normalize
+} from '@flex-development/mark-factory-markers'
 import { factorySpace } from '@flex-development/mark-factory-space'
 import { eos, whitespace } from '@flex-development/mark-util-character'
 import { ok as assert } from 'devlop'

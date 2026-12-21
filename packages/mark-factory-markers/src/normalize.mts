@@ -1,6 +1,6 @@
 /**
- * @file Utilities - normalize
- * @module mark-factory-markers/utils/normalize
+ * @file normalize
+ * @module mark-factory-markers/normalize
  */
 
 import type {
@@ -12,13 +12,16 @@ import type {
 /**
  * Normalize a marker configuration.
  *
+ * Marker info objects are returned as-is.\
+ * Marker codes and predicates are converted to info objects.
+ *
  * @template {MarkerInfo} T
  *  The marker info
  *
  * @this {void}
  *
  * @param {CodeCheck | Marker | MarkerInfo} marker
- *  The marker matcher, info object, or code
+ *  The marker matcher, code, or info object
  * @return {T}
  *  The marker info object
  */

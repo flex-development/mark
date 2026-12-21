@@ -4,7 +4,6 @@
  */
 
 import factoryMarkers from '@flex-development/mark-factory-markers'
-import { eos } from '@flex-development/mark-util-character'
 import { codes, tt } from '@flex-development/mark-util-symbol'
 import type {
   Code,
@@ -69,7 +68,7 @@ function tokenizeCharacterEscape(
     // try capturing the escape marker and value.
     return factoryMarkers(effects, afterEscapeValue, nok, [
       { code, type: tt.escapeMarker },
-      { code: value, type: tt.characterEscapeValue }
+      { code: true, type: tt.characterEscapeValue }
     ])(code)
   }
 
@@ -86,19 +85,5 @@ function tokenizeCharacterEscape(
   function afterEscapeValue(this: void, code: Code): State | undefined {
     effects.exit(tt.characterEscape) // finish the character escape.
     return ok(code)
-  }
-
-  /**
-   * Check if `code` represents an escape sequence value.
-   *
-   * @this {void}
-   *
-   * @param {unknown} code
-   *  The current character code
-   * @return {boolean}
-   *  Whether `code` represents an escape value
-   */
-  function value(this: void, code: unknown): boolean {
-    return !eos(code)
   }
 }
