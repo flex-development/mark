@@ -43,14 +43,6 @@
     "dist"
   ],
   "exports": {
-    "./ast": {
-      "mark": "./src/ast/index.mts",
-      "default": "./dist/ast/index.d.mts"
-    },
-    "./ast/compile": {
-      "mark": "./src/ast/compile.mts",
-      "default": "./dist/ast/compile.d.mts"
-    },
     "./compile": {
       "mark": "./src/compile/index.mts",
       "default": "./dist/compile/index.d.mts"
@@ -63,6 +55,14 @@
     "./parse": {
       "mark": "./src/parse/index.mts",
       "default": "./dist/parse/index.d.mts"
+    },
+    "./tree": {
+      "mark": "./src/tree/index.mts",
+      "default": "./dist/tree/index.d.mts"
+    },
+    "./tree/compile": {
+      "mark": "./src/tree/compile.mts",
+      "default": "./dist/tree/compile.d.mts"
     }
   },
   "imports": {

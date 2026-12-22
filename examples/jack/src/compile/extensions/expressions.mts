@@ -9,14 +9,14 @@ import type {
   SerializedStringMarker
 } from '@flex-development/jack/ast'
 import { nt, tt } from '@flex-development/jack/symbol'
+import type { Token } from '@flex-development/mark/parse'
 import type {
   Closer,
   CompileContext,
   Extension,
   Node,
   Opener
-} from '@flex-development/mark/ast'
-import type { Token } from '@flex-development/mark/parse'
+} from '@flex-development/mark/tree'
 import { ok } from 'devlop'
 import {
   arrayExpression,

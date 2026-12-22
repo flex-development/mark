@@ -8,8 +8,8 @@
   "extends": "../../tsconfig.build.json",
   "files": [
     "typings/@flex-development/docmark-util-types/index.d.mts",
-    "typings/@flex-development/mark/ast/index.d.mts",
-    "typings/@flex-development/mark/parse/index.d.mts"
+    "typings/@flex-development/mark/parse/index.d.mts",
+    "typings/@flex-development/mark/tree/index.d.mts"
   ],
   "include": ["src/**/**.mts"],
   "references": [

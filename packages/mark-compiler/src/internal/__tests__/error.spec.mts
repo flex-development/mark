@@ -7,12 +7,12 @@ import boom from '#fixtures/boom'
 import tokens from '#fixtures/tokens'
 import testSubject from '#internal/error'
 import thrower from '#tests/utils/thrower'
+import type { Token } from '@flex-development/mark/parse'
 import type {
   CompileContext,
   OnEnterError,
   OnExitError
-} from '@flex-development/mark/ast'
-import type { Token } from '@flex-development/mark/parse'
+} from '@flex-development/mark/tree'
 import { pick } from '@flex-development/tutils'
 import {
   beforeAll,

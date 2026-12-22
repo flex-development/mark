@@ -94,12 +94,6 @@ labels:
   - name: scope:dependencies
     description: dependency updates
     color: 74cefc
-  - name: scope:ast
-    description: '@flex-development/mark/ast'
-    color: 74cefc
-  - name: scope:ast/compile
-    description: '@flex-development/mark/ast/compile'
-    color: 74cefc
   - name: scope:compile
     description: '@flex-development/mark/compile'
     color: 74cefc
@@ -111,6 +105,12 @@ labels:
     color: 74cefc
   - name: scope:parse
     description: '@flex-development/mark/parse'
+    color: 74cefc
+  - name: scope:tree
+    description: '@flex-development/mark/tree'
+    color: 74cefc
+  - name: scope:tree/compile
+    description: '@flex-development/mark/tree/compile'
     color: 74cefc
   - name: package:mark
     description: '@flex-development/mark'

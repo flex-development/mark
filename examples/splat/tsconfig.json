@@ -9,8 +9,8 @@
   "extends": "../../tsconfig.json",
   "files": [
     "../../typings/chai/index.d.mts",
-    "typings/@flex-development/mark/ast/index.d.mts",
-    "typings/@flex-development/mark/parse/index.d.mts"
+    "typings/@flex-development/mark/parse/index.d.mts",
+    "typings/@flex-development/mark/tree/index.d.mts"
   ],
   "include": ["**/*.mts"],
   "references": [

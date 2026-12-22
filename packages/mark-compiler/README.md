@@ -18,20 +18,20 @@ extensible event compiler for [`mark`][mark]
 - [Install](#install)
 - [Use](#use)
 - [API](#api)
-  - [`@flex-development/mark-compiler/ast`](#ast)
-    - [`create([options])`][api-create-ast]
   - [`@flex-development/mark-compiler/compile`](#compile)
     - [`create(options)`][api-create-compile]
+  - [`@flex-development/mark-compiler/tree`](#tree)
+    - [`create([options])`][api-create-tree]
   - [Event compilation](#event-compilation)
 - [Types](#types)
-  - [`@flex-development/mark-compiler/ast`](#flex-developmentmark-compilerast)
-    - [`FinalizeContext`][types-finalize-context-ast]
-    - [`Options`][types-options-ast]
   - [`@flex-development/mark-compiler/compile`](#flex-developmentmark-compilercompile)
     - [`Enterer`][types-enterer]
     - [`Exiter`][types-exiter]
     - [`FinalizeContext`][types-finalize-context-compile]
     - [`Options`][types-options-compile]
+  - [`@flex-development/mark-compiler/tree`](#flex-developmentmark-compilertree)
+    - [`FinalizeContext`][types-finalize-context-tree]
+    - [`Options`][types-options-tree]
 - [Project](#project)
   - [Version](#version)
   - [Contribute](#contribute)
@@ -45,13 +45,13 @@ Compilation handlers associate token types with operations that produce compilat
 Listeners, processing hooks, and transforms provide additional control over event processing and compilation results.
 
 The base compiler is result-agnostic.\
-The AST compiler specializes its operations for producing syntax trees.
+The tree compiler specializes its operations for producing syntax trees.
 
 ## When should I use this?
 
 Use this package when transforming a parser's event stream into a syntax tree or another representation.
 
-Use `@flex-development/mark-compiler/ast` when producing [unist][]-compatible syntax trees.
+Use `@flex-development/mark-compiler/tree` when producing [unist][]-compatible syntax trees.
 
 Use `@flex-development/mark-compiler/compile` when producing other compilation results,
 or when implementing a compiler with its own value management operations.
@@ -76,14 +76,14 @@ yarn add @flex-development/mark-compiler
 In Deno with [`esm.sh`][esmsh]:
 
 ```ts
-import { createCompiler } from 'https://esm.sh/@flex-development/mark-compiler/ast'
+import { createCompiler } from 'https://esm.sh/@flex-development/mark-compiler/tree'
 ```
 
 In browsers with [`esm.sh`][esmsh]:
 
 ```html
 <script type="module">
-  import { createCompiler } from 'https://esm.sh/@flex-development/mark-compiler/ast'
+  import { createCompiler } from 'https://esm.sh/@flex-development/mark-compiler/tree'
 </script>
 ```
 
@@ -193,9 +193,9 @@ then associate the `number` token type with node entry and exit handlers.
 `ast.mts`:
 
 ```ts
-import type { Root, Tree } from '@flex-development/mark/ast'
-import type {} from '@flex-development/mark/ast/compile'
-import { createCompiler } from '@flex-development/mark-compiler/ast'
+import type { Root, Tree } from '@flex-development/mark/tree'
+import type {} from '@flex-development/mark/tree/compile'
+import { createCompiler } from '@flex-development/mark-compiler/tree'
 import type { Literal } from 'unist'
 import { parse } from './events.mts'
 
@@ -209,7 +209,7 @@ interface NumberNode extends Literal {
   value: number
 }
 
-declare module '@flex-development/mark/ast' {
+declare module '@flex-development/mark/tree' {
   interface NodeMap {
     number: NumberNode
     root: Root<NumberNode>
@@ -272,7 +272,7 @@ The result is a `root` node containing the numeric literal nodes:
 }
 ```
 
-The type-only import `@flex-development/mark/ast/compile` registers AST compilation types
+The type-only import `@flex-development/mark/tree/compile` registers tree compilation types
 with the base event compilation protocol.\
 See [`mark`][mark] for more information about its type registries.
 
@@ -282,7 +282,7 @@ The base compiler does not require a syntax tree.\
 In this example, compilation values are numbers and number arrays, and the result is an array of numbers.
 
 Run the two compiler examples in separate TypeScript projects, each with a copy of `events.mts`.\
-This example does not use the AST compilation registrations from the previous example.
+This example does not use the tree compilation registrations from the previous example.
 
 `compile.mts`:
 
@@ -360,35 +360,6 @@ The compiler manages the stacks and dispatches the event handlers.
 This package has two entry points.\
 There is no root entry point.
 
-### ast
-
-`@flex-development/mark-compiler/ast`
-
-This entry point exports the identifier [`create`][api-create-ast] (also exported as `createCompiler`).\
-The default export is `create`.
-
-#### `create([options])`
-
-Create an event compiler that produces a syntax tree.
-
-The compiler specializes the base event compilation protocol with operations
-for creating, entering, exiting, and buffering nodes.
-
-Nodes are appended to their parents when entered, and their positions are established using the associated tokens.\
-The position of the root node is established using the event stream.
-
-> 👉 **Note**: A compilation context is intended for a single compilation.\
-> Create a new context for each compilation.
-
-##### Parameters
-
-- `options` ([`Options`][types-options-ast] | `null` | `undefined`, optional)
-  — options for creating the compiler
-
-##### Returns
-
-([`Context`][context-ast]) The event compilation context
-
 ### compile
 
 `@flex-development/mark-compiler/compile`
@@ -415,6 +386,35 @@ The initialization, buffering, value entry, and value exit operations determine 
 ##### Returns
 
 ([`Context`][context-compile]) The event compilation context
+
+### tree
+
+`@flex-development/mark-compiler/tree`
+
+This entry point exports the identifier [`create`][api-create-tree] (also exported as `createCompiler`).\
+The default export is `create`.
+
+#### `create([options])`
+
+Create an event compiler that produces a syntax tree.
+
+The compiler specializes the base event compilation protocol with operations
+for creating, entering, exiting, and buffering nodes.
+
+Nodes are appended to their parents when entered, and their positions are established using the associated tokens.\
+The position of the root node is established using the event stream.
+
+> 👉 **Note**: A compilation context is intended for a single compilation.\
+> Create a new context for each compilation.
+
+##### Parameters
+
+- `options` ([`Options`][types-options-tree] | `null` | `undefined`, optional)
+  — options for creating the compiler
+
+##### Returns
+
+([`Context`][context-tree]) The event compilation context
 
 ### Event compilation
 
@@ -443,51 +443,6 @@ Custom extension fields can be handled using `takeExtension`.
 This package is fully typed with [TypeScript][].\
 It exports additional types.\
 The shared compilation protocols and type registries are defined in [`mark`][mark].
-
-### `@flex-development/mark-compiler/ast`
-
-#### `FinalizeContext`
-
-Finalize the compilation context (`type`).
-
-```ts
-type FinalizeContext = (
-  this: void,
-  context: Context,
-  options: Options
-) => null | undefined | void
-```
-
-##### Parameters
-
-- `context` ([`Context`][context-ast])
-  — the event compilation context
-- `options` ([`Options`][types-options-ast])
-  — the options used to create the compiler
-
-##### Returns
-
-(`null` | `undefined` | `void`) Nothing
-
-#### `Options`
-
-Options for configuring an event compiler (`interface`).
-
-##### Properties
-
-- `extensions` ([`Extensions`][extensions-ast] | `null` | `undefined`, optional)
-  — an extension, collection of extensions, or extension factory
-- `finalizeContext` ([`FinalizeContext`][types-finalize-context-ast] | `null` | `undefined`, optional)
-  — finalize the compilation context
-- `from` ([`Point`][point] | `null` | `undefined`, optional)
-  — the point before the first character in the content
-  - **default**: `{ column: 1, line: 1, offset: 0 }`
-- `serializeNode` ([`SerializeNode`][serialize-node] | `null` | `undefined`, optional)
-  — serialize a node.\
-  by default, `undefined` is preserved, and nodes are converted to strings with `String`
-  - **default**: `String`
-- `takeExtension` ([`TakeExtension`][take-extension-ast] | `null` | `undefined`, optional)
-  — merge additional extension fields into the compiler configuration
 
 ### `@flex-development/mark-compiler/compile`
 
@@ -590,6 +545,51 @@ Options for configuring an event compiler (`interface`).
 - `takeExtension` ([`TakeExtension`][take-extension-compile] | `null` | `undefined`, optional)
   — merge additional extension fields into the compiler configuration
 
+### `@flex-development/mark-compiler/tree`
+
+#### `FinalizeContext`
+
+Finalize the compilation context (`type`).
+
+```ts
+type FinalizeContext = (
+  this: void,
+  context: Context,
+  options: Options
+) => null | undefined | void
+```
+
+##### Parameters
+
+- `context` ([`Context`][context-tree])
+  — the event compilation context
+- `options` ([`Options`][types-options-tree])
+  — the options used to create the compiler
+
+##### Returns
+
+(`null` | `undefined` | `void`) Nothing
+
+#### `Options`
+
+Options for configuring an event compiler (`interface`).
+
+##### Properties
+
+- `extensions` ([`Extensions`][extensions-tree] | `null` | `undefined`, optional)
+  — an extension, collection of extensions, or extension factory
+- `finalizeContext` ([`FinalizeContext`][types-finalize-context-tree] | `null` | `undefined`, optional)
+  — finalize the compilation context
+- `from` ([`Point`][point] | `null` | `undefined`, optional)
+  — the point before the first character in the content
+  - **default**: `{ column: 1, line: 1, offset: 0 }`
+- `serializeNode` ([`SerializeNode`][serialize-node] | `null` | `undefined`, optional)
+  — serialize a node.\
+  by default, `undefined` is preserved, and nodes are converted to strings with `String`
+  - **default**: `String`
+- `takeExtension` ([`TakeExtension`][take-extension-tree] | `null` | `undefined`, optional)
+  — merge additional extension fields into the compiler configuration
+
 ## Project
 
 ### Version
@@ -608,9 +608,9 @@ By interacting with this repository, organization, or community you agree to abi
 Small primitives power larger systems.\
 Support long-term stability by sponsoring Flex Development.
 
-[api-create-ast]: #createoptions
+[api-create-compile]: #createoptions
 
-[api-create-compile]: #createoptions-1
+[api-create-tree]: #createoptions-1
 
 [buffer]: ../mark/src/compile/types/buffer.mts
 
@@ -618,9 +618,9 @@ Support long-term stability by sponsoring Flex Development.
 
 [compile-value]: ../mark/src/compile/types/compile-value.mts
 
-[context-ast]: ../mark/src/ast/types/context.mts
-
 [context-compile]: ../mark/src/compile/types/context.mts
+
+[context-tree]: ../mark/src/tree/types/context.mts
 
 [contributing]: ../../CONTRIBUTING.md
 
@@ -628,9 +628,9 @@ Support long-term stability by sponsoring Flex Development.
 
 [esmsh]: https://esm.sh
 
-[extensions-ast]: ../mark/src/ast/types/extensions.mts
-
 [extensions-compile]: ../mark/src/compile/types/extensions.mts
+
+[extensions-tree]: ../mark/src/tree/types/extensions.mts
 
 [initialize-result]: ../mark/src/compile/types/initialize-result.mts
 
@@ -642,13 +642,13 @@ Support long-term stability by sponsoring Flex Development.
 
 [semver]: https://semver.org
 
-[serialize-node]: ../mark/src/ast/types/serialize-node.mts
+[serialize-node]: ../mark/src/tree/types/serialize-node.mts
 
 [serialize-value]: ../mark/src/compile/types/serialize-value.mts
 
-[take-extension-ast]: ../mark/src/ast/types/take-extension.mts
-
 [take-extension-compile]: ../mark/src/compile/types/take-extension.mts
+
+[take-extension-tree]: ../mark/src/tree/types/take-extension.mts
 
 [token]: ../mark/src/parse/interfaces/token.mts
 
@@ -656,13 +656,13 @@ Support long-term stability by sponsoring Flex Development.
 
 [types-exiter]: #exiter
 
-[types-finalize-context-ast]: #finalizecontext
+[types-finalize-context-compile]: #finalizecontext
 
-[types-finalize-context-compile]: #finalizecontext-1
+[types-finalize-context-tree]: #finalizecontext-1
 
-[types-options-ast]: #options
+[types-options-compile]: #options
 
-[types-options-compile]: #options-1
+[types-options-tree]: #options-1
 
 [typescript]: https://www.typescriptlang.org
 

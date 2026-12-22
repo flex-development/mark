@@ -3,12 +3,12 @@
  * @module examples/jack/compile/interfaces/tests/unit-d/Options
  */
 
+import type { List } from '@flex-development/mark/core'
+import type { Point, PreprocessOptions } from '@flex-development/mark/parse'
 import type {
   CreateExtensions,
   Extension
-} from '@flex-development/mark/ast'
-import type { List } from '@flex-development/mark/core'
-import type { Point, PreprocessOptions } from '@flex-development/mark/parse'
+} from '@flex-development/mark/tree'
 import type { Nilable, OptionalKeys } from '@flex-development/tutils'
 import { describe, expectTypeOf, it } from 'vitest'
 import type TestSubject from '../options.mts'

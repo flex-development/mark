@@ -65,13 +65,13 @@ yarn add @flex-development/mark
 
 Types are organized into the following subdomains:
 
-| Entry point                          | Description                                                  |
-| :----------------------------------- | :----------------------------------------------------------- |
-| `@flex-development/mark/core`        | Shared type utilities                                        |
-| `@flex-development/mark/parse`       | Preprocessing, parsing, tokenization, and syntax extensions  |
-| `@flex-development/mark/compile`     | Event compilation and compilation extensions                 |
-| `@flex-development/mark/ast`         | Syntax trees and AST-specific event compilation              |
-| `@flex-development/mark/ast/compile` | Registration of AST types with the base compilation protocol |
+| Entry point                           | Description                                                          |
+| :------------------------------------ | :------------------------------------------------------------------- |
+| `@flex-development/mark/core`         | Shared type utilities                                                |
+| `@flex-development/mark/parse`        | Preprocessing, parsing, tokenization, and syntax extensions          |
+| `@flex-development/mark/compile`      | Event compilation and compilation extensions                         |
+| `@flex-development/mark/tree`         | Syntax tree event compilation                                        |
+| `@flex-development/mark/tree/compile` | Registration of syntax tree types with the base compilation protocol |
 
 Import types directly from the relevant entry point:
 
@@ -136,17 +136,16 @@ Libraries implementing custom compilation contexts can register them in `Context
 
 ### Working with syntax trees
 
-When using the AST subdomain, import `@flex-development/mark/ast/compile` in your TypeScript program.\
-This entry point registers the AST compilation context, nodes, and trees with the base compilation protocol.\\
+When using the `tree` subdomain, import `@flex-development/mark/tree/compile` in your TypeScript program.\
+This entry point registers the syntax tree compilation context, nodes, and trees with the base compilation protocol.
 
-Instead of registering AST nodes and trees directly in the base compilation maps,
-**register custom nodes by augmenting `NodeMap`**.
+Instead of registering nodes directly in the base compilation maps, **register custom nodes by augmenting `NodeMap`**.
 
 For example:
 
 ```ts
-import type { Root } from '@flex-development/mark/ast'
-import type {} from '@flex-development/mark/ast/compile'
+import type { Root } from '@flex-development/mark/tree'
+import type {} from '@flex-development/mark/tree/compile'
 
 interface Text {
   type: 'text'
@@ -155,7 +154,7 @@ interface Text {
 
 type Document = Root<Text>
 
-declare module '@flex-development/mark/ast' {
+declare module '@flex-development/mark/tree' {
   interface FragmentChildMap {
     text: Text
   }

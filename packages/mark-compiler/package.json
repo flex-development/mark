@@ -47,15 +47,15 @@
     "dist"
   ],
   "exports": {
-    "./ast": {
-      "mark": "./src/ast/index.mts",
-      "default": "./dist/ast/index.mjs"
-    },
     "./compile": {
       "mark": "./src/compile/index.mts",
       "default": "./dist/compile/index.mjs"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./tree": {
+      "mark": "./src/tree/index.mts",
+      "default": "./dist/tree/index.mjs"
+    }
   },
   "imports": {
     "#fixtures/*": "./__fixtures__/*.mts",

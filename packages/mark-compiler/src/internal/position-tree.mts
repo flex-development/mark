@@ -3,8 +3,8 @@
  * @module mark-compiler/internal/positionTree
  */
 
-import type { Tree } from '@flex-development/mark/ast'
 import type { Position, Token } from '@flex-development/mark/parse'
+import type { Tree } from '@flex-development/mark/tree'
 import point from './point.mts'
 
 /**

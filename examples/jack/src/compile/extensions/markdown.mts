@@ -8,7 +8,7 @@ import type {
   Closer,
   Extension,
   Opener
-} from '@flex-development/mark/ast'
+} from '@flex-development/mark/tree'
 import * as md from '@flex-development/mdast-util-from-markdown'
 import {
   blockquote,

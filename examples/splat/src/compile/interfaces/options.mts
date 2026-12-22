@@ -3,16 +3,16 @@
  * @module examples/splat/compile/interfaces/Options
  */
 
-import type {
-  CreateExtensions,
-  Extension
-} from '@flex-development/mark/ast'
 import type { List } from '@flex-development/mark/core'
 import type {
   ContentType,
   Point,
   PreprocessOptions
 } from '@flex-development/mark/parse'
+import type {
+  CreateExtensions,
+  Extension
+} from '@flex-development/mark/tree'
 import type * as parse from '@flex-development/splat/parse'
 
 /**

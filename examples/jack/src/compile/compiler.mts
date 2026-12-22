@@ -4,14 +4,14 @@
  */
 
 import type { Options } from '@flex-development/jack/compile'
-import { createCompiler } from '@flex-development/mark-compiler/ast'
+import { createCompiler } from '@flex-development/mark-compiler/tree'
 import type {
   Compile,
   CompileContext,
   Config,
   Extension,
   Node
-} from '@flex-development/mark/ast'
+} from '@flex-development/mark/tree'
 import { ok } from 'devlop'
 import { toString } from 'mdast-util-to-string'
 import comments from './extensions/comments.mts'

@@ -3,14 +3,14 @@
  * @module examples/splat/compile/extension
  */
 
+import type { Token } from '@flex-development/mark/parse'
 import type {
   Closer,
   CompileContext,
   Extension,
   Node,
   Opener
-} from '@flex-development/mark/ast'
-import type { Token } from '@flex-development/mark/parse'
+} from '@flex-development/mark/tree'
 import type { HexEscape, UnicodeEscape } from '@flex-development/splat/ast'
 import { nt, tt } from '@flex-development/splat/symbol'
 import { ok } from 'devlop'

@@ -4,12 +4,12 @@
  */
 
 import { chars } from '@flex-development/mark-util-symbol'
+import type { Token } from '@flex-development/mark/parse'
 import type {
   CompileContext,
   OnEnterError,
   OnExitError
-} from '@flex-development/mark/ast'
-import type { Token } from '@flex-development/mark/parse'
+} from '@flex-development/mark/tree'
 import {
   stringifyPosition
 } from '@flex-development/unist-util-stringify-position'

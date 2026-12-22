@@ -3,11 +3,11 @@
  * @module examples/splat/compile/compiler
  */
 
-import { createCompiler } from '@flex-development/mark-compiler/ast'
+import { createCompiler } from '@flex-development/mark-compiler/tree'
 import type {
   Compile,
   CompileContext
-} from '@flex-development/mark/ast'
+} from '@flex-development/mark/tree'
 import type { Options } from '@flex-development/splat/compile'
 import tree from './extensions/tree.mts'
 

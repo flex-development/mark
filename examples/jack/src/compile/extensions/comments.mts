@@ -4,6 +4,7 @@
  */
 
 import { nt, tt } from '@flex-development/jack/symbol'
+import type { Token } from '@flex-development/mark/parse'
 import type {
   Buffer,
   Closer,
@@ -11,8 +12,7 @@ import type {
   Extension,
   Node,
   Opener
-} from '@flex-development/mark/ast'
-import type { Token } from '@flex-development/mark/parse'
+} from '@flex-development/mark/tree'
 import {
   enterdata,
   exitdata
