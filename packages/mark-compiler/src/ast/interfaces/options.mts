@@ -16,8 +16,7 @@ import type { Point } from '@flex-development/mark/parse'
  */
 interface Options {
   /**
-   * An extension, list of extensions,
-   * or a function returning the extensions to apply.
+   * An extension, collection of extensions, or extension factory.
    *
    * @see {@linkcode Extensions}
    */
@@ -41,7 +40,10 @@ interface Options {
   from?: Point | null | undefined
 
   /**
-   * Stringify a node.
+   * Serialize a node.
+   *
+   * By default, `undefined` is preserved,
+   * and nodes are converted to strings with {@linkcode String}.
    *
    * @see {@linkcode SerializeNode}
    *

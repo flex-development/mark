@@ -1,6 +1,6 @@
 {
   "name": "@flex-development/mark-compiler",
-  "description": "finite state machine compiler",
+  "description": "extensible event compiler",
   "version": "1.0.0-alpha.16",
   "keywords": [
     "compile",
@@ -65,8 +65,6 @@
     },
     "#tests/*": "./__tests__/*.mts"
   },
-  "module": "./dist/index.mjs",
-  "types": "./dist/index.d.mts",
   "dependencies": {
     "@flex-development/mark": "workspace:1.0.0-alpha.18",
     "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16",

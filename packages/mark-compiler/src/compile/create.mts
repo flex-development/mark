@@ -24,7 +24,7 @@ import type {
   StackedToken,
   TakeExtension
 } from '@flex-development/mark/compile'
-import type { IfNever, List } from '@flex-development/mark/core'
+import type { List } from '@flex-development/mark/core'
 import type {
   Event,
   Position,
@@ -42,22 +42,26 @@ export default create
 /**
  * Create an event compiler.
  *
- * @see {@linkcode CompileContext}
+ * The compiler processes parser events using configurable handlers, listeners,
+ * processing hooks, and transforms.
+ *
+ * The initialization, buffering, value entry, and value exit operations
+ * determine the structure of the compilation result.
+ *
+ * > 👉 **Note**: A compilation context is intended for a single compilation.\
+ * > Create a new context for each compilation.
+ *
  * @see {@linkcode Context}
- * @see {@linkcode IfNever}
  * @see {@linkcode Options}
  *
  * @this {void}
  *
  * @param {Options} options
  *  Options for creating the compiler
- * @return {IfNever<Context, CompileContext, Context>}
+ * @return {Context}
  *  The event compilation context
  */
-function create(
-  this: void,
-  options: Options
-): IfNever<Context, CompileContext, Context> {
+function create(this: void, options: Options): Context {
   /**
    * The event compilation context.
    *
@@ -164,11 +168,6 @@ function create(
 
     // push compilation result onto the stack.
     context.stack.push(result)
-
-    // prepare to use `sliceSerialize` from tokenizers.
-    if (context.sliceSerialize === sliceSerialize) {
-      Reflect.deleteProperty(context, 'sliceSerialize')
-    }
 
     // handle events before compilation.
     preprocess.call(context, events, result)

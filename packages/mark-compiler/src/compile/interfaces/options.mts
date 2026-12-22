@@ -31,7 +31,7 @@ interface Options {
   /**
    * Enter a compilation value.
    *
-   * The factory will handle updating stacks.
+   * The compiler will update the value and token stacks after this operation.
    *
    * @see {@linkcode Enterer}
    */
@@ -40,15 +40,14 @@ interface Options {
   /**
    * Exit a compilation value.
    *
-   * The factory will handle updating stacks.
+   * The compiler will update the value and token stacks before this operation.
    *
    * @see {@linkcode Exiter}
    */
   exit: Exiter
 
   /**
-   * An extension, list of extensions,
-   * or a function returning the extensions to apply.
+   * An extension, collection of extensions, or extension factory.
    *
    * @see {@linkcode Extensions}
    */
@@ -79,7 +78,10 @@ interface Options {
   initialize: InitializeResult
 
   /**
-   * Stringify a compilation value.
+   * Serialize a compilation value.
+   *
+   * By default, `undefined` is preserved, and all other values are converted to
+   * strings with {@linkcode String}.
    *
    * @see {@linkcode SerializeValue}
    *

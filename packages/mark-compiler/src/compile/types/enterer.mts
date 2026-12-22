@@ -9,8 +9,11 @@ import type { Token } from '@flex-development/mark/parse'
 /**
  * Enter a compilation value.
  *
- * @see {@linkcode Context}
+ * > 👉 **Note**: Neither `value` nor its corresponding `token` have been added
+ * > to their respective stacks yet.
+ *
  * @see {@linkcode CompileValue}
+ * @see {@linkcode Context}
  * @see {@linkcode Token}
  *
  * @this {Context}

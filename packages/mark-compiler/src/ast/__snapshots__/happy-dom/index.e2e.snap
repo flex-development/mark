@@ -4,5 +4,6 @@ exports[`e2e:mark-compiler/ast > should expose public api 1`] = `
 [
   "create",
   "createCompiler",
+  "default",
 ]
 `;

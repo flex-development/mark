@@ -9,13 +9,17 @@ import type { Context } from '@flex-development/mark/compile'
 /**
  * Finalize the compilation context.
  *
+ * This hook is called after the base compilation context has been created
+ * and before extensions are merged into its configuration.\
+ * It can be used to configure `context` and its operations.
+ *
  * @see {@linkcode Context}
  * @see {@linkcode Options}
  *
  * @this {void}
  *
  * @param {Context} context
- *  The current compilation context
+ *  The event compilation context
  * @param {Options} options
  *  The options used to create the compiler
  * @return {null | undefined | void}

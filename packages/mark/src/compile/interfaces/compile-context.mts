@@ -107,9 +107,10 @@ interface CompileContext {
   /**
    * Serialize the chunks spanning the specified range.
    *
-   * > 👉 **Note**: Returns an empty string by default.\
-   * > If a custom serializer has not been defined prior to event compilation,
-   * > a tokenizer's serializer will be assigned to this field.
+   * During event handling, this method is provided by the tokenization context
+   * associated with the current event.\
+   * Before event handling begins, or when there are no events to handle,
+   * an empty string is returned.
    *
    * @see {@linkcode SliceSerialize}
    */

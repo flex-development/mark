@@ -14,7 +14,6 @@ import type {
   Tree
 } from '@flex-development/mark/ast'
 import type {} from '@flex-development/mark/ast/compile'
-import type { IfNever } from '@flex-development/mark/core'
 import type { Position, Token } from '@flex-development/mark/parse'
 import { u } from '@flex-development/unist-util-builder'
 import { ok } from 'devlop'
@@ -22,24 +21,32 @@ import { ok } from 'devlop'
 export default create
 
 /**
- * Create an event compiler.
+ * Create an event compiler that produces a syntax tree.
  *
- * @see {@linkcode CompileContext}
+ * The compiler specializes the base event compilation protocol with operations
+ * for creating, entering, exiting, and buffering nodes.
+ *
+ * Nodes are appended to their parents when entered,
+ * and their positions are established using the associated tokens.\
+ * The position of the root node is established using the event stream.
+ *
+ * > 👉 **Note**: A compilation context is intended for a single compilation.\
+ * > Create a new context for each compilation.
+ *
  * @see {@linkcode Context}
- * @see {@linkcode IfNever}
  * @see {@linkcode Options}
  *
  * @this {void}
  *
  * @param {Options | null | undefined} [options]
  *  Options for creating the compiler
- * @return {IfNever<Context, CompileContext, Context>}
+ * @return {Context}
  *  The event compilation context
  */
 function create(
   this: void,
   options?: Options | null | undefined
-): IfNever<Context, CompileContext, Context> {
+): Context {
   return compiler({
     ...options,
     buffer,
