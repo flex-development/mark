@@ -21,7 +21,6 @@ import {
   sliceChunks
 } from '@flex-development/mark-util-serialize'
 import { chars, codes, ev } from '@flex-development/mark-util-symbol'
-import type { IfNever } from '@flex-development/mark/core'
 import type {
   Attempt,
   Chunk,
@@ -58,6 +57,7 @@ import createDebugger from './internal/create-debugger.mts'
 import createTokenFactory from './internal/create-token-factory.mts'
 import isList from './internal/is-list.mts'
 import toList from './internal/to-list.mts'
+import type preprocess from './preprocess.mts'
 import type Info from './types/info.mts'
 import type ReturnHandle from './types/return-handle.mts'
 
@@ -66,53 +66,118 @@ export default createTokenizer
 /**
  * Create a tokenizer.
  *
+ * An initial construct creates a tokenizer that processes content directly.\
+ * The context can tokenize via the `write` method.\
+ * A record of initial constructs creates a context whose parser provides
+ * child context factories for the specified content types.
+ *
+ * **Writing content**
+ *
+ * The `write` method accepts a character code, string, or list of chunks.
+ *
+ * To write a grapheme as one chunk, include the grapheme in a list of chunks.\
+ * The eos code (`null`) can be used to signal end of stream.
+ *
+ * Intermediate writes return an empty event list, allowing the tokenizer to
+ * continue processing content across subsequent writes.
+ *
+ * A stream break can be written explicitly when needed.\
+ * Running out of chunks during a nonfinal write does not implicitly insert a
+ * stream break into the stream.
+ *
+ * Both raw and preprocessed chunks can be written.\
+ * Empty string chunks are not supported, however.\
+ * Use {@linkcode preprocess} to process raw input before a write,
+ * or explicitly represent empty string chunks with {@linkcode codes.empty}.
+ *
  * @see {@linkcode Context}
- * @see {@linkcode IfNever}
  * @see {@linkcode Initialize}
  * @see {@linkcode Options}
  * @see {@linkcode Point}
- * @see {@linkcode TokenizeContext}
  *
  * @this {void}
  *
  * @param {Initialize} initialize
  *  The initial construct, a record of initial constructs,
- *  or a function that returns the initial construct or record
+ *  or a function that returns either
  * @param {Partial<Options> | Point | null | undefined} [options]
  *  The tokenizer options or the point before the first character in the content
- * @return {IfNever<Context, TokenizeContext, Context>}
+ * @return {Context}
  *  The tokenization context
  */
 function createTokenizer(
   this: void,
   initialize: Initialize,
   options?: Partial<Options> | Point | null | undefined
-): IfNever<Context, TokenizeContext, Context>
+): Context
 
 /**
  * Create a tokenizer.
  *
+ * An initial construct creates a tokenizer that processes content directly.\
+ * The context can tokenize via the `write` method.\
+ * A record of initial constructs creates a context whose parser provides
+ * child context factories for the specified content types.
+ *
+ * **Writing content**
+ *
+ * The `write` method accepts a character code, string, or list of chunks.
+ *
+ * To write a grapheme as one chunk, include the grapheme in a list of chunks.\
+ * The eos code (`null`) can be used to signal end of stream.
+ *
+ * Intermediate writes return an empty event list, allowing the tokenizer to
+ * continue processing content across subsequent writes.
+ *
+ * A stream break can be written explicitly when needed.\
+ * Running out of chunks during a nonfinal write does not implicitly insert a
+ * stream break into the stream.
+ *
+ * Both raw and preprocessed chunks can be written.\
+ * Empty string chunks are not supported, however.\
+ * Use {@linkcode preprocess} to process raw input before a write,
+ * or explicitly represent empty string chunks with {@linkcode codes.empty}.
+ *
  * @see {@linkcode Context}
- * @see {@linkcode IfNever}
  * @see {@linkcode Initialize}
  * @see {@linkcode Options}
- * @see {@linkcode TokenizeContext}
  *
  * @this {void}
  *
  * @param {Initialize | Options} options
  *  The initial construct, a record of initial constructs, a function that
  *  returns the initial construct or record, or the tokenizer options
- * @return {IfNever<Context, TokenizeContext, Context>}
+ * @return {Context}
  *  The tokenization context
  */
-function createTokenizer(
-  this: void,
-  options: Initialize | Options
-): IfNever<Context, TokenizeContext, Context>
+function createTokenizer(this: void, options: Initialize | Options): Context
 
 /**
  * Create a tokenizer.
+ *
+ * An initial construct creates a tokenizer that processes content directly.\
+ * The context can tokenize via the `write` method.\
+ * A record of initial constructs creates a context whose parser provides
+ * child context factories for the specified content types.
+ *
+ * **Writing content**
+ *
+ * The `write` method accepts a character code, string, or list of chunks.
+ *
+ * To write a grapheme as one chunk, include the grapheme in a list of chunks.\
+ * The eos code (`null`) can be used to signal end of stream.
+ *
+ * Intermediate writes return an empty event list, allowing the tokenizer to
+ * continue processing content across subsequent writes.
+ *
+ * A stream break can be written explicitly when needed.\
+ * Running out of chunks during a nonfinal write does not implicitly insert a
+ * stream break into the stream.
+ *
+ * Both raw and preprocessed chunks can be written.\
+ * Empty string chunks are not supported, however.\
+ * Use {@linkcode preprocess} to process raw input before a write,
+ * or explicitly represent empty string chunks with {@linkcode codes.empty}.
  *
  * @see {@linkcode Initialize}
  * @see {@linkcode Options}
@@ -302,7 +367,10 @@ function createTokenizer(
   return context
 
   /**
-   * Resolve events.
+   * Resolve the events produced by a successful construct.
+   *
+   * Register its `resolveAll` handler for execution at end of stream,
+   * then invoke its `resolve` and `resolveTo` handlers when provided.
    *
    * @this {void}
    *
@@ -348,7 +416,10 @@ function createTokenizer(
   }
 
   /**
-   * Move the current place a bit forward.
+   * Apply the registered skip point for the current line.
+   *
+   * This moves the current place past an excluded line prefix without advancing
+   * the position in the stream.
    *
    * @this {void}
    *
@@ -364,7 +435,10 @@ function createTokenizer(
   }
 
   /**
-   * Factory to attempt/check/interrupt.
+   * Create a factory for trying constructs.
+   *
+   * The return handler determines whether successful tokenization produces
+   * resolved events or restores the previous tokenizer state.
    *
    * @this {void}
    *
@@ -489,9 +563,7 @@ function createTokenizer(
           const list: Construct[] = []
 
           // try constructs that start with a specific code point.
-          if (!eos(code) && code in map) {
-            list.push(...toList(map[code] as Construct))
-          }
+          if (!eos(code) && map[code]) list.push(...toList(map[code]))
 
           // try constructs that start with any character code.
           map.null && list.push(...toList(map.null))
@@ -647,9 +719,16 @@ function createTokenizer(
       !eos(code) // end of stream
     ) {
       if (context.eol(code)) {
-        context.place.column = 1
+        /**
+         * The amount to increase the offset by.
+         *
+         * @const {number} k
+         */
+        const k: number = code === codes.carriageReturnLineFeed ? 2 : width
+
         context.place.line++
-        context.place.offset += code === codes.carriageReturnLineFeed ? 2 : 1
+        context.place.column = 1
+        context.place.offset += k
         context.debug('position after eol: %o', context.place)
       } else if (!context.break(code) || context.moveOnBreak) {
         context.place.column++
@@ -908,7 +987,7 @@ function createTokenizer(
     // close token.
     token.end = context.now()
 
-    // error on empty token (development only).
+    // error if empty tokens are disallowed (development only).
     if (context.noEmptyTokens) {
       assert(!isEmptyToken(token), 'expected non-empty token (`' + type + '`)')
     }
@@ -934,7 +1013,7 @@ function createTokenizer(
    *  The initial construct, or the record of initial constructs
    * @param {Partial<Options>} options
    *  The tokenizer options
-   * @return {null | undefined}
+   * @return {undefined}
    *  Nothing
    */
   function finalizeContext(
@@ -942,7 +1021,7 @@ function createTokenizer(
     context: TokenizeContext,
     initialize: InitialConstruct | Partial<InitialConstructs>,
     options: Partial<Options>
-  ): null | undefined {
+  ): undefined {
     /**
      * The base syntax extension.
      *
@@ -962,7 +1041,7 @@ function createTokenizer(
       }
     }
 
-    return options.finalizeContext?.(context, initialize)
+    return void options.finalizeContext?.(context, initialize)
   }
 
   /**
@@ -1001,9 +1080,14 @@ function createTokenizer(
    */
   function go(this: void, code: Code): undefined {
     assert(consumed, `expected code \`${code}\` to be consumed`)
-    consumed = null
+
+    consumed = null // mark the next character code as unconsumed.
     context.debug('go: `%o`, %j', code, /* v8 ignore next */ state?.name)
-    expected = code
+
+    expected = code // capture the code that constructs are expected to consume.
+    context.code = expected // sync the context with the current character code.
+
+    // go to the next state.
     assert(typeof state === 'function', 'expected state function')
     return state = state(code), void code
   }
@@ -1349,7 +1433,13 @@ function createTokenizer(
   /**
    * Write a slice of chunks.
    *
-   * The eos code (`null`) can be used to signal end of stream.
+   * The eos code (`null`) can be used to signal end of stream.\
+   * Intermediate writes return an empty event list, allowing the tokenizer to
+   * continue processing content across subsequent writes.
+   *
+   * Empty string chunks are not supported.\
+   * Use {@linkcode preprocess} to process raw input before a write,
+   * or explicitly represent empty string chunks with {@linkcode codes.empty}.
    *
    * @this {void}
    *

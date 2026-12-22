@@ -9,7 +9,7 @@ import type {
 } from '@flex-development/mark/parse'
 
 /**
- * Create an initial construct, a record of initial constructs.
+ * Create an initial construct or a record of initial constructs.
  *
  * @see {@linkcode InitialConstruct}
  * @see {@linkcode InitialConstructs}

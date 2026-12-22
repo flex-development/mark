@@ -26,20 +26,22 @@ interface Options {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').streamBreak
+   * @default import('@flex-development/mark-util-character').streamBreak
    */
   break?: CodeCheck | null | undefined
 
   /**
-   * The stream break code.
+   * The stream break code returned by lookahead when no further chunks are
+   * available and end of stream has not been reached.
+   *
+   * @see {@linkcode CodePoint}
    *
    * @default codes.break
    */
   breakcode?: CodePoint | null | undefined
 
   /**
-   * The name of the debug logger.
+   * The namespace of the debug logger.
    *
    * @default 'mark-parser'
    */
@@ -50,8 +52,7 @@ interface Options {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').eol
+   * @default import('@flex-development/mark-util-character').eol
    */
   eol?: CodeCheck | null | undefined
 
@@ -82,7 +83,7 @@ interface Options {
 
   /**
    * The initial construct, a record of initial constructs,
-   * or a function that returns the initial construct or record.
+   * or a function that returns either.
    *
    * @see {@linkcode Initialize}
    */

@@ -58,7 +58,6 @@ exports[`unit:preprocess > preprocessor > files > should return chunk list (1) 1
 
 exports[`unit:preprocess > preprocessor > files > should return chunk list (2) 1`] = `
 [
-  "﻿",
   null,
 ]
 `;

@@ -20,6 +20,7 @@ import type {
   SerializeChunks,
   SliceSerialize,
   SliceStream,
+  State,
   Write
 } from '@flex-development/mark/parse'
 import type { Debugger } from 'debug'
@@ -42,8 +43,7 @@ interface TokenizeContext {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').streamBreak
+   * @default import('@flex-development/mark-util-character').streamBreak
    */
   break: CodeCheck
 
@@ -54,6 +54,11 @@ interface TokenizeContext {
 
   /**
    * The current character code.
+   *
+   * When a {@linkcode State} function executes, `code` represents the code
+   * passed to that state.\
+   * After consumption, `code` represents the next available code or appropriate
+   * stream sentinel.
    *
    * @see {@linkcode Code}
    */

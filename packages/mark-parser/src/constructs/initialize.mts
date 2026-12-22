@@ -18,6 +18,16 @@ export default initialize
 /**
  * Create an initial construct.
  *
+ * The returned construct repeatedly attempts matching constructs.\
+ * If no construct matches, the current character code is consumed without
+ * producing a token.\
+ * Omit `constructs` to consume the stream without creating tokens.
+ *
+ * > 👉 **Note**: A successful construct must make progress when used with this
+ * > initializer.\
+ * > Use a custom initial construct when your grammar requires more control over
+ * > construct selection, fallback, or stream termination.
+ *
  * @see {@linkcode Constructs}
  * @see {@linkcode ContentType}
  * @see {@linkcode InitialConstruct}
@@ -25,7 +35,8 @@ export default initialize
  * @this {void}
  *
  * @param {Constructs | ContentType | null | undefined} [constructs]
- *  The construct(s) to try or the name of the content parser
+ *  The construct(s) to try
+ *  or the name of a content type whose constructs should be tried
  * @param {Partial<InitialConstruct> | null | undefined} [data]
  *  The initial construct data
  * @return {InitialConstruct}
@@ -69,11 +80,16 @@ function initialize(
      *  The next state
      */
     function attempt(this: void, code: Code): State | undefined {
-      if (typeof constructs === 'string') {
-        constructs = self.parser.constructs[constructs]
-      }
+      /**
+       * The constructs to try.
+       *
+       * @const {Constructs | null | undefined} pack
+       */
+      const pack: Constructs | null | undefined = typeof constructs === 'string'
+        ? self.parser.constructs[constructs]
+        : constructs
 
-      return effects.attempt(constructs ?? [], attempt, eat)(code)
+      return effects.attempt(pack ?? [], attempt, eat)(code)
     }
 
     /**

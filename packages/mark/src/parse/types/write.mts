@@ -8,7 +8,13 @@ import type { Event, Writable } from '@flex-development/mark/parse'
 /**
  * Write content to the tokenizer.
  *
- * The eos code (`null`) can be used to signal end of stream.
+ * The eos code (`null`) can be used to signal end of stream.\
+ * Intermediate writes return an empty event list, allowing the tokenizer to
+ * continue processing content across subsequent writes.
+ *
+ * Empty string chunks are not supported.\
+ * Use `preprocess` to process raw input before a write,
+ * or explicitly represent empty string chunks with `codes.empty`.
  *
  * @see {@linkcode Event}
  * @see {@linkcode Writable}

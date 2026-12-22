@@ -11,7 +11,7 @@ import type {
 
 /**
  * An initial construct, a record of initial constructs,
- * or a function that returns the construct or record.
+ * or a function that returns either.
  *
  * @see {@linkcode CreateInitial}
  * @see {@linkcode InitialConstruct}

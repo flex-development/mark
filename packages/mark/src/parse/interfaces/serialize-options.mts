@@ -14,8 +14,7 @@ interface SerializeOptions {
    *
    * @see {@linkcode CodeCheck}
    *
-   * @default
-   *  import('@flex-development/mark-util-character').streamBreak
+   * @default import('@flex-development/mark-util-character').streamBreak
    */
   break?: CodeCheck | null | undefined
 

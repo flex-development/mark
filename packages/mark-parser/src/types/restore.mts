@@ -4,7 +4,7 @@
  */
 
 /**
- * Restore internal state.
+ * Restore stored tokenizer state.
  *
  * @this {void}
  *

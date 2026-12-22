@@ -4,4 +4,3 @@
  */
 
 export type { default as Options } from './options.mts'
-export type { default as TokenizeOptions } from './tokenize-options.mts'

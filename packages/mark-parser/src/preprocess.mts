@@ -3,7 +3,7 @@
  * @module mark-parser/preprocess
  */
 
-import { eol, htab } from '@flex-development/mark-util-character'
+import { eol, htab, isGrapheme } from '@flex-development/mark-util-character'
 import { decode } from '@flex-development/mark-util-decode'
 import { codes, constants } from '@flex-development/mark-util-symbol'
 import type {
@@ -25,13 +25,34 @@ export default preprocess
 /**
  * Create a preprocessor to turn a value into chunks.
  *
- * @see {@linkcode Preprocessor}
+ * The preprocessor:
+ *
+ * - Decodes byte input into text
+ * - Optionally omits a leading byte order mark from the decoded string
+ * - Normalizes line ending sequences into their corresponding stream sentinels
+ *   when recognized by `options.eol` or {@linkcode eol}
+ * - Normalizes horizontal tabs into tab and virtual space codes
+ * - Preserves NUL characters by default, or substitutes with the replacement
+ *   character when `options.nul` is `false`
+ * - Uses {@linkcode Intl.Segmenter} to represent multi-code-point graphemes as
+ *   grapheme chunks; ordinary text remains in string chunks
+ * - Omits decoded empty strings by default;
+ *   `options.allowEmptyChunk` preserves them as {@linkcode codes.empty}
+ *
+ * Existing character code and grapheme chunks are preserved.
+ *
+ * Each invocation of the preprocessor processes input independently.\
+ * Decoder, tab-column, and grapheme segmentation state is **not** retained
+ * across calls. Preprocess a complete text value when these operations need to
+ * span arbitrary input boundaries.
+ *
  * @see {@linkcode PreprocessOptions}
+ * @see {@linkcode Preprocessor}
  *
  * @this {void}
  *
  * @param {PreprocessOptions | null | undefined} [options]
- *  The configuration options
+ *  The preprocessing options
  * @return {Preprocessor}
  *  The preprocessor
  */
@@ -90,8 +111,8 @@ function preprocess(
       return chunks
     }
 
-    // add graphmeme chunk.
-    if (Array.isArray(value)) {
+    // add grapheme chunk.
+    if (isGrapheme(value)) {
       chunks.push(value)
       if (end) chunks.push(codes.eos)
       return chunks
@@ -140,7 +161,10 @@ function preprocess(
       let sliceIndex: number = 0
 
       // move past byte order mark.
-      if (options?.ignoreBOM && value.codePointAt(0) === codes.bom) index++
+      if (options?.ignoreBOM && value.codePointAt(0) === codes.bom) {
+        index++
+        sliceIndex = index
+      }
 
       // store chunks.
       while (index < value.length) {
@@ -152,15 +176,15 @@ function preprocess(
         const code: CodePoint = value.codePointAt(index)!
 
         /**
-         * The difference between the next column and the current column.
+         * The width of {@linkcode code} in UTF-16 code units.
          *
-         * @var {number} k
+         * @var {number} width
          */
-        let k: number = code > 0xffff ? 2 : 1
+        let width: number = code > 0xffff ? 2 : 1
 
         // continue building string chunk.
         if (code !== codes.nul && !(options?.eol ?? eol)(code) && !htab(code)) {
-          index += k
+          index += width
           continue
         }
 
@@ -220,7 +244,7 @@ function preprocess(
             chunks.push(codes.lineFeed)
             column = 1
             break
-          case codes.nul: // replace `nul` with replacement character.
+          case codes.nul: // preserve or replace the nul character.
             if (options?.nul !== false) chunks.push(codes.nul)
             else chunks.push(codes.replacementCharacter)
             column++
@@ -230,7 +254,7 @@ function preprocess(
             column = 1
         }
 
-        index += k
+        index += width
         sliceIndex = index
       }
 
@@ -251,7 +275,7 @@ function preprocess(
    *
    * @param {string} value
    *  The string to segment
-   * @param {Chunk} chunks
+   * @param {Chunk[]} chunks
    *  The current list of chunks
    * @return {undefined}
    */

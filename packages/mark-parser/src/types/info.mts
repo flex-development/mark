@@ -3,10 +3,10 @@
  * @module mark-parser/types/Info
  */
 
-import type Restore from './restore.mts'
+import type { Restore } from '@flex-development/mark-parser'
 
 /**
- * Internal state; info passed around.
+ * Stored tokenizer state.
  */
 type Info = {
   /**
@@ -15,7 +15,7 @@ type Info = {
   from: number
 
   /**
-   * Restore internal state.
+   * Restore the stored tokenizer state.
    *
    * @see {@linkcode Restore}
    */

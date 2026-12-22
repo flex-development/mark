@@ -7,7 +7,7 @@ import type { Info } from '@flex-development/mark-parser'
 import type { Construct } from '@flex-development/mark/parse'
 
 /**
- * The callback to fire when a construct is successful.
+ * Handle a successful construct.
  *
  * @see {@linkcode Construct}
  * @see {@linkcode Info}
@@ -19,7 +19,7 @@ import type { Construct } from '@flex-development/mark/parse'
  * @param {Construct} construct
  *  The successful construct
  * @param {Info} info
- *  Info passed around
+ *  The tokenizer state stored before trying the construct
  * @return {undefined}
  */
 type ReturnHandle = (this: void, construct: Construct, info: Info) => undefined
