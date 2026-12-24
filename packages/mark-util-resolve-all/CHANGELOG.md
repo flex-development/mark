@@ -1,3 +1,78 @@
+## [mark-util-resolve-all@1.0.0-alpha.7](https://github.com/flex-development/mark/compare/mark-util-resolve-all@1.0.0-alpha.6...mark-util-resolve-all@1.0.0-alpha.7) (2026-12-24)
+
+### ⚠ BREAKING CHANGES
+
+- **ecosystem:** rename `ast` subdomains to `tree`
+- **parser:** review
+- **factory-markers:** review
+- **mark:** review
+
+### :package: Build
+
+- [[`08ef8e9`](https://github.com/flex-development/mark/commit/08ef8e93ee9f0d238135940c7ed102badfb64135)] **deps-dev:** Bump @arethetypeswrong/cli from 0.18.5 to 0.18.6 ([#247](https://github.com/flex-development/mark/issues/247))
+- [[`0976877`](https://github.com/flex-development/mark/commit/0976877d16404133f1653904a96b111e84bd2073)] **deps-dev:** Bump @typescript-eslint/eslint-plugin from 8.75.0 to 8.76.0 ([#267](https://github.com/flex-development/mark/issues/267))
+- [[`cf0a265`](https://github.com/flex-development/mark/commit/cf0a265927934ce1ed19538f9b570369bdff99a5)] **deps-dev:** Bump @typescript-eslint/parser from 8.75.0 to 8.76.0 ([#268](https://github.com/flex-development/mark/issues/268))
+- [[`e9e44f1`](https://github.com/flex-development/mark/commit/e9e44f1e68945459ff70d056a51db84aac0fe78f)] **deps-dev:** Bump dprint from 0.66.3 to 0.67.1 ([#249](https://github.com/flex-development/mark/issues/249))
+- [[`6e9196e`](https://github.com/flex-development/mark/commit/6e9196ef22eae24f1ae381450f6192ea83acb611)] **deps-dev:** bump dprint from 0.67.1 to 0.67.2
+- [[`cff5201`](https://github.com/flex-development/mark/commit/cff5201471b1c79619684bcccc06d372f4de4b82)] **deps-dev:** Bump rollup from 4.70.2 to 4.71.0 in the rollup group ([#265](https://github.com/flex-development/mark/issues/265))
+- [[`43d7db1`](https://github.com/flex-development/mark/commit/43d7db119b2d4292896025e30baab81e9e0194e3)] **deps-dev:** bump rollup from 5.1.0 to 5.2.1
+- [[`60d62cd`](https://github.com/flex-development/mark/commit/60d62cdb09ab32c541a97866834ff2dcc182c0e0)] **deps-dev:** bump the [@typescript-eslint](https://github.com/typescript-eslint) group with 2 updates
+- [[`3f1acfa`](https://github.com/flex-development/mark/commit/3f1acfaa4cd17619987d25a5413bd6c65ed98fe7)] **deps-dev:** Bump tsx from 4.23.15 to 4.23.16 ([#248](https://github.com/flex-development/mark/issues/248))
+- [[`b8bf395`](https://github.com/flex-development/mark/commit/b8bf395274886a44236dddff02fc307f152c6c98)] **deps-dev:** Bump vite from 8.4.2 to 8.4.3 ([#266](https://github.com/flex-development/mark/issues/266))
+- [[`ba3b696`](https://github.com/flex-development/mark/commit/ba3b696a4381dbf8a95eb1e09a1686116fbcc539)] **deps-dev:** bump vite from 8.4.4 to 8.4.6
+
+### :robot: Continuous Integration
+
+- [[`9fb734a`](https://github.com/flex-development/mark/commit/9fb734a359014e48ffdc28267a7d2eac63dabcc0)] **deps:** bump actions/create-github-app-token from 3.4.0 to 3.5.0
+
+### :pencil: Documentation
+
+- [[`bbd6511`](https://github.com/flex-development/mark/commit/bbd6511374cc15952dc4560dee26b5776c1112ad)] review
+- [[`9d9961c`](https://github.com/flex-development/mark/commit/9d9961cc39bcb094ce315e76c3379a3852a39bb7)] review contributing guide
+- [[`2ada586`](https://github.com/flex-development/mark/commit/2ada5865ecbe7054c5d828f1d431cd9778ea0c88)] **factory-identifier:** review
+- [[`cb3b6a8`](https://github.com/flex-development/mark/commit/cb3b6a8b923bdcc38c1d58ef3da264b169e4f38a)] **mark:** review
+- [[`30fb8cf`](https://github.com/flex-development/mark/commit/30fb8cfd2ff04f00979cd5a22879e682018d8bf3)] **util-chunked:** review
+- [[`28fedd7`](https://github.com/flex-development/mark/commit/28fedd70eabc65b458a8dc744a2b29893c3780c4)] **util-combine-extensions:** review
+- [[`d64fcfd`](https://github.com/flex-development/mark/commit/d64fcfd6837157cbcc4e713c17ee3c0e6090e359)] **util-decode:** review
+- [[`a97dceb`](https://github.com/flex-development/mark/commit/a97dcebe1226c2402578995dcb30bfade48fcd1e)] **util-resolve-all:** review
+- [[`91222bb`](https://github.com/flex-development/mark/commit/91222bb20c148a98d364f30b8a987e9011c95e6a)] **util-subtokenize:** review
+- [[`205de5e`](https://github.com/flex-development/mark/commit/205de5e8b0b6ed6fa537247dcf4fadd43f97caec)] **util-symbol:** review
+
+### :sparkles: Features
+
+- [[`20467b4`](https://github.com/flex-development/mark/commit/20467b4e43c20ab03c05ebff9adaacec6e9c3dc4)] **util-character:** [types] `HorizontalTab`
+- [[`8690f6a`](https://github.com/flex-development/mark/commit/8690f6a03c32ef34e70f6cdd8baec0ee1a1966bc)] **util-symbol:** [`constants`] `addConstructAfter`, `addConstructBefore`
+- [[`363e897`](https://github.com/flex-development/mark/commit/363e897052951938635a14715efc50c28440c368)] **util-symbol:** [`constants`] `extensionFieldDisable`, `extensionFieldSettings`
+- [[`950be17`](https://github.com/flex-development/mark/commit/950be17cb3be34f258610433e88f9bc7b9fc55de)] **util-symbol:** [`constants`] `numericBaseDecimal`, `numericBaseHexadecimal`
+
+### :bug: Fixes
+
+- [[`bcfe552`](https://github.com/flex-development/mark/commit/bcfe552c88ce9d2fcce4bf0393e20e27198d0a7f)] **examples:** fix project references in `tsconfig.build.json`
+- [[`1c8bb82`](https://github.com/flex-development/mark/commit/1c8bb821d8d6195c498842a97e1a0c9af5fb7f90)] **util-chunked:** preserve splice semantics for large arrays
+- [[`e4eff4c`](https://github.com/flex-development/mark/commit/e4eff4c40704f9d4fe47553cf75c92ff4f6f6139)] **util-combine-extensions:** preserve nested fields when merging
+- [[`f2ad7fc`](https://github.com/flex-development/mark/commit/f2ad7fcf66c5f2f1b6f9516b0bda708896d1dbd0)] **util-decode:** preserve encoding when decoding collections
+
+### :house_with_garden: Housekeeping
+
+- [[`d065f65`](https://github.com/flex-development/mark/commit/d065f6540dcfb5ced7f1387372a8ebf71f658902)] **github:** update commit scopes
+
+### :fire: Performance Improvements
+
+- [[`0d32885`](https://github.com/flex-development/mark/commit/0d328857df84658595fd9fde98491ce20d2d219e)] **util-resolve-all:** use `WeakSet`
+
+### :mechanical_arm: Refactors
+
+- [[`cd76d9e`](https://github.com/flex-development/mark/commit/cd76d9e5c1baa261e9a51a90ce2cbe596691f03b)] **compiler:** review
+- [[`03e017b`](https://github.com/flex-development/mark/commit/03e017b8853127ca9fc76e14cf8a89f7705a51b0)] **ecosystem:** rename `ast` subdomains to `tree`
+- [[`450daf1`](https://github.com/flex-development/mark/commit/450daf1eb6dab18e6d0659c7052f34f641da6fe1)] **factory-markers:** review
+- [[`321a6fb`](https://github.com/flex-development/mark/commit/321a6fb6c7609d610469f31100edd5e345e69771)] **factory-space:** review
+- [[`c3517b8`](https://github.com/flex-development/mark/commit/c3517b803649b6481dceb2c9c4191a9edd5f1306)] **parser:** review
+- [[`66ba286`](https://github.com/flex-development/mark/commit/66ba2866c4fa1e64f276b86f9c6141ea39697e9d)] **record-escapes:** review
+- [[`374c1cb`](https://github.com/flex-development/mark/commit/374c1cb5b72c431ffd859c0472033318d792e4d5)] **util-character:** review
+- [[`b51b914`](https://github.com/flex-development/mark/commit/b51b914c825f4cb95bb205dafa162d5efebe0c86)] **util-combine-extensions:** use `constants`
+- [[`69aae5a`](https://github.com/flex-development/mark/commit/69aae5a3ba01029c0ed064781a9034566c001346)] **util-serialize:** review
+- [[`aab81ce`](https://github.com/flex-development/mark/commit/aab81ce590f4c63ca4308c6db2ef8236da076725)] **util-symbol:** [`tt`] re-add `eoc`
+
 ## [mark-util-resolve-all@1.0.0-alpha.6](https://github.com/flex-development/mark/compare/mark-util-resolve-all@1.0.0-alpha.5...mark-util-resolve-all@1.0.0-alpha.6) (2026-12-16)
 
 ### :package: Build
@@ -267,6 +342,7 @@
 - [[`a0a5161`](https://github.com/flex-development/mark/commit/a0a5161ad240e24930c68a91b0e721c61d1f5f2a)] **parse:** forbid token type `null`
 - [[`cde4845`](https://github.com/flex-development/mark/commit/cde4845c3550ee23279e61ff594962110c61713e)] **parse:** improvements
 - [[`d742e57`](https://github.com/flex-development/mark/commit/d742e57367980a39ee3bb87583cb1f80b5eacf0f)] **parse:** move `Numeric` to `core`
+
 
 
 
