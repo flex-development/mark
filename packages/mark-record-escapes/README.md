@@ -93,10 +93,10 @@ In browsers with [`esm.sh`][esmsh]:
 Use the escape sequence construct record with [`mark-parser`][mark-parser] to tokenize escape sequences:
 
 ```ts
-import type { Event, TokenizeContext } from '@flex-development/mark/parse'
 import { createTokenizer, initialize } from '@flex-development/mark-parser'
 import escapes from '@flex-development/mark-record-escapes'
 import { codes, ev, tt } from '@flex-development/mark-util-symbol'
+import type { Event, TokenizeContext } from '@flex-development/mark/parse'
 
 /**
  * The tokenization context.
@@ -112,12 +112,17 @@ const context: TokenizeContext = createTokenizer(initialize(escapes))
  */
 const events: Event[] = context.write([String.raw`\x41 \u12`, codes.eos])
 
+// print only the outer hexadecimal and unicode escape tokens.
 for (const [event, token, self] of events) {
   if (
     event === ev.exit &&
     (token.type === tt.hexEscape || token.type === tt.unicodeEscape)
   ) {
-    console.log(token.type, self.sliceSerialize(token), token.malformed === true)
+    console.log(
+      token.type,
+      self.sliceSerialize(token),
+      token.malformed === true
+    )
   }
 }
 
@@ -259,7 +264,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-character-escape]: #characterescape
 
@@ -289,11 +294,13 @@ Support long-term stability by sponsoring Flex Development.
 
 [mark-util-symbol]: ../mark-util-symbol/README.md
 
-[mark]: ../mark/README.md
+[mark]: ../../README.md
 
 [named-construct]: ../mark/src/parse/interfaces/named-construct.mts
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [token-type-map]: ../mark/src/parse/interfaces/token-type-map.mts
 

@@ -53,7 +53,7 @@ Use this package when implementing a parser whose grammar can be expressed as st
 Preprocess text, bytes, or a file-like object into chunks, or supply your own chunk stream directly.\
 The tokenizer is grammar-agnostic; it does not choose a language or produce an abstract syntax tree for you.
 
-Developers familiar with [micromark][] will find the construct, state, and event model familiar.
+Developers familiar with [`micromark`][micromark] will find the construct, state, and event model familiar.
 
 ## Install
 
@@ -91,10 +91,21 @@ In browsers with [`esm.sh`][esmsh]:
 Define a construct that captures runs of ASCII decimal digits:
 
 ```ts
-import type { Code, Construct, Event, State, TokenizeContext } from '@flex-development/mark/parse'
-import { createTokenizer, initialize, preprocess } from '@flex-development/mark-parser'
+import {
+  createTokenizer,
+  initialize,
+  preprocess
+} from '@flex-development/mark-parser'
 import { asciiDigit } from '@flex-development/mark-util-character'
 import { ev } from '@flex-development/mark-util-symbol'
+import type {
+  Code,
+  Construct,
+  Effects,
+  Event,
+  State,
+  TokenizeContext
+} from '@flex-development/mark/parse'
 
 declare module '@flex-development/mark/parse' {
   interface TokenTypeMap {
@@ -108,7 +119,26 @@ declare module '@flex-development/mark/parse' {
  * @const {Construct} number
  */
 const number: Construct = {
-  tokenize(effects, ok, nok) {
+  /**
+   * Tokenize a decimal digit sequence.
+   *
+   * @this {TokenizeContext}
+   *
+   * @param {Effects} effects
+   *  The context object used to transition the state machine
+   * @param {State} ok
+   *  The successful tokenization state
+   * @param {State} nok
+   *  The failed tokenization state
+   * @return {State}
+   *  The initial state
+   */
+  tokenize(
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State
+  ): State {
     return start
 
     /**
@@ -446,7 +476,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-create-tokenizer]: #createtokenizerinitialize-options
 
@@ -492,7 +522,7 @@ Support long-term stability by sponsoring Flex Development.
 
 [intl-segmenter]: https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter
 
-[mark]: ../mark/README.md
+[mark]: ../../README.md
 
 [micromark]: https://github.com/micromark/micromark
 
@@ -503,6 +533,8 @@ Support long-term stability by sponsoring Flex Development.
 [preprocessor]: ../mark/src/parse/interfaces/preprocessor.mts
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [stream-break]: ../mark-util-character/README.md#streambreakcode
 

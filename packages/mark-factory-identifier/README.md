@@ -9,7 +9,7 @@
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
-[mark][] factory to parse identifiers
+[`mark`][mark] factory to parse identifiers
 
 ## Contents
 
@@ -74,10 +74,16 @@ In browsers with [`esm.sh`][esmsh]:
 Use the factory to define an identifier construct:
 
 ```ts
-import type { Construct, Event, TokenizeContext } from '@flex-development/mark/parse'
 import { factoryIdentifier } from '@flex-development/mark-factory-identifier'
 import { createTokenizer, initialize } from '@flex-development/mark-parser'
 import { codes, ev } from '@flex-development/mark-util-symbol'
+import type {
+  Construct,
+  Effects,
+  Event,
+  State,
+  TokenizeContext
+} from '@flex-development/mark/parse'
 
 /**
  * The identifier construct.
@@ -85,7 +91,26 @@ import { codes, ev } from '@flex-development/mark-util-symbol'
  * @const {Construct} identifier
  */
 const identifier: Construct = {
-  tokenize(effects, ok, nok) {
+  /**
+   * Tokenize an identifier.
+   *
+   * @this {TokenizeContext}
+   *
+   * @param {Effects} effects
+   *  The context object used to transition the state machine
+   * @param {State} ok
+   *  The successful tokenization state
+   * @param {State} nok
+   *  The failed tokenization state
+   * @return {State}
+   *  The initial state
+   */
+  tokenize(
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State
+  ): State {
     return factoryIdentifier(effects, ok, nok, 'identifier')
   }
 }
@@ -130,9 +155,8 @@ Subsequent character codes must satisfy the [`idContinue`][id-continue] predicat
 
 If the first character code is invalid, the `nok` state is switched to,
 and tokenization fails without consuming the code.\
-Otherwise, the character code is consumed, the `ok` state is switched to,
-and parsing continues until the first character code that cannot continue the identifier is reached,
-leaving that code unconsumed.
+Otherwise, character codes are consumed until the first character code that cannot continue the identifier is reached.\
+The `ok` state is then switched to, leaving that code unconsumed.
 
 When a token `type` is provided, a token spanning the identifier is created.\
 Otherwise, the identifier is consumed without creating a token.
@@ -173,15 +197,13 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-factory]: #factoryidentifiereffects-ok-nok-type
 
 [code-of-conduct]: ../../CODE_OF_CONDUCT.md
 
 [contributing]: ../../CONTRIBUTING.md
-
-[mark]: ../mark/README.md
 
 [effectors]: ../mark/src/parse/types/effectors.mts
 
@@ -195,7 +217,11 @@ Support long-term stability by sponsoring Flex Development.
 
 [mark-util-character]: ../mark-util-character/README.md
 
+[mark]: ../../README.md
+
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [state]: ../mark/src/parse/types/state.mts
 

@@ -32,7 +32,7 @@ This package exposes algorithms for splicing and pushing into giant arrays.
 
 ## When should I use this?
 
-This package is useful when working with potentially large arrays, such as event and chunk streams in [mark][].
+This package is useful when working with potentially large arrays, such as event and chunk streams in [`mark`][mark].
 
 Use these utilities when inserting or removing many items at once.\
 Large insertions are split into batches to avoid exceeding engine argument limits.
@@ -73,13 +73,29 @@ In browsers with [`esm.sh`][esmsh]:
 ```ts
 import { push, splice } from '@flex-development/mark-util-chunked'
 
-const items = [1, 2]
+/**
+ * The items to append.
+ *
+ * @const {number[]} items
+ */
+const items: number[] = [1, 2]
+
+/**
+ * The current list.
+ *
+ * @var {number[]} list
+ */
 let list: number[] = []
 
 list = push(list, items)
 console.log(list === items) // true
 
-const removed = splice(list, 1, 1, new Set([3, 4]))
+/**
+ * The removed items.
+ *
+ * @const {number[]} removed
+ */
+const removed: number[] = splice(list, 1, 1, new Set([3, 4]))
 
 console.log(list) // [1, 3, 4]
 console.log(removed) // [2]
@@ -88,14 +104,29 @@ console.log(removed) // [2]
 ```ts
 import { splice } from '@flex-development/mark-util-chunked'
 
-const items = Array.from({ length: 250_000 }, (_, index) => index)
-const list = []
+/**
+ * The items to insert.
+ *
+ * @const {number[]} items
+ */
+const items: number[] = Array.from({ length: 250_000 }, (_, index) => index)
+
+/**
+ * The list to modify.
+ *
+ * @const {number[]} list
+ */
+const list: number[] = []
 
 splice(list, 0, 0, items)
-
 console.log(list.length) // 250000
 
-const removed = splice(list, 0, list.length)
+/**
+ * The removed items.
+ *
+ * @const {number[]} removed
+ */
+const removed: number[] = splice(list, 0, list.length)
 
 console.log(removed.length) // 250000
 console.log(list.length) // 0
@@ -185,7 +216,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-push]: #pushtlist-items
 
@@ -203,11 +234,13 @@ Support long-term stability by sponsoring Flex Development.
 
 [list]: ../mark/src/core/types/list.mts
 
-[mark]: ../mark/README.md
+[mark]: ../../README.md
 
 [numeric]: ../mark/src/core/types/numeric.mts
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [typescript]: https://www.typescriptlang.org
 

@@ -27,7 +27,8 @@
 
 ## What is this?
 
-This package exposes a utility to run the `resolveAll` handlers of syntax constructs over a [mark][] event stream.\
+This package exposes a utility to run the `resolveAll` handlers of syntax constructs
+over a [`mark`][mark] event stream.\
 Each distinct handler is called once, in the order it is first encountered.
 
 ## When should I use this?
@@ -73,9 +74,21 @@ In browsers with [`esm.sh`][esmsh]:
 ## Use
 
 ```ts
-import type { Construct, Context, Event } from '@flex-development/mark/parse'
 import { resolveAll } from '@flex-development/mark-util-resolve-all'
+import type { Construct, Context, Event } from '@flex-development/mark/parse'
 
+/**
+ * Resolve events after tokenization.
+ *
+ * @this {void}
+ *
+ * @param {Partial<Construct>[]} constructs
+ *  The constructs whose handlers may be called
+ * @param {Context} context
+ *  The tokenization context
+ * @return {Event[]}
+ *  The resolved events
+ */
 function finalize(
   this: void,
   constructs: Partial<Construct>[],
@@ -141,7 +154,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-resolve-all]: #resolveallconstructs-events-context
 
@@ -159,11 +172,13 @@ Support long-term stability by sponsoring Flex Development.
 
 [event]: ../mark/src/parse/types/event.mts
 
-[mark]: ../mark/README.md
-
 [mark-parser]: ../mark-parser/README.md
 
+[mark]: ../../README.md
+
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [typescript]: https://www.typescriptlang.org
 

@@ -96,14 +96,25 @@ import type { Token } from '@flex-development/mark/parse'
 
 declare module '@flex-development/mark/parse' {
   interface ContentTypeMap {
+    /**
+     * The text content type.
+     */
     text: 'text'
   }
 
   interface TokenTypeMap {
+    /**
+     * The word token type.
+     */
     word: 'word'
   }
 }
 
+/**
+ * A word token.
+ *
+ * @see {@linkcode Token}
+ */
 type WordToken = Token<'word'>
 ```
 
@@ -120,14 +131,25 @@ import type { Compile } from '@flex-development/mark/compile'
 
 declare module '@flex-development/mark/compile' {
   interface CompileResultMap {
+    /**
+     * The compiled regular expression.
+     */
     regex: RegExp
   }
 
   interface CompileValueMap {
+    /**
+     * A regular expression source fragment.
+     */
     source: string
   }
 }
 
+/**
+ * A regular expression compiler.
+ *
+ * @see {@linkcode Compile}
+ */
 type RegexCompiler = Compile
 ```
 
@@ -146,24 +168,56 @@ For example:
 ```ts
 import type { Root } from '@flex-development/mark/tree'
 import type {} from '@flex-development/mark/tree/compile'
-
-interface Text {
-  type: 'text'
-  value: string
-}
-
-type Document = Root<Text>
+import type { Literal } from 'unist'
 
 declare module '@flex-development/mark/tree' {
   interface FragmentChildMap {
+    /**
+     * A text node.
+     */
     text: Text
   }
 
   interface NodeMap {
+    /**
+     * The document node.
+     */
     root: Document
+
+    /**
+     * A text node.
+     */
     text: Text
   }
 }
+
+/**
+ * A text node.
+ *
+ * @extends {Literal}
+ */
+interface Text extends Literal {
+  /**
+   * The node type.
+   *
+   * @override
+   */
+  type: 'text'
+
+  /**
+   * The text value.
+   *
+   * @override
+   */
+  value: string
+}
+
+/**
+ * The document node.
+ *
+ * @see {@linkcode Root}
+ */
+type Document = Root<Text>
 ```
 
 ## Types
@@ -188,7 +242,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [code-of-conduct]: ../../CODE_OF_CONDUCT.md
 
@@ -196,15 +250,17 @@ Support long-term stability by sponsoring Flex Development.
 
 [examples]: ../../examples
 
-[mark]: ../../README.md
-
 [mark-compiler]: ../mark-compiler/README.md
 
 [mark-parser]: ../mark-parser/README.md
 
 [mark-util-symbol]: ../mark-util-symbol/README.md
 
+[mark]: ../../README.md
+
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [typescript]: https://www.typescriptlang.org
 

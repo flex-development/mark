@@ -10,7 +10,7 @@ This includes, but is not limited to:
 
 ## Getting Started
 
-Follow the steps below to setup your local development environment:
+Follow the steps below to set up your local development environment:
 
 1. Clone the repository
 
@@ -290,7 +290,7 @@ The configured runtime environments are:
 - Edge Runtime (`edge-runtime`)
 
 Use [`it.skip`][vitest-test-skip] or [`it.todo`][vitest-test-todo] for deliberately deferred tests where appropriate.\
-**Do not use them to hide failing regression**s.
+**Do not use them to hide failing regressions**.
 
 #### Running Tests
 
@@ -324,7 +324,7 @@ Manual coverage uploads are an optional maintainer workflow.
 1. Configure the authorized `CODECOV_TOKEN` in your local environment
    - for example, in an untracked `.env.repo` if your shell setup loads that file
 2. Install [Codecov Uploader][codecov-uploader]
-3. Run `yarn codecov`
+3. Run `yarn test:cov:upload`
 
 **Never commit the upload token or include it in issue reports or pull requests**.
 

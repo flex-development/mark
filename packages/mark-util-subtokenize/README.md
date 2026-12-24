@@ -9,7 +9,7 @@
 [![module type: esm](https://img.shields.io/badge/module%20type-esm-brightgreen)](https://github.com/voxpelli/badges-cjs-esm)
 [![license](https://img.shields.io/github/license/flex-development/mark)](LICENSE.md)
 
-[mark][] utility to tokenize subtokens
+[`mark`][mark] utility to tokenize subtokens
 
 ## Contents
 
@@ -28,7 +28,7 @@
 
 ## What is this?
 
-This package exposes utilities to tokenize embedded content in a [mark][] event stream.
+This package exposes utilities to tokenize embedded content in a [`mark`][mark] event stream.
 
 Chunk tokens that represent embedded content are replaced with events produced by a child tokenizer.
 
@@ -77,8 +77,8 @@ In browsers with [`esm.sh`][esmsh]:
 Repeatedly tokenize embedded content during postprocessing:
 
 ```ts
-import type { Event } from '@flex-development/mark/parse'
 import { subtokenize } from '@flex-development/mark-util-subtokenize'
+import type { Event } from '@flex-development/mark/parse'
 
 /**
  * Postprocess events.
@@ -199,7 +199,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-subcontent]: #subcontentevents-eventindex
 
@@ -213,15 +213,17 @@ Support long-term stability by sponsoring Flex Development.
 
 [docmark]: https://github.com/flex-development/docmark
 
-[mark]: ../mark/README.md
-
-[semver]: https://semver.org
-
 [esm]: https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
 
 [esmsh]: https://esm.sh
 
 [event]: ../mark/src/parse/types/event.mts
+
+[mark]: ../../README.md
+
+[semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [typescript]: https://www.typescriptlang.org
 

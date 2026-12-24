@@ -35,7 +35,7 @@ This package exposes states to parse markers, as well as utilities to create and
 
 This package is useful when implementing constructs that recognize syntactical markers,
 such as delimiters, comment markers, or operators.\
-A sequence of character codes and predicates can be also be specified instead of implementing a state for each marker.
+A sequence of character codes and predicates can also be specified instead of implementing a state for each marker.
 
 ## Install
 
@@ -73,10 +73,16 @@ In browsers with [`esm.sh`][esmsh]:
 Use the factory to define a construct that tokenizes an arrow operator:
 
 ```ts
-import type { Construct, Event, TokenizeContext } from '@flex-development/mark/parse'
 import { factoryMarkers } from '@flex-development/mark-factory-markers'
 import { createTokenizer, initialize } from '@flex-development/mark-parser'
 import { codes, ev } from '@flex-development/mark-util-symbol'
+import type {
+  Construct,
+  Effects,
+  Event,
+  State,
+  TokenizeContext
+} from '@flex-development/mark/parse'
 
 /**
  * The arrow construct.
@@ -84,7 +90,26 @@ import { codes, ev } from '@flex-development/mark-util-symbol'
  * @const {Construct} arrow
  */
 const arrow: Construct = {
-  tokenize(effects, ok, nok) {
+  /**
+   * Tokenize an arrow operator.
+   *
+   * @this {TokenizeContext}
+   *
+   * @param {Effects} effects
+   *  The context object used to transition the state machine
+   * @param {State} ok
+   *  The successful tokenization state
+   * @param {State} nok
+   *  The failed tokenization state
+   * @return {State}
+   *  The initial state
+   */
+  tokenize(
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State
+  ): State {
     return factoryMarkers(effects, ok, nok, [
       { code: codes.equals, type: 'equals' },
       { code: codes.greaterThan, type: 'arrowHead' }
@@ -125,8 +150,8 @@ Use [`fromString`][api-from-string] to create a sequence of literal markers
 when individual marker tokens are not required:
 
 ```ts
-import type { MarkerSequence } from '@flex-development/mark/parse'
 import { fromString } from '@flex-development/mark-factory-markers'
+import type { MarkerSequence } from '@flex-development/mark/parse'
 
 /**
  * The opening comment markers.
@@ -231,7 +256,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-factory]: #factorymarkerseffects-ok-nok-markers
 
@@ -264,6 +289,8 @@ Support long-term stability by sponsoring Flex Development.
 [markers]: ../mark/src/parse/types/markers.mts
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [state]: ../mark/src/parse/types/state.mts
 

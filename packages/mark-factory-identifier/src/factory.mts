@@ -19,9 +19,9 @@ import type {
  *
  * If the first character code is invalid, the `nok` state is switched to,
  * and tokenization fails without consuming the code.\
- * Otherwise, the character code is consumed, the `ok` state is switched to,
- * and parsing continues until the first character code that cannot continue the
- * identifier is reached, leaving that code unconsumed.
+ * Otherwise, character codes are consumed until the first character code that
+ * cannot continue the identifier is reached.\
+ * The `ok` state is then switched to, leaving that code unconsumed.
  *
  * When a token `type` is provided, a token spanning the identifier is created.\
  * Otherwise, the identifier is consumed without creating a token.

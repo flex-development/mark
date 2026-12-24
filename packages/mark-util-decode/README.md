@@ -27,13 +27,13 @@
 
 ## What is this?
 
-This package exposes a utility to decode file-like objects and byte arrays into [mark][] chunks.\
+This package exposes a utility to decode file-like objects and byte arrays into [`mark`][mark] chunks.\
 It also normalizes empty strings to the empty chunk code and accepts collections of chunks, files, and values.
 
 ## When should I use this?
 
-This package is useful when preparing input for a [mark][]-compatible parser or implementing a preprocessor that accepts
-strings, byte arrays, or file-like objects.
+This package is useful when preparing input for a [`mark`][mark]-compatible parser
+or implementing a preprocessor that accepts strings, byte arrays, or file-like objects.
 
 Use it to normalize input into chunks without performing character segmentation or tokenization.
 
@@ -75,6 +75,11 @@ Decode bytes, file-like objects, existing character codes, and empty input:
 ```ts
 import { decode } from '@flex-development/mark-util-decode'
 
+/**
+ * The UTF-16LE encoded bytes.
+ *
+ * @const {Uint8Array} bytes
+ */
 const bytes: Uint8Array = new Uint8Array([0x41, 0x00, 0x42, 0x00])
 
 console.log(decode(bytes, 'utf-16le')) // 'AB'
@@ -87,9 +92,37 @@ Decode a list of inputs:
 
 ```ts
 import { decode } from '@flex-development/mark-util-decode'
+import { chars, codes } from '@flex-development/mark-util-symbol'
+import type {
+  Chunk,
+  FileLike,
+  Value
+} from '@flex-development/mark/parse'
 
+/**
+ * The UTF-16LE encoded bytes.
+ *
+ * @const {Uint8Array} bytes
+ */
 const bytes: Uint8Array = new Uint8Array([0x41, 0x00, 0x42, 0x00])
-const chunks: (Chunk | FileLike | Value)[] = [bytes, { value: 'hello' }, '', null]
+
+/**
+ * The inputs to decode.
+ *
+ * @const {(Chunk | FileLike | Value)[]} chunks
+ */
+const chunks: (Chunk | FileLike | Value)[] = [
+  bytes,
+  { value: 'hello' },
+  chars.empty,
+  codes.eos
+]
+
+/**
+ * The decoded chunks.
+ *
+ * @const {Chunk[]} decoded
+ */
 const decoded: Chunk[] = decode(chunks, 'utf-16le')
 
 console.log(decoded) // ['AB', 'hello', -999, null]
@@ -215,7 +248,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-decode]: #decodetvalue-encoding
 
@@ -235,9 +268,11 @@ Support long-term stability by sponsoring Flex Development.
 
 [list]: ../mark/src/core/types/list.mts
 
-[mark]: ../mark/README.md
+[mark]: ../../README.md
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [text-decoder]: https://developer.mozilla.org/docs/Web/API/TextDecoder
 

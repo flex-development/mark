@@ -74,10 +74,16 @@ In browsers with [`esm.sh`][esmsh]:
 Use the factory to define a whitespace construct:
 
 ```ts
-import type { Construct, Event, TokenizeContext } from '@flex-development/mark/parse'
 import { factorySpace } from '@flex-development/mark-factory-space'
 import { createTokenizer, initialize } from '@flex-development/mark-parser'
 import { codes, ev } from '@flex-development/mark-util-symbol'
+import type {
+  Construct,
+  Effects,
+  Event,
+  State,
+  TokenizeContext
+} from '@flex-development/mark/parse'
 
 /**
  * The whitespace construct.
@@ -85,7 +91,26 @@ import { codes, ev } from '@flex-development/mark-util-symbol'
  * @const {Construct} whitespace
  */
 const whitespace: Construct = {
-  tokenize(effects, ok, nok) {
+  /**
+   * Tokenize whitespace.
+   *
+   * @this {TokenizeContext}
+   *
+   * @param {Effects} effects
+   *  The context object used to transition the state machine
+   * @param {State} ok
+   *  The successful tokenization state
+   * @param {State} nok
+   *  The failed tokenization state
+   * @return {State}
+   *  The initial state
+   */
+  tokenize(
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State
+  ): State {
     return factorySpace(effects, ok, { max: 3, nok, type: 'whitespace' })
   }
 }
@@ -224,7 +249,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-factory]: #factoryspaceeffects-ok-options
 
@@ -242,9 +267,11 @@ Support long-term stability by sponsoring Flex Development.
 
 [esmsh]: https://esm.sh
 
-[mark]: ../mark/README.md
+[mark]: ../../README.md
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [state]: ../mark/src/parse/types/state.mts
 

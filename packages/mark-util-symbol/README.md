@@ -26,11 +26,12 @@
 
 ## What is this?
 
-This package exposes character strings, character codes, and other constants used throughout the [mark][] ecosystem.
+This package exposes character strings, character codes,
+and other constants used throughout the [`mark`][mark] ecosystem.
 
 ## When should I use this?
 
-This package is useful when creating your own [mark][] parsers, compilers, extensions, and utilities.
+This package is useful when creating your own [`mark`][mark] parsers, compilers, extensions, and utilities.
 
 Use the shared symbols instead of defining your own constants for values used by the parsing and compilation protocols.
 
@@ -68,7 +69,13 @@ In browsers with [`esm.sh`][esmsh]:
 ## Use
 
 ```js
-import { chars, codes, constants, ev, tt } from '@flex-development/mark-util-symbol'
+import {
+  chars,
+  codes,
+  constants,
+  ev,
+  tt
+} from '@flex-development/mark-util-symbol'
 
 console.log(chars.at) // '@'
 console.log(codes.at) // 64
@@ -121,7 +128,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [code-of-conduct]: ../../CODE_OF_CONDUCT.md
 
@@ -131,9 +138,11 @@ Support long-term stability by sponsoring Flex Development.
 
 [esmsh]: https://esm.sh
 
-[mark]: ../mark/README.md
+[mark]: ../../README.md
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [typescript]: https://www.typescriptlang.org
 

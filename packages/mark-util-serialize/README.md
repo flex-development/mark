@@ -28,7 +28,7 @@
 
 ## What is this?
 
-This package exposes utilities to serialize and slice [mark][] chunks.
+This package exposes utilities to serialize and slice [`mark`][mark] chunks.
 
 ## When should I use this?
 
@@ -74,9 +74,9 @@ In browsers with [`esm.sh`][esmsh]:
 Serialize a list of preprocessed chunks:
 
 ```ts
-import type { Chunk } from '@flex-development/mark/parse'
 import { serializeChunks } from '@flex-development/mark-util-serialize'
 import { codes } from '@flex-development/mark-util-symbol'
+import type { Chunk } from '@flex-development/mark/parse'
 
 /**
  * The chunks to serialize.
@@ -269,7 +269,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-serialize-chunks]: #serializechunkschunks-options
 
@@ -285,17 +285,19 @@ Support long-term stability by sponsoring Flex Development.
 
 [esmsh]: https://esm.sh
 
-[mark]: ../mark/README.md
-
 [mark-parser]: ../mark-parser/README.md
 
 [mark-util-character]: ../mark-util-character/README.md
 
+[mark]: ../../README.md
+
 [position]: ../mark/src/parse/interfaces/position.mts
+
+[semver]: https://semver.org
 
 [serialize-options]: ../mark/src/parse/interfaces/serialize-options.mts
 
-[semver]: https://semver.org
+[sponsor]: https://github.com/sponsors/flex-development
 
 [typescript]: https://www.typescriptlang.org
 

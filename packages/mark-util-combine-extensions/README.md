@@ -20,15 +20,18 @@
 - [API](#api)
   - [`combineExtensions<T>(extensions)`][api-combine-extensions]
 - [Types](#types)
-- [Contribute](#contribute)
+- [Project](#project)
+  - [Version](#version)
+  - [Contribute](#contribute)
+  - [Sponsor](#sponsor)
 
 ## What is this?
 
-This package exposes a utility to merge multiple syntax extensions into single normalized extension.
+This package exposes a utility to merge multiple syntax extensions into a single normalized extension.
 
 ## When should I use this?
 
-This package is useful when building [mark][] parsers and syntax extensions.
+This package is useful when building [`mark`][mark] parsers and syntax extensions.
 
 Use it to compose extensions that define constructs for the same content types and character codes,
 or combine parser defaults with user-provided extensions.
@@ -67,27 +70,55 @@ In browsers with [`esm.sh`][esmsh]:
 ## Use
 
 ```ts
-import type { Extension } from '@flex-development/mark/parse'
-import { combineExtensions } from '@flex-development/mark-util-combine-extensions'
+import combineExtensions from '@flex-development/mark-util-combine-extensions'
+import type {
+  Extension,
+  NormalizedExtension
+} from '@flex-development/mark/parse'
 
 declare module '@flex-development/mark/parse' {
+  /**
+   * The parser settings.
+   */
   interface Settings {
+    /**
+     * The parser options.
+     */
     options?: {
+      /**
+       * The maximum depth.
+       */
       maxDepth?: number | null | undefined
+
+      /**
+       * Whether strict parsing is enabled.
+       */
       strict?: boolean | null | undefined
     } | null | undefined
   }
 }
 
+/**
+ * The default syntax extension.
+ *
+ * @const {Extension} defaults
+ */
 const defaults: Extension = {
   disable: { null: ['legacySyntax'] },
   settings: { options: { maxDepth: 32, strict: false } }
 }
 
-const extension = combineExtensions(defaults, () => new Set<Extension>([
-  { settings: { options: { strict: true } } },
-  { disable: { null: ['experimentalSyntax'] } }
-]))
+/**
+ * The combined syntax extension.
+ *
+ * @const {NormalizedExtension} extension
+ */
+const extension: NormalizedExtension = combineExtensions(defaults, () => {
+  return new Set<Extension>([
+    { settings: { options: { strict: true } } },
+    { disable: { null: ['experimentalSyntax'] } }
+  ])
+})
 
 console.log(extension)
 ```
@@ -152,12 +183,23 @@ The type parameter does not validate that the result contains any specific field
 This package is fully typed with [TypeScript][].\
 It exports no additional types.
 
-## Contribute
+## Project
+
+### Version
+
+mark-util-combine-extensions adheres to [semver][].
+
+### Contribute
 
 See [`CONTRIBUTING.md`][contributing].
 
-This project has a [code of conduct][code-of-conduct].
+This project has a [code of conduct][code-of-conduct].\
 By interacting with this repository, organization, or community you agree to abide by its terms.
+
+### Sponsor
+
+Small primitives power larger systems.\
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-combine-extensions]: #combineextensionstextensions
 
@@ -176,6 +218,10 @@ By interacting with this repository, organization, or community you agree to abi
 [mark]: ../../README.md
 
 [normalized-extension]: ../mark/src/parse/types/normalized-extension.mts
+
+[semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [typescript]: https://www.typescriptlang.org
 

@@ -70,7 +70,7 @@ This package exposes algorithms for checking whether character codes match certa
 
 ## When should I use this?
 
-This package is useful when creating your own [mark][] parsers, syntax extensions, and utilities.\
+This package is useful when creating your own [`mark`][mark] parsers, syntax extensions, and utilities.\
 Use the provided checks to classify ASCII and Unicode characters, recognize special stream codes, or create your own
 regular expression-based checks.
 
@@ -107,7 +107,7 @@ In browsers with [`esm.sh`][esmsh]:
 
 ## Use
 
-```js
+```ts
 import {
   asciiAlpha,
   checker,
@@ -117,6 +117,14 @@ import {
   unicodeLetter,
   unicodeLineEnding
 } from '@flex-development/mark-util-character'
+import type { CodeCheck } from '@flex-development/mark/parse'
+
+/**
+ * The ASCII vowel predicate.
+ *
+ * @const {CodeCheck} vowel
+ */
+const vowel: CodeCheck = checker(/[aeiou]/i)
 
 console.log(asciiAlpha(0x41)) // true
 console.log(unicodeLetter(0x03b1)) // true
@@ -126,8 +134,6 @@ console.log(eos(null)) // true
 // normalized lf (codes.lineFeed)
 console.log(lineEnding(-4)) // true
 console.log(unicodeLineEnding(-4)) // false
-
-const vowel = checker(/[aeiou]/i)
 
 console.log(vowel(0x45)) // true
 console.log(vowel(0x5a)) // false
@@ -853,7 +859,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-ascii-alpha]: #asciialphacode
 
@@ -891,15 +897,15 @@ Support long-term stability by sponsoring Flex Development.
 
 [api-id-start]: #idstartcode
 
-[api-is-code]: #iscodevalue
-
 [api-is-code-point]: #iscodepointvalue
+
+[api-is-code]: #iscodevalue
 
 [api-is-grapheme]: #isgraphemevalue
 
-[api-line-ending]: #lineendingcode
-
 [api-line-ending-or-whitespace]: #lineendingorwhitespacecode
+
+[api-line-ending]: #lineendingcode
 
 [api-space]: #spacecode
 
@@ -929,9 +935,9 @@ Support long-term stability by sponsoring Flex Development.
 
 [code-of-conduct]: ../../CODE_OF_CONDUCT.md
 
-[code]: ../mark/src/parse/types/code.mts
-
 [code-point]: ../mark/src/parse/types/code-point.mts
+
+[code]: ../mark/src/parse/types/code.mts
 
 [codes]: ../mark-util-symbol/src/codes.mts
 
@@ -943,9 +949,11 @@ Support long-term stability by sponsoring Flex Development.
 
 [grapheme]: ../mark/src/parse/types/grapheme.mts
 
-[mark]: ../mark/README.md
+[mark]: ../../README.md
 
 [semver]: https://semver.org
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [types-horizontal-tab]: #horizontaltab
 

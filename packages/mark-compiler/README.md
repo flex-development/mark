@@ -51,7 +51,7 @@ The tree compiler specializes its operations for producing syntax trees.
 
 Use this package when transforming a parser's event stream into a syntax tree or another representation.
 
-Use `@flex-development/mark-compiler/tree` when producing [unist][]-compatible syntax trees.
+Use `@flex-development/mark-compiler/tree` when producing [`unist`][unist]-compatible syntax trees.
 
 Use `@flex-development/mark-compiler/compile` when producing other compilation results,
 or when implementing a compiler with its own value management operations.
@@ -89,13 +89,6 @@ In browsers with [`esm.sh`][esmsh]:
 
 ## Use
 
-To run the examples, also install the parser, shared types, and character utilities:
-
-```sh
-yarn add @flex-development/mark @flex-development/mark-parser @flex-development/mark-util-character
-yarn add -D @types/unist
-```
-
 Both compilers consume the same event stream.\
 In the following examples, we'll compile runs of ASCII decimal digits into two different representations.
 
@@ -107,9 +100,20 @@ Here, a shared module exports a function that produces parser events.
 `events.mts`:
 
 ```ts
-import type { Code, Construct, Event, State } from '@flex-development/mark/parse'
-import { createTokenizer, initialize, preprocess } from '@flex-development/mark-parser'
+import {
+  createTokenizer,
+  initialize,
+  preprocess
+} from '@flex-development/mark-parser'
 import { asciiDigit } from '@flex-development/mark-util-character'
+import type {
+  Code,
+  Construct,
+  Effects,
+  Event,
+  State,
+  TokenizeContext
+} from '@flex-development/mark/parse'
 
 declare module '@flex-development/mark/parse' {
   interface TokenTypeMap {
@@ -123,7 +127,26 @@ declare module '@flex-development/mark/parse' {
  * @const {Construct} number
  */
 const number: Construct = {
-  tokenize(effects, ok, nok) {
+  /**
+   * Tokenize a decimal digit sequence.
+   *
+   * @this {TokenizeContext}
+   *
+   * @param {Effects} effects
+   *  The context object used to transition the state machine
+   * @param {State} ok
+   *  The successful tokenization state
+   * @param {State} nok
+   *  The failed tokenization state
+   * @return {State}
+   *  The initial state
+   */
+  tokenize(
+    this: TokenizeContext,
+    effects: Effects,
+    ok: State,
+    nok: State
+  ): State {
     return start
 
     /**
@@ -179,9 +202,14 @@ const number: Construct = {
  *  The resolved events
  */
 export function parse(this: void, value: string): Event[] {
-  return createTokenizer(initialize(number)).write(
-    preprocess()(value, undefined, true)
-  )
+  /**
+   * The tokenization context.
+   *
+   * @const {TokenizeContext} context
+   */
+  const context: TokenizeContext = createTokenizer(initialize(number))
+
+  return context.write(preprocess()(value, undefined, true))
 }
 ```
 
@@ -193,11 +221,35 @@ then associate the `number` token type with node entry and exit handlers.
 `ast.mts`:
 
 ```ts
-import type { Root, Tree } from '@flex-development/mark/tree'
-import type {} from '@flex-development/mark/tree/compile'
 import { createCompiler } from '@flex-development/mark-compiler/tree'
+import type { Token } from '@flex-development/mark/parse'
+import type {
+  Closer,
+  CompileContext,
+  Extension,
+  Node,
+  Opener,
+  Root,
+  Tree
+} from '@flex-development/mark/tree'
+import type {} from '@flex-development/mark/tree/compile'
+import { u } from '@flex-development/unist-util-builder'
 import type { Literal } from 'unist'
 import { parse } from './events.mts'
+
+declare module '@flex-development/mark/tree' {
+  interface NodeMap {
+    /**
+     * A numeric literal node.
+     */
+    number: NumberNode
+
+    /**
+     * The root node.
+     */
+    root: Root<NumberNode>
+  }
+}
 
 /**
  * A numeric literal node.
@@ -205,32 +257,84 @@ import { parse } from './events.mts'
  * @extends {Literal}
  */
 interface NumberNode extends Literal {
+  /**
+   * The node type.
+   *
+   * @override
+   */
   type: 'number'
+
+  /**
+   * The numeric value of the literal.
+   *
+   * @override
+   */
   value: number
 }
 
-declare module '@flex-development/mark/tree' {
-  interface NodeMap {
-    number: NumberNode
-    root: Root<NumberNode>
-  }
-}
-
-const compiler = createCompiler({
-  extensions: (open, close) => ({
-    enter: {
-      number: open((): NumberNode => ({ type: 'number', value: 0 }))
-    },
-    exit: {
-      number: close(function (token) {
-        // set the node's value before exiting it.
-        const node = this.stack.at(-1)
-        if (node?.type !== 'number') throw new Error('expected number node')
-        node.value = Number(this.sliceSerialize(token))
-        return undefined
-      })
+/**
+ * The event compilation context.
+ *
+ * @const {CompileContext} compiler
+ */
+const compiler: CompileContext = createCompiler({
+  /**
+   * Create the syntax tree extension.
+   *
+   * @this {void}
+   *
+   * @param {Opener} opener
+   *  Create an `enter` event handler
+   * @param {Closer} closer
+   *  Create an `exit` event handler
+   * @return {Extension}
+   *  The extension
+   */
+  extensions(this: void, opener: Opener, closer: Closer): Extension {
+    return {
+      enter: { number: opener(numberNode) },
+      exit: { number: closer(exitnumber) }
     }
-  })
+
+    /**
+     * Create a `number` node.
+     *
+     * @this {void}
+     *
+     * @return {NumberNode}
+     */
+    function numberNode(this: void): NumberNode {
+      return u('number', Number.NaN)
+    }
+
+    /**
+     * Set the numeric literal value before exiting the node.
+     *
+     * @this {CompileContext}
+     *
+     * @param {Token<'number'>} token
+     *  The corresponding token
+     * @return {undefined}
+     * @throws {Error}
+     *  If the last node on the stack is not a numeric literal
+     */
+    function exitnumber(
+      this: CompileContext,
+      token: Token<'number'>
+    ): undefined {
+      /**
+       * The last node on the stack.
+       *
+       * @const {Node | undefined} node
+       */
+      const node: Node | undefined = this.stack.at(-1)
+
+      // set the node's value before exiting it.
+      if (node?.type !== 'number') throw new Error('expected number node')
+      node.value = Number(this.sliceSerialize(token))
+      return undefined
+    }
+  }
 })
 
 /**
@@ -274,7 +378,7 @@ The result is a `root` node containing the numeric literal nodes:
 
 The type-only import `@flex-development/mark/tree/compile` registers tree compilation types
 with the base event compilation protocol.\
-See [`mark`][mark] for more information about its type registries.
+See [`@flex-development/mark`][mark-types] for more information about its type registries.
 
 ### Compile a custom result
 
@@ -287,56 +391,142 @@ This example does not use the tree compilation registrations from the previous e
 `compile.mts`:
 
 ```ts
-import type { CompileResult } from '@flex-development/mark/compile'
 import create from '@flex-development/mark-compiler/compile'
+import type {
+  Closer,
+  CompileContext,
+  CompileResult,
+  CompileValue,
+  Extension,
+  Opener
+} from '@flex-development/mark/compile'
+import type { Token } from '@flex-development/mark/parse'
 import { parse } from './events.mts'
 
 declare module '@flex-development/mark/compile' {
   interface CompileResultMap {
+    /**
+     * The compiled numbers.
+     */
     numbers: number[]
   }
 
   interface CompileValueMap {
+    /**
+     * A numeric value.
+     */
     number: number
+
+    /**
+     * A list of numeric values.
+     */
     numbers: number[]
   }
 }
 
-const compiler = create({
-  buffer() {
-    // start capturing values into a temporary array.
-    this.stack.push([])
+/**
+ * The event compilation context.
+ *
+ * @const {CompileContext} compiler
+ */
+const compiler: CompileContext = create({
+  /**
+   * Start capturing values into a temporary array.
+   *
+   * @this {CompileContext}
+   *
+   * @return {undefined}
+   */
+  buffer(this: CompileContext): undefined {
+    return void this.stack.push([])
+  },
+
+  /**
+   * Enter a compilation value.
+   *
+   * The compiler pushes the entered value onto the stack.
+   *
+   * @this {CompileContext}
+   *
+   * @return {undefined}
+   */
+  enter(this: CompileContext): undefined {
     return undefined
   },
-  enter() {
-    // the compiler pushes the entered value onto the stack.
-    return undefined
-  },
-  exit(value) {
-    // the exited value has already been removed from the stack.
-    const parent = this.stack.at(-1)
+
+  /**
+   * Add an exited numeric value to its parent array.
+   *
+   * The exited value has already been removed from the stack.
+   *
+   * @this {CompileContext}
+   *
+   * @param {CompileValue} value
+   *  The exited value
+   * @return {undefined}
+   * @throws {Error}
+   *  If the value is not a number or the parent is not an array
+   */
+  exit(this: CompileContext, value: CompileValue): undefined {
+    /**
+     * The last value on the stack.
+     *
+     * @const {CompileValue | undefined} parent
+     */
+    const parent: CompileValue | undefined = this.stack.at(-1)
 
     if (!Array.isArray(parent) || typeof value !== 'number') {
-      throw new Error('expected number and parent array')
+      throw new TypeError('expected number and parent array')
     }
 
-    parent.push(value)
-    return undefined
+    return void parent.push(value)
   },
-  initialize() {
-    // create the result before processing events.
-    return []
-  },
-  extensions: (_open, close) => ({
-    enter: {
-      number(token) {
-        return this.enter(Number(this.sliceSerialize(token)), token)
+
+  /**
+   * Create the compiler extension.
+   *
+   * @this {void}
+   *
+   * @param {Opener} opener
+   *  Create an `enter` event handler
+   * @param {Closer} closer
+   *  Create an `exit` event handler
+   * @return {Extension}
+   *  The extension
+   */
+  extensions(this: void, opener: Opener, closer: Closer): Extension {
+    return {
+      enter: {
+        /**
+         * Enter a numeric compilation value.
+         *
+         * @this {CompileContext}
+         *
+         * @param {Token<'number'>} token
+         *  The corresponding token
+         * @return {undefined}
+         */
+        number(this: CompileContext, token: Token<'number'>): undefined {
+          return this.enter(Number(this.sliceSerialize(token)), token)
+        }
+      },
+      exit: {
+        number: closer()
       }
-    },
-    exit: {
-      number: close()
     }
-  })
+  },
+
+  /**
+   * Create the initial compilation result before processing events.
+   *
+   * @this {CompileContext}
+   *
+   * @return {number[]}
+   *  The initial compilation result
+   */
+  initialize(this: CompileContext): number[] {
+    return []
+  }
 })
 
 /**
@@ -442,7 +632,7 @@ Custom extension fields can be handled using `takeExtension`.
 
 This package is fully typed with [TypeScript][].\
 It exports additional types.\
-The shared compilation protocols and type registries are defined in [`mark`][mark].
+The shared compilation protocols and type registries are defined in [`@flex-development/mark`][mark-types].
 
 ### `@flex-development/mark-compiler/compile`
 
@@ -606,7 +796,7 @@ By interacting with this repository, organization, or community you agree to abi
 ### Sponsor
 
 Small primitives power larger systems.\
-Support long-term stability by sponsoring Flex Development.
+Support long term stability by [sponsoring Flex Development][sponsor].
 
 [api-create-compile]: #createoptions
 
@@ -636,7 +826,9 @@ Support long-term stability by sponsoring Flex Development.
 
 [mark-parser]: ../mark-parser/README.md
 
-[mark]: ../mark/README.md
+[mark-types]: ../mark/README.md
+
+[mark]: ../../README.md
 
 [point]: ../mark/src/parse/interfaces/point.mts
 
@@ -645,6 +837,8 @@ Support long-term stability by sponsoring Flex Development.
 [serialize-node]: ../mark/src/tree/types/serialize-node.mts
 
 [serialize-value]: ../mark/src/compile/types/serialize-value.mts
+
+[sponsor]: https://github.com/sponsors/flex-development
 
 [take-extension-compile]: ../mark/src/compile/types/take-extension.mts
 
