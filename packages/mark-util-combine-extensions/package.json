@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/mark-util-combine-extensions",
   "description": "mark utility to combine extensions",
-  "version": "1.0.0-alpha.6",
+  "version": "1.0.0-alpha.7",
   "keywords": [
     "mark",
     "extension",
@@ -52,9 +52,9 @@
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
   "dependencies": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.18",
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5",
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16",
+    "@flex-development/mark": "workspace:1.0.0-alpha.19",
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6",
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17",
     "devlop": "1.1.0"
   },
   "sideEffects": false

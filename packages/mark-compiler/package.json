@@ -1,7 +1,7 @@
 {
   "name": "@flex-development/mark-compiler",
   "description": "extensible event compiler",
-  "version": "1.0.0-alpha.16",
+  "version": "1.0.0-alpha.17",
   "keywords": [
     "compile",
     "compiler",
@@ -66,8 +66,8 @@
     "#tests/*": "./__tests__/*.mts"
   },
   "dependencies": {
-    "@flex-development/mark": "workspace:1.0.0-alpha.18",
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16",
+    "@flex-development/mark": "workspace:1.0.0-alpha.19",
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17",
     "@flex-development/unist-util-builder": "2.0.0",
     "@flex-development/unist-util-stringify-position": "1.0.1",
     "devlop": "1.1.0"

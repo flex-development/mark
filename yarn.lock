@@ -1723,9 +1723,9 @@ __metadata:
     "@flex-development/docmark-factory-line": "workspace:*"
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.7"
   languageName: unknown
   linkType: soft
 
@@ -1736,10 +1736,10 @@ __metadata:
     "@flex-development/docmark-grammar": "workspace:*"
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-identifier": "workspace:1.0.0-alpha.3"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-identifier": "workspace:1.0.0-alpha.4"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
@@ -1753,11 +1753,11 @@ __metadata:
     "@flex-development/docmark-factory-line": "workspace:*"
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.7"
   languageName: unknown
   linkType: soft
 
@@ -1768,10 +1768,10 @@ __metadata:
     "@flex-development/docmark-grammar": "workspace:*"
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
@@ -1783,10 +1783,10 @@ __metadata:
     "@flex-development/docmark-grammar": "workspace:*"
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
@@ -1797,9 +1797,9 @@ __metadata:
   dependencies:
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
@@ -1827,7 +1827,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@flex-development/docmark-util-types@workspace:examples/docmark-util-types"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
     "@types/debug": "npm:4.1.13"
     micromark-util-types: "npm:2.0.3"
   languageName: unknown
@@ -1843,11 +1843,11 @@ __metadata:
     "@flex-development/docmark-grammar": "workspace:*"
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-parser": "workspace:1.0.0-alpha.26"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-parser": "workspace:1.0.0-alpha.27"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.7"
     "@flex-development/micromark": "workspace:0.0.0"
     devlop: "npm:1.1.0"
   languageName: unknown
@@ -2062,16 +2062,16 @@ __metadata:
     "@flex-development/docmark-grammar": "workspace:*"
     "@flex-development/docmark-util-symbol": "workspace:*"
     "@flex-development/docmark-util-types": "workspace:*"
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-compiler": "workspace:1.0.0-alpha.16"
-    "@flex-development/mark-factory-identifier": "workspace:1.0.0-alpha.3"
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-parser": "workspace:1.0.0-alpha.26"
-    "@flex-development/mark-record-escapes": "workspace:1.0.0-alpha.3"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-compiler": "workspace:1.0.0-alpha.17"
+    "@flex-development/mark-factory-identifier": "workspace:1.0.0-alpha.4"
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-parser": "workspace:1.0.0-alpha.27"
+    "@flex-development/mark-record-escapes": "workspace:1.0.0-alpha.4"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.6"
     "@flex-development/mdast-util-from-markdown": "npm:2.0.0"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@flex-development/unist-util-inspect": "npm:1.1.0"
@@ -2097,12 +2097,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@flex-development/mark-compiler@workspace:1.0.0-alpha.16, @flex-development/mark-compiler@workspace:packages/mark-compiler":
+"@flex-development/mark-compiler@workspace:1.0.0-alpha.17, @flex-development/mark-compiler@workspace:packages/mark-compiler":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-compiler@workspace:packages/mark-compiler"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@flex-development/unist-util-stringify-position": "npm:1.0.1"
     "@types/unist": "npm:3.0.3"
@@ -2110,47 +2110,47 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-factory-identifier@workspace:1.0.0-alpha.3, @flex-development/mark-factory-identifier@workspace:packages/mark-factory-identifier":
+"@flex-development/mark-factory-identifier@workspace:1.0.0-alpha.4, @flex-development/mark-factory-identifier@workspace:packages/mark-factory-identifier":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-factory-identifier@workspace:packages/mark-factory-identifier"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-factory-markers@workspace:1.0.0-alpha.5, @flex-development/mark-factory-markers@workspace:packages/mark-factory-markers":
+"@flex-development/mark-factory-markers@workspace:1.0.0-alpha.6, @flex-development/mark-factory-markers@workspace:packages/mark-factory-markers":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-factory-markers@workspace:packages/mark-factory-markers"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-factory-space@workspace:1.0.0-alpha.5, @flex-development/mark-factory-space@workspace:packages/mark-factory-space":
+"@flex-development/mark-factory-space@workspace:1.0.0-alpha.6, @flex-development/mark-factory-space@workspace:packages/mark-factory-space":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-factory-space@workspace:packages/mark-factory-space"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-parser@workspace:1.0.0-alpha.26, @flex-development/mark-parser@workspace:packages/mark-parser":
+"@flex-development/mark-parser@workspace:1.0.0-alpha.27, @flex-development/mark-parser@workspace:packages/mark-parser":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-parser@workspace:packages/mark-parser"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.6"
-    "@flex-development/mark-util-decode": "workspace:1.0.0-alpha.6"
-    "@flex-development/mark-util-resolve-all": "workspace:1.0.0-alpha.6"
-    "@flex-development/mark-util-serialize": "workspace:1.0.0-alpha.6"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.7"
+    "@flex-development/mark-util-decode": "workspace:1.0.0-alpha.7"
+    "@flex-development/mark-util-resolve-all": "workspace:1.0.0-alpha.7"
+    "@flex-development/mark-util-serialize": "workspace:1.0.0-alpha.7"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@types/debug": "npm:4.1.13"
     debug: "npm:4.4.3"
@@ -2158,83 +2158,83 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-record-escapes@workspace:1.0.0-alpha.3, @flex-development/mark-record-escapes@workspace:packages/mark-record-escapes":
+"@flex-development/mark-record-escapes@workspace:1.0.0-alpha.4, @flex-development/mark-record-escapes@workspace:packages/mark-record-escapes":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-record-escapes@workspace:packages/mark-record-escapes"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-character@workspace:2.0.0-alpha.5, @flex-development/mark-util-character@workspace:packages/mark-util-character":
+"@flex-development/mark-util-character@workspace:2.0.0-alpha.6, @flex-development/mark-util-character@workspace:packages/mark-util-character":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-character@workspace:packages/mark-util-character"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-chunked@workspace:2.0.0-alpha.5, @flex-development/mark-util-chunked@workspace:packages/mark-util-chunked":
+"@flex-development/mark-util-chunked@workspace:2.0.0-alpha.6, @flex-development/mark-util-chunked@workspace:packages/mark-util-chunked":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-chunked@workspace:packages/mark-util-chunked"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-combine-extensions@workspace:1.0.0-alpha.6, @flex-development/mark-util-combine-extensions@workspace:packages/mark-util-combine-extensions":
+"@flex-development/mark-util-combine-extensions@workspace:1.0.0-alpha.7, @flex-development/mark-util-combine-extensions@workspace:packages/mark-util-combine-extensions":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-combine-extensions@workspace:packages/mark-util-combine-extensions"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-decode@workspace:1.0.0-alpha.6, @flex-development/mark-util-decode@workspace:packages/mark-util-decode":
+"@flex-development/mark-util-decode@workspace:1.0.0-alpha.7, @flex-development/mark-util-decode@workspace:packages/mark-util-decode":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-decode@workspace:packages/mark-util-decode"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-resolve-all@workspace:1.0.0-alpha.6, @flex-development/mark-util-resolve-all@workspace:packages/mark-util-resolve-all":
+"@flex-development/mark-util-resolve-all@workspace:1.0.0-alpha.7, @flex-development/mark-util-resolve-all@workspace:packages/mark-util-resolve-all":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-resolve-all@workspace:packages/mark-util-resolve-all"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
     "@flex-development/mark-util-symbol": "workspace:*"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-serialize@workspace:1.0.0-alpha.6, @flex-development/mark-util-serialize@workspace:packages/mark-util-serialize":
+"@flex-development/mark-util-serialize@workspace:1.0.0-alpha.7, @flex-development/mark-util-serialize@workspace:packages/mark-util-serialize":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-serialize@workspace:packages/mark-util-serialize"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-subtokenize@workspace:1.0.0-alpha.5, @flex-development/mark-util-subtokenize@workspace:packages/mark-util-subtokenize":
+"@flex-development/mark-util-subtokenize@workspace:1.0.0-alpha.6, @flex-development/mark-util-subtokenize@workspace:packages/mark-util-subtokenize":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-subtokenize@workspace:packages/mark-util-subtokenize"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     devlop: "npm:1.1.0"
   languageName: unknown
   linkType: soft
@@ -2246,7 +2246,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@flex-development/mark-util-symbol@workspace:*, @flex-development/mark-util-symbol@workspace:1.0.0-alpha.16, @flex-development/mark-util-symbol@workspace:packages/mark-util-symbol":
+"@flex-development/mark-util-symbol@workspace:*, @flex-development/mark-util-symbol@workspace:1.0.0-alpha.17, @flex-development/mark-util-symbol@workspace:packages/mark-util-symbol":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-symbol@workspace:packages/mark-util-symbol"
   languageName: unknown
@@ -2287,14 +2287,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@flex-development/micromark@workspace:examples/micromark"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-parser": "workspace:1.0.0-alpha.26"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.6"
-    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-parser": "workspace:1.0.0-alpha.27"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.7"
+    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     commonmark.json: "npm:0.31.0"
     devlop: "npm:1.1.0"
     micromark: "npm:4.0.3"
@@ -2544,17 +2544,17 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@flex-development/splat@workspace:examples/splat"
   dependencies:
-    "@flex-development/mark": "workspace:1.0.0-alpha.18"
-    "@flex-development/mark-compiler": "workspace:1.0.0-alpha.16"
-    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-parser": "workspace:1.0.0-alpha.26"
-    "@flex-development/mark-record-escapes": "workspace:1.0.0-alpha.3"
-    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.5"
-    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.6"
-    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.5"
-    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.16"
+    "@flex-development/mark": "workspace:1.0.0-alpha.19"
+    "@flex-development/mark-compiler": "workspace:1.0.0-alpha.17"
+    "@flex-development/mark-factory-markers": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-factory-space": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-parser": "workspace:1.0.0-alpha.27"
+    "@flex-development/mark-record-escapes": "workspace:1.0.0-alpha.4"
+    "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
+    "@flex-development/mark-util-combine-extensions": "workspace:1.0.0-alpha.7"
+    "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.6"
+    "@flex-development/mark-util-symbol": "workspace:1.0.0-alpha.17"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@flex-development/unist-util-inspect": "npm:1.1.0"
     "@flex-development/unist-util-types": "npm:1.6.1"
