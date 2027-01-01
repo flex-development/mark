@@ -89,7 +89,7 @@
     "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6",
     "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6",
     "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.6",
-    "@flex-development/mdast-util-from-markdown": "2.0.0",
+    "@flex-development/mdast-util-from-markdown": "3.0.0",
     "@flex-development/unist-util-builder": "2.0.0",
     "@flex-development/unist-util-types": "1.6.1",
     "@types/mdast": "4.0.4",

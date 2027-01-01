@@ -2072,7 +2072,7 @@ __metadata:
     "@flex-development/mark-util-character": "workspace:2.0.0-alpha.6"
     "@flex-development/mark-util-chunked": "workspace:2.0.0-alpha.6"
     "@flex-development/mark-util-subtokenize": "workspace:1.0.0-alpha.6"
-    "@flex-development/mdast-util-from-markdown": "npm:2.0.0"
+    "@flex-development/mdast-util-from-markdown": "npm:3.0.0"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@flex-development/unist-util-inspect": "npm:1.1.0"
     "@flex-development/unist-util-types": "npm:1.6.1"
@@ -2084,16 +2084,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-compiler@npm:1.0.0-alpha.10":
-  version: 1.0.0-alpha.10
-  resolution: "@flex-development/mark-compiler@npm:1.0.0-alpha.10"
+"@flex-development/mark-compiler@npm:1.0.0-alpha.17":
+  version: 1.0.0-alpha.17
+  resolution: "@flex-development/mark-compiler@npm:1.0.0-alpha.17"
   dependencies:
-    "@flex-development/mark": "npm:1.0.0-alpha.12"
-    "@flex-development/mark-util-symbol": "npm:3.1.0"
+    "@flex-development/mark": "npm:1.0.0-alpha.19"
+    "@flex-development/mark-util-symbol": "npm:1.0.0-alpha.17"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@flex-development/unist-util-stringify-position": "npm:1.0.1"
     devlop: "npm:1.1.0"
-  checksum: 10/ced0feb9b9f6bc2ca90ac462c0aae24153dc88cc5d9b14aa34135c401bd8ed8bda6e03d221f915150349e7b3a40038c371b2550866ff123004d55710d47d796f
+  checksum: 10/1b650bfad9fe9d6c4ccd342d0b87ab0bd3562d5dbf7a04e64a3e436dfd6621ffadf8626dcb93e7fc21e09fbfdeb42a3fdcceafa8c45ee36965327e3616beca65
   languageName: node
   linkType: hard
 
@@ -2178,6 +2178,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@flex-development/mark-util-chunked@npm:2.0.0-alpha.6":
+  version: 2.0.0-alpha.6
+  resolution: "@flex-development/mark-util-chunked@npm:2.0.0-alpha.6"
+  dependencies:
+    "@flex-development/mark": "npm:1.0.0-alpha.19"
+    "@flex-development/mark-util-symbol": "npm:1.0.0-alpha.17"
+  checksum: 10/0e1add4dc3ecab93e4f1492179fb6c702c4b1873e740fb36d89ec5558b65342f316f5a9276cd4bcc36dd435febfb0b2511a3190e752456ad49ab55ea4bd7fd35
+  languageName: node
+  linkType: hard
+
 "@flex-development/mark-util-chunked@workspace:2.0.0-alpha.6, @flex-development/mark-util-chunked@workspace:packages/mark-util-chunked":
   version: 0.0.0-use.local
   resolution: "@flex-development/mark-util-chunked@workspace:packages/mark-util-chunked"
@@ -2239,10 +2249,10 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@flex-development/mark-util-symbol@npm:3.1.0":
-  version: 3.1.0
-  resolution: "@flex-development/mark-util-symbol@npm:3.1.0"
-  checksum: 10/5fbdbdfbc89011ab7389d4216dbaa5ef40f82c6dfd7e7694155d35d3f1b3d248d5ac7806a7b448c6c97b7075b79b69603599bb07b439e3de4498c27675f7d262
+"@flex-development/mark-util-symbol@npm:1.0.0-alpha.17":
+  version: 1.0.0-alpha.17
+  resolution: "@flex-development/mark-util-symbol@npm:1.0.0-alpha.17"
+  checksum: 10/03ff95e2fc745f3d53bb2daa4091d21938e4320cb7a1cd89c7a20e9e26d2144af512718b79b42b68a08c28374ae1b849ef8c463e316536d5bc3befeb4179719b
   languageName: node
   linkType: hard
 
@@ -2262,12 +2272,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@flex-development/mdast-util-from-markdown@npm:2.0.0":
-  version: 2.0.0
-  resolution: "@flex-development/mdast-util-from-markdown@npm:2.0.0"
+"@flex-development/mdast-util-from-markdown@npm:3.0.0":
+  version: 3.0.0
+  resolution: "@flex-development/mdast-util-from-markdown@npm:3.0.0"
   dependencies:
-    "@flex-development/mark": "npm:1.0.0-alpha.12"
-    "@flex-development/mark-compiler": "npm:1.0.0-alpha.10"
+    "@flex-development/mark": "npm:1.0.0-alpha.19"
+    "@flex-development/mark-compiler": "npm:1.0.0-alpha.17"
+    "@flex-development/mark-util-chunked": "npm:2.0.0-alpha.6"
     "@flex-development/unist-util-builder": "npm:2.0.0"
     "@types/mdast": "npm:4.0.4"
     decode-named-character-reference: "npm:1.3.0"
@@ -2279,7 +2290,7 @@ __metadata:
     micromark-util-normalize-identifier: "npm:2.0.1"
     micromark-util-symbol: "npm:2.0.1"
     micromark-util-types: "npm:2.0.3"
-  checksum: 10/60509056a5d5ef43353e8829d72a2cb96d94fd8327579b5bde2fab123bb01786da5d4cbddb802347a043d5acc229299ab7d5ca64ba8079f48746a90a638e064d
+  checksum: 10/dfcfdab2bdf2c66833e230f620d4d4d1442539d8cee6849d780095d9ce6c90449534c89c384e1d65cb89886d6694c5e2a052da9bc127742ff45b7f0a365222e6
   languageName: node
   linkType: hard
 
